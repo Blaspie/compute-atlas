@@ -274,19 +274,29 @@ function makeMarker(site) {
   return marker;
 }
 
-function makeRow(site) {
+function makeRow(site, totalMw) {
   const item = document.createElement("li");
   const button = document.createElement("button");
+  const power = totalMw ? formatMw(totalMw, site.power?.estimate) : "—";
   button.type = "button";
   button.className = "site-row " + site.status;
   button.setAttribute("aria-controls", "site-detail");
   button.setAttribute("aria-expanded", String(selected?.id === site.id));
-  button.setAttribute("aria-label", [site.name, site.place, site.operator, statuses[site.status].label].join(", "));
-  button.innerHTML = '<span class="row-marker" aria-hidden="true"></span><span class="row-copy"><span class="row-title"></span><span class="row-operator"></span><span class="row-meta"></span></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>';
+  button.setAttribute("aria-label", [site.name, site.place, site.operator, statuses[site.status].label,
+    totalMw ? power + " total" : "Power unavailable", site.power?.estimate].filter(Boolean).join(", "));
+  button.innerHTML = `
+    <span class="row-marker" aria-hidden="true"></span>
+    <span class="row-copy">
+      <span class="row-title"></span>
+      <span class="row-operator"></span>
+      <span class="row-meta"><span class="row-place"></span><span class="row-power"></span></span>
+    </span>
+    <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>`;
   button.querySelector(".row-marker").append(statusMark(site.status));
   button.querySelector(".row-title").textContent = site.name;
   button.querySelector(".row-operator").textContent = site.operator;
-  button.querySelector(".row-meta").textContent = site.place;
+  button.querySelector(".row-place").textContent = site.place;
+  button.querySelector(".row-power").textContent = power;
   button.addEventListener("click", () => showSite(site, true));
   item.append(button);
   rows.set(site.id, button);
@@ -400,8 +410,10 @@ function renderResults() {
     && terms.every((term) => site.search.includes(term)),
   );
   if (selected && !visible.includes(selected)) clearSelection();
+  const ranked = visible.map((site) => ({ site, totalMw: summarizePower([site]).total }));
+  ranked.sort((a, b) => b.totalMw - a.totalMw || a.site.name.localeCompare(b.site.name));
   rows.clear();
-  list.replaceChildren(...visible.map(makeRow));
+  list.replaceChildren(...ranked.map(({ site, totalMw }) => makeRow(site, totalMw)));
   list.scrollTop = 0;
   list.hidden = visible.length === 0;
   $("empty-state").hidden = visible.length !== 0;
