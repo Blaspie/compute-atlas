@@ -62,9 +62,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, #map:focus-visible {
 .skip-link:focus { position: absolute; top: 8px; left: 8px; z-index: 2000; padding: 9px 12px; background: var(--card); }
 
 .shell { width: min(100% - 56px, 1880px); margin-inline: auto; }
-.topbar { height: 68px; border-bottom: 1px solid var(--line-soft); background: #0d1521; }
-.topbar-inner { height: 100%; display: flex; align-items: center; gap: 42px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: -.055em; white-space: nowrap; }
+.topbar { height: 48px; border-bottom: 1px solid var(--line-soft); background: #0d1521; }
+.topbar-inner { height: 100%; display: flex; align-items: center; gap: 32px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -.055em; white-space: nowrap; }
 .brand img { display: block; }
 .brand-accent { color: var(--mint); }
 .topbar nav { display: flex; align-self: stretch; align-items: stretch; gap: 26px; }
@@ -88,7 +88,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, #map:focus-visible {
   align-items: center;
   gap: 8px;
   margin-left: auto;
-  padding: 6px 10px;
+  padding: 4px 8px;
   border: 1px solid #2a3b49;
   border-radius: 6px;
   color: #b4c5cf;
@@ -100,10 +100,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, #map:focus-visible {
 
 .intro {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  padding: 31px 0 23px;
+  gap: 16px;
+  padding: 12px 0;
 }
 .eyebrow {
   display: flex;
@@ -114,13 +114,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, #map:focus-visible {
   letter-spacing: .105em;
 }
 .eyebrow > span { width: 17px; height: 1px; background: currentColor; }
-h1 { margin: 10px 0 10px; font-size: clamp(34px, 4.15vw, 63px); line-height: 1.1; font-weight: 800; letter-spacing: -.065em; }
+h1 { margin: 0; font-size: clamp(24px, 2.45vw, 37px); line-height: 1.1; font-weight: 800; letter-spacing: -.06em; }
 h1 em { color: var(--mint); font-style: normal; }
-.intro p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
-.stats { display: flex; flex: none; margin: 0 0 4px; }
-.stats > div { min-width: 114px; border-left: 1px solid var(--line); padding: 0 16px; }
-.stats > div:last-child { padding-right: 0; min-width: 99px; }
-.stats dd { margin: 0 0 4px; font-size: 32px; font-weight: 800; line-height: 1.13; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.stats { display: flex; flex: none; margin: 0; }
+.stats > div { border-left: 1px solid var(--line); padding: 0 12px; }
+.stats > div:last-child { padding-right: 0; }
+.stats dd { margin: 0 0 2px; font-size: 24px; font-weight: 800; line-height: 1.08; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
 .stats dt { color: var(--dim); font: 10px/1.4 var(--mono); text-transform: uppercase; white-space: nowrap; letter-spacing: .06em; }
 
 .workspace {
@@ -431,31 +430,23 @@ dialog::backdrop { background: #060b13bd; backdrop-filter: blur(4px); }
 
 @media (max-width: 1100px) {
   .shell { width: calc(100% - 38px); }
-  .stats > div { min-width: 95px; padding-inline: 12px; }
-  .stats > div:last-child { min-width: 75px; }
-  .intro p { font-size: 14px; }
   .workspace { gap: 12px; }
 }
 @media (max-width: 840px) {
-  .intro { align-items: flex-start; flex-direction: column; gap: 18px; padding: 30px 0 23px; }
-  .stats { margin: 0; }
-  .stats > div { min-width: 108px; }
-  .stats > div:first-child { padding-left: 0; border: 0; }
-  .stats dd { font-size: 27px; }
   .workspace { grid-template-columns: minmax(0, 1fr); --panel-height: 462px; }
   .map-card { height: clamp(448px, 66svh, 705px); }
 }
+@media (max-width: 600px) {
+  .intro { align-items: flex-start; flex-direction: column; gap: 8px; padding: 10px 0; }
+  .stats > div:first-child { padding-left: 0; border: 0; }
+  .stats dd { font-size: 21px; }
+}
 @media (max-width: 480px) {
   .shell { width: calc(100% - 24px); }
-  .topbar { height: 55px; }
+  .topbar { height: 44px; }
   .topbar-inner { gap: 14px; }
   .topbar nav { display: none; }
-  .brand { gap: 7px; font-size: 17px; }
-  .brand img { width: 29px; height: 29px; }
   .snapshot { font-size: 9px; gap: 5px; padding-inline: 6px; }
-  .intro { padding-top: 25px; gap: 15px; }
-  h1 { font-size: clamp(32px, 8.5vw, 40px); }
-  .intro p { font-size: 13px; }
   .eyebrow { font-size: 10px; }
   .card-head { padding-inline: 10px; min-height: 49px; }
   .card-head h2 { gap: 6px; font-size: 12px; }

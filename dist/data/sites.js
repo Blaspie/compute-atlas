@@ -29,7 +29,7 @@ window.atlasSites = [
   {
     "id": "colossus",
     "name": "Colossus 1",
-    "operator": "xAI",
+    "operator": "SpaceXAI (xAI)",
     "place": "Memphis, TN",
     "country": "United States",
     "coords": [
@@ -37,7 +37,7 @@ window.atlasSites = [
       -90.08
     ],
     "status": "operational",
-    "description": "The Memphis training cluster powers Grok and also provides computing capacity to Anthropic. The operator reported more than 220,000 NVIDIA GPUs at Colossus 1.",
+    "description": "The flagship Memphis training cluster powers Grok and provides computing capacity to Anthropic. SpaceX reported 1.7 GW of nameplate compute across its data centers at the end of September 2026, citing continued Colossus II buildout.",
     "scale": {
       "label": "Reported installed accelerators",
       "value": "220,000+ GPUs"
@@ -47,14 +47,14 @@ window.atlasSites = [
         "operational": 130
       },
       "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
-      "note": "SpaceX disclosed about 130 MW of compute power for the first cluster. This is a partial figure for the Memphis site."
+      "note": "The first cluster accounts for 130 MW of documented compute power. The 1.7 GW figure covers multiple sites and has no campus-level split."
     },
     "source": {
-      "publisher": "xAI",
-      "date": "2026-05-06",
-      "url": "https://x.ai/news/anthropic-compute-partnership"
+      "publisher": "SpaceX Q3 SEC filing",
+      "date": "2026-10-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
     },
-    "aliases": "Tennessee SpaceX Anthropic Grok"
+    "aliases": "Colossus I Tennessee SpaceX Anthropic Grok"
   },
   {
     "id": "hyperion",
@@ -94,7 +94,7 @@ window.atlasSites = [
       -87.92
     ],
     "status": "operational",
-    "description": "Microsoft confirmed its first Mount Pleasant Fairwater facility was fully operational in June 2026. The AI supercomputer connects to other Azure sites, including Fairwater Atlanta.",
+    "description": "The first Mount Pleasant Fairwater facility is operational. Microsoft is building an adjacent second facility and expects it to be completed in 2028.",
     "source": {
       "publisher": "Microsoft",
       "date": "2026-06-23",
@@ -420,7 +420,7 @@ window.atlasSites = [
   {
     "id": "nebius-vineland",
     "name": "Nebius Vineland",
-    "operator": "Nebius",
+    "operator": "Nebius / DataOne",
     "place": "Vineland, NJ",
     "country": "United States",
     "coords": [
@@ -428,7 +428,7 @@ window.atlasSites = [
       -74.99
     ],
     "status": "operational",
-    "description": "Nebius is serving its Microsoft contract from its New Jersey AI data center. The campus is designed to expand in stages up to 300 MW.",
+    "description": "Nebius is serving Microsoft from its phased Vineland AI campus developed with DataOne. The design provides for expansion up to 300 MW.",
     "scale": {
       "label": "Announced expansion potential",
       "value": "300 MW"
@@ -521,16 +521,17 @@ window.atlasSites = [
       -122.93
     ],
     "status": "operational",
-    "description": "STACK reports operational capacity at its Hillsboro campus, designed for AI, machine learning and cloud computing, with additional buildings planned.",
+    "description": "STACK operates three buildings at its Hillsboro campus for AI, machine learning, and cloud workloads. Two more buildings are planned.",
     "scale": {
       "label": "Operating critical capacity",
       "value": "72 MW"
     },
     "power": {
       "mw": {
-        "operational": 72
+        "operational": 72,
+        "planned": 96
       },
-      "note": "STACK reports 72 MW of operational critical capacity at POR03. Expansion figures are separate."
+      "note": "Buildings A–C provide 72 MW of operating critical capacity. Buildings E and F add 96 MW of planned critical capacity. STACK lists another 25 MW at Building D with near-term availability."
     },
     "source": {
       "publisher": "STACK Infrastructure",
@@ -541,29 +542,520 @@ window.atlasSites = [
   },
   {
     "id": "colossus-2",
-    "name": "Colossus 2",
-    "operator": "xAI",
-    "place": "Southaven, MS",
+    "name": "Colossus II · Macrohard",
+    "operator": "SpaceXAI (xAI)",
+    "place": "Memphis, TN",
     "country": "United States",
     "coords": [
-      34.99,
-      -90
+      35.003,
+      -90.05
     ],
     "status": "operational",
-    "description": "The Southaven AI campus is a separate installation from Colossus 1 in Memphis. SpaceX reported that its first cluster began service in October 2025.",
+    "description": "The original Colossus II installation on Tulane Road brought its first two Blackwell clusters online. SpaceX also reports a wider Colossus II buildout across Memphis and Southaven.",
     "power": {
       "mw": {
         "operational": 430
       },
-      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
-      "note": "SpaceX separately disclosed about 210 MW and 220 MW for the first two clusters in service. Later reports combine both Colossus campuses."
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026021860/filename1.htm",
+      "note": "SpaceX attributed 210 MW and 220 MW to the first two clusters at the Tulane Road site. Later group disclosures cover multiple sites."
     },
     "source": {
-      "publisher": "SpaceX SEC filing",
-      "date": "2026-05-20",
-      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026041365/eu_interviewtranscript06.htm"
+      "publisher": "SpaceX Q3 SEC filing",
+      "date": "2026-10-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
     },
-    "aliases": "Colossus II Mississippi Memphis Grok Anthropic"
+    "aliases": "Colossus 2 Tennessee Tulane Grok Anthropic"
+  },
+  {
+    "id": "crusoe-microsoft-abilene",
+    "name": "Crusoe Abilene · Microsoft",
+    "operator": "Crusoe / Microsoft",
+    "place": "Abilene, TX",
+    "country": "United States",
+    "coords": [
+      32.48,
+      -99.75
+    ],
+    "status": "construction",
+    "description": "Crusoe is building a dedicated Microsoft AI campus on land next to the original Stargate Abilene campus.",
+    "power": {
+      "mw": {
+        "construction": 900
+      },
+      "url": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-new-900-mw-ai-factory-campus-in-abilene-texas-to-support-microsoft-ai-infrastructure",
+      "note": "Announced capacity of the second Abilene campus."
+    },
+    "source": {
+      "publisher": "Crusoe",
+      "date": "2026-07-15",
+      "url": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas"
+    },
+    "aliases": "Texas Azure Lancium"
+  },
+  {
+    "id": "crusoe-childress",
+    "name": "Childress AI Campus",
+    "operator": "Crusoe / Lancium",
+    "place": "Childress, TX",
+    "country": "United States",
+    "coords": [
+      34.43,
+      -100.23
+    ],
+    "status": "planned",
+    "description": "Crusoe and Lancium announced a 270-acre campus for training or inference with an expected construction start in the third quarter of 2026.",
+    "power": {
+      "mw": {
+        "planned": 1000
+      },
+      "note": "Grid-connected capacity at full buildout."
+    },
+    "source": {
+      "publisher": "Crusoe",
+      "date": "2026-07-15",
+      "url": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas"
+    },
+    "aliases": "Texas AI factory"
+  },
+  {
+    "id": "google-armstrong",
+    "name": "Project Llano",
+    "operator": "Google / Crusoe",
+    "place": "Claude, TX",
+    "country": "United States",
+    "coords": [
+      35.11,
+      -101.36
+    ],
+    "status": "construction",
+    "description": "Crusoe broke ground on Google’s Armstrong County AI campus in June 2025. The site is designed to connect directly to the Serena Goodnight wind farm.",
+    "power": {
+      "mw": {
+        "construction": 900
+      },
+      "url": "https://www.crusoe.ai/resources/blog/crusoes-2025-impact-report",
+      "note": "Crusoe’s published capacity for its Claude campus."
+    },
+    "source": {
+      "publisher": "Crusoe",
+      "date": "2026-10-09",
+      "url": "https://www.crusoe.ai/resources/blog/building-community-in-texas"
+    },
+    "aliases": "Armstrong County Amarillo Texas"
+  },
+  {
+    "id": "stargate-lordstown",
+    "name": "Stargate Lordstown",
+    "operator": "SoftBank / OpenAI",
+    "place": "Lordstown, OH",
+    "country": "United States",
+    "coords": [
+      41.17,
+      -80.86
+    ],
+    "status": "construction",
+    "description": "SoftBank broke ground on this Ohio Stargate site, where it plans to deploy an advanced data center design.",
+    "source": {
+      "publisher": "SoftBank Group",
+      "date": "2025-09-23",
+      "url": "https://group.softbank/en/news/press/20250924"
+    },
+    "aliases": "Ohio Trumbull County"
+  },
+  {
+    "id": "sbenergy-borden",
+    "name": "SB Energy Borden County",
+    "operator": "SB Energy",
+    "place": "Borden County, TX",
+    "country": "United States",
+    "coords": [
+      32.74,
+      -101.43
+    ],
+    "status": "planned",
+    "description": "SB Energy lists a Borden County data center campus in its digital infrastructure portfolio.",
+    "power": {
+      "mw": {
+        "planned": 840
+      },
+      "note": "Approximate total site capacity published by the developer."
+    },
+    "source": {
+      "publisher": "SB Energy",
+      "date": null,
+      "url": "https://sbenergy.com/digital-infrastructure/"
+    },
+    "aliases": "Texas"
+  },
+  {
+    "id": "meta-prometheus",
+    "name": "Prometheus",
+    "operator": "Meta",
+    "place": "New Albany, OH",
+    "country": "United States",
+    "coords": [
+      40.08,
+      -82.76
+    ],
+    "status": "operational",
+    "description": "Meta confirmed that this Ohio supercluster trained its Muse Wonder models. Prometheus uses high-density racks with closed-loop cooling.",
+    "source": {
+      "publisher": "Meta",
+      "date": "2026-10-19",
+      "url": "https://datacenters.atmeta.com/2026/10/new-albany-where-ohios-community-spirit-meets-the-frontier-of-ai/"
+    },
+    "aliases": "Ohio Columbus Muse Wonder supercluster"
+  },
+  {
+    "id": "meta-cheyenne",
+    "name": "Meta Cheyenne",
+    "operator": "Meta",
+    "place": "Cheyenne, WY",
+    "country": "United States",
+    "coords": [
+      41.12,
+      -104.74
+    ],
+    "status": "construction",
+    "description": "Meta broke ground on an AI-optimized campus in Cheyenne in 2024.",
+    "source": {
+      "publisher": "Meta",
+      "date": "2024-07-02",
+      "url": "https://datacenters.atmeta.com/2024/07/hello-cheyenne/"
+    },
+    "aliases": "Wyoming Laramie County"
+  },
+  {
+    "id": "nebius-independence",
+    "name": "Nebius Independence",
+    "operator": "Nebius",
+    "place": "Independence, MO",
+    "country": "United States",
+    "coords": [
+      39.087,
+      -94.34
+    ],
+    "status": "construction",
+    "description": "Nebius broke ground in May 2026 on the first phase of a four-building AI campus at Route 78 and Little Blue Parkway.",
+    "scale": {
+      "label": "Potential campus capacity",
+      "value": "Up to 1.2 GW"
+    },
+    "source": {
+      "publisher": "Nebius",
+      "date": "2026-05-12",
+      "url": "https://nebius.com/newsroom/nebius-breaks-ground-on-gigawatt-scale-ai-factory-in-independence-missouri"
+    },
+    "aliases": "Missouri Kansas City Jackson County"
+  },
+  {
+    "id": "polaris-2",
+    "name": "Polaris Forge 2",
+    "operator": "Applied Digital",
+    "place": "Harwood, ND",
+    "country": "United States",
+    "coords": [
+      46.98,
+      -96.88
+    ],
+    "status": "construction",
+    "description": "Applied Digital is building two facilities for AI and high-performance computing near Harwood. An unnamed hyperscaler leased the first 200 MW.",
+    "power": {
+      "mw": {
+        "construction": 300
+      },
+      "note": "Total capacity of the two buildings under construction."
+    },
+    "source": {
+      "publisher": "Applied Digital SEC filing",
+      "date": "2026-10-07",
+      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000059/apld-20260831.htm"
+    },
+    "aliases": "North Dakota Fargo"
+  },
+  {
+    "id": "delta-forge-1",
+    "name": "Delta Forge 1",
+    "operator": "Applied Digital",
+    "place": "Boyce, LA",
+    "country": "United States",
+    "coords": [
+      31.39,
+      -92.67
+    ],
+    "status": "construction",
+    "description": "Applied Digital is building two high-density facilities for a hyperscale customer in Rapides Parish.",
+    "power": {
+      "mw": {
+        "construction": 300
+      },
+      "note": "Critical IT load across the two buildings. The utility supply rating is 430 MW."
+    },
+    "source": {
+      "publisher": "Applied Digital SEC filing",
+      "date": "2026-10-07",
+      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000059/apld-20260831.htm"
+    },
+    "aliases": "Louisiana Alexandria Rapides Parish"
+  },
+  {
+    "id": "colossus-2-macroharder",
+    "name": "Colossus II · Macroharder",
+    "operator": "SpaceXAI (xAI)",
+    "place": "Southaven, MS",
+    "country": "United States",
+    "coords": [
+      34.994,
+      -90.06
+    ],
+    "status": "construction",
+    "description": "Mississippi announced this Stateline Road expansion as MACROHARDRR. SpaceXAI reported GB300 GPUs installed for training in October.",
+    "scale": {
+      "label": "Reported installed accelerators",
+      "value": "220,000 GB300 GPUs"
+    },
+    "source": {
+      "publisher": "SpaceXAI operator update",
+      "date": "2026-10-31",
+      "url": "https://x.com/elonmusk/status/2116587474021691629"
+    },
+    "aliases": "Colossus 2 Macrohardrr Mississippi Memphis Grok"
+  },
+  {
+    "id": "colossus-2-gun-range",
+    "name": "Colossus II · Gun Range",
+    "operator": "SpaceXAI (xAI)",
+    "place": "Southaven, MS",
+    "country": "United States",
+    "coords": [
+      34.987,
+      -90.052
+    ],
+    "status": "construction",
+    "description": "SpaceXAI is building out a training facility at the former Southaven police training site. The operator targeted the end of November 2026 for service.",
+    "scale": {
+      "label": "Target accelerator deployment",
+      "value": "220,000 GB300 GPUs"
+    },
+    "source": {
+      "publisher": "SpaceXAI operator update",
+      "date": "2026-10-31",
+      "url": "https://x.com/elonmusk/status/2116587474021691629"
+    },
+    "aliases": "Colossus 2 Mississippi Memphis Tulane Grok"
+  },
+  {
+    "id": "colossus-2-spam",
+    "name": "Colossus II · Spam",
+    "operator": "SpaceXAI (xAI)",
+    "place": "Southaven, MS",
+    "country": "United States",
+    "coords": [
+      34.994,
+      -90.041
+    ],
+    "status": "construction",
+    "description": "SpaceXAI is converting a former Hormel facility to run AI inference. The operator targeted December 2026 for service.",
+    "scale": {
+      "label": "Target accelerator deployment",
+      "value": "About 200,000 GB300 GPUs"
+    },
+    "source": {
+      "publisher": "SpaceXAI operator update",
+      "date": "2026-10-31",
+      "url": "https://x.com/elonmusk/status/2116587474021691629"
+    },
+    "aliases": "Colossus 2 Mississippi Memphis Hormel Tulane Grok"
+  },
+  {
+    "id": "ports-pike",
+    "name": "PORTS-Pike Technology Campus",
+    "operator": "SB Energy / OpenAI / NVIDIA",
+    "place": "Piketon, OH",
+    "country": "United States",
+    "coords": [
+      38.99,
+      -83.01
+    ],
+    "status": "planned",
+    "description": "OpenAI plans to use this multi-phase AI campus at the U.S. Department of Energy’s Portsmouth site. SB Energy is the developer and operator.",
+    "power": {
+      "mw": {
+        "planned": 8000
+      },
+      "url": "https://sbenergy.com/nvidia-ai-compute-ports-pike-ohio/",
+      "note": "Target IT capacity across all phases. The initial 4.25 GW design and later 3.75 GW option are included in the total."
+    },
+    "source": {
+      "publisher": "OpenAI",
+      "date": "2026-08-17",
+      "url": "https://openai.com/index/openai-joins-ports-pike-project/"
+    },
+    "aliases": "Ohio Portsmouth Pike County SoftBank Stargate"
+  },
+  {
+    "id": "stargate-shackelford",
+    "name": "Stargate Shackelford · Frontier",
+    "operator": "Vantage / Oracle / OpenAI",
+    "place": "Shackelford County, TX",
+    "country": "United States",
+    "coords": [
+      32.61,
+      -99.53
+    ],
+    "status": "construction",
+    "description": "The Shackelford County Stargate development is building an AI campus with a dedicated power microgrid.",
+    "power": {
+      "mw": {
+        "construction": 1400
+      },
+      "url": "https://vantage-dc.com/data-center-locations/north-america/shackelford-county-tx",
+      "note": "Vantage’s design capacity for the ten-building Frontier campus. Buildings will be delivered in phases."
+    },
+    "source": {
+      "publisher": "Oracle",
+      "date": null,
+      "url": "https://www.oracle.com/data-centers/shackelford-county/"
+    },
+    "aliases": "Texas Vantage Frontier Abilene"
+  },
+  {
+    "id": "polaris-3",
+    "name": "Polaris Forge 3",
+    "operator": "Applied Digital",
+    "place": "Center, ND",
+    "country": "United States",
+    "coords": [
+      47.18,
+      -101.32
+    ],
+    "status": "construction",
+    "description": "Two buildings are under construction in Oliver County for an unnamed hyperscaler’s AI and high-performance computing workloads.",
+    "power": {
+      "mw": {
+        "construction": 300
+      },
+      "note": "Critical IT load across the two buildings."
+    },
+    "source": {
+      "publisher": "Applied Digital SEC filing",
+      "date": "2026-10-07",
+      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000059/apld-20260831.htm"
+    },
+    "aliases": "North Dakota Oliver County Hannover"
+  },
+  {
+    "id": "nebius-highridge",
+    "name": "Nebius Highridge",
+    "operator": "Nebius",
+    "place": "Butler Township, PA",
+    "country": "United States",
+    "coords": [
+      40.74,
+      -76.35
+    ],
+    "status": "planned",
+    "description": "Nebius proposed an owned AI factory at Highridge Business Park in Schuylkill County and announced that it secured land and power.",
+    "power": {
+      "mw": {
+        "planned": 1200
+      },
+      "note": "Up to 1.2 GW of power secured for the proposed campus."
+    },
+    "source": {
+      "publisher": "Nebius",
+      "date": "2026-05-13",
+      "url": "https://nebius.com/newsroom/nebius-reports-first-quarter-2026-financial-results"
+    },
+    "aliases": "Pennsylvania Schuylkill County Highridge Business Park"
+  },
+  {
+    "id": "aws-falls-township",
+    "name": "AWS Keystone Trade Center",
+    "operator": "Amazon Web Services",
+    "place": "Falls Township, PA",
+    "country": "United States",
+    "coords": [
+      40.15,
+      -74.76
+    ],
+    "status": "construction",
+    "description": "Amazon identified Falls Township as part of its Pennsylvania cloud and AI investment. The township confirmed construction at the Keystone Trade Center.",
+    "source": {
+      "publisher": "Falls Township",
+      "date": "2026-07-28",
+      "url": "https://fallstwp.com/resources/news/article/?id=11671"
+    },
+    "aliases": "Pennsylvania Bucks County"
+  },
+  {
+    "id": "aws-salem-township",
+    "name": "AWS Salem Township Innovation Campus",
+    "operator": "Amazon Web Services",
+    "place": "Salem Township, PA",
+    "country": "United States",
+    "coords": [
+      41.09,
+      -76.15
+    ],
+    "status": "operational",
+    "description": "Amazon operates this campus near the Susquehanna nuclear station and reports additional construction. Talen Energy supplies power for AI and cloud workloads.",
+    "source": {
+      "publisher": "Amazon Web Services",
+      "date": null,
+      "url": "https://www.amazoninnovationinpa.com/salem-township-innovation-campus/"
+    },
+    "aliases": "Pennsylvania Luzerne County Susquehanna Cumulus"
+  },
+  {
+    "id": "coreweave-lancaster",
+    "name": "CoreWeave Lancaster",
+    "operator": "Chirisa Technology Parks / CoreWeave",
+    "place": "Lancaster, PA",
+    "country": "United States",
+    "coords": [
+      40.05,
+      -76.29
+    ],
+    "status": "construction",
+    "description": "Chirisa Technology Parks is redeveloping former printing facilities for CoreWeave’s AI infrastructure. Machine Investment Group and Blue Owl joined the development venture.",
+    "power": {
+      "mw": {
+        "construction": 100,
+        "planned": 200
+      },
+      "url": "https://investors.coreweave.com/financials/quarterly-results/",
+      "note": "Initial 100 MW project with an option to expand to 300 MW total."
+    },
+    "source": {
+      "publisher": "Chirisa Technology Parks",
+      "date": "2025-08-25",
+      "url": "https://chirisatechnologyparks.com/blue-owl-and-chirisa-technology-parks-close-4-billion-joint-venture-partnership-including-machine-investment-group-for-lancaster-campus/"
+    },
+    "aliases": "Pennsylvania Lancaster County"
+  },
+  {
+    "id": "colossus-2-minihard",
+    "name": "Colossus II · Minihard",
+    "operator": "SpaceXAI (xAI)",
+    "place": "Tulane Road, Memphis metro",
+    "country": "United States",
+    "coords": [
+      34.999,
+      -90.05
+    ],
+    "status": "construction",
+    "description": "SpaceXAI developed this expansion on an adjacent Tulane Road parcel near the Tennessee–Mississippi line. Its October update reports GB300 GPUs installed for training.",
+    "scale": {
+      "label": "Reported installed accelerators",
+      "value": "220,000 GB300 GPUs"
+    },
+    "source": {
+      "publisher": "SpaceXAI operator update",
+      "date": "2026-10-31",
+      "url": "https://x.com/elonmusk/status/2116587474021691629"
+    },
+    "aliases": "Colossus 2 Southaven Tennessee Mississippi Memphis Grok"
   },
   {
     "id": "telus-rimouski",
@@ -812,16 +1304,18 @@ window.atlasSites = [
       141.65
     ],
     "status": "construction",
-    "description": "SoftBank is building an AI campus in Hokkaido and plans to start operations with a 50 MW phase in its fiscal year ending March 2027.",
+    "description": "SoftBank is building an AI campus in Hokkaido, with an initial 50 MW phase and room to expand beyond 300 MW.",
     "scale": {
       "label": "Planned first phase",
       "value": "50 MW"
     },
     "power": {
       "mw": {
-        "construction": 50
+        "construction": 50,
+        "planned": 250
       },
-      "note": "SoftBank’s announced capacity for the first phase under construction."
+      "url": "https://www.softbank.jp/business/service/platform/datacenter/tomakomai",
+      "note": "SoftBank expects 50 MW at opening and more than 300 MW of total receiving capacity at full scale. The expansion arc uses the 250 MW difference as a lower bound."
     },
     "source": {
       "publisher": "SoftBank",
@@ -1025,5 +1519,337 @@ window.atlasSites = [
       "url": "https://ixafrica.co.ke/kenyas-cloud-ai-capability-expands-with-ixafrica-data-centres-4-5mw-hyperscale-facility/"
     },
     "aliases": "East Africa"
+  },
+  {
+    "id": "meta-alberta",
+    "name": "Meta Sturgeon County",
+    "operator": "Meta",
+    "place": "Sturgeon County, Alberta",
+    "country": "Canada",
+    "coords": [
+      53.73,
+      -113.42
+    ],
+    "status": "construction",
+    "description": "Meta broke ground on its first Canadian data center in July 2026. The Alberta campus is designed for AI workloads.",
+    "power": {
+      "mw": {
+        "construction": 1000
+      },
+      "note": "Meta’s announced capacity for the campus."
+    },
+    "source": {
+      "publisher": "Meta",
+      "date": "2026-07-08",
+      "url": "https://about.fb.com/news/2026/07/breaking-ground-on-metas-first-data-center-in-canada/"
+    },
+    "aliases": "Alberta Edmonton"
+  },
+  {
+    "id": "firmus-tailem-bend",
+    "name": "Project Southgate · Tailem Bend",
+    "operator": "Firmus",
+    "place": "Tailem Bend, South Australia",
+    "country": "Australia",
+    "coords": [
+      -35.25,
+      139.46
+    ],
+    "status": "planned",
+    "description": "Firmus is seeking approvals for an AI factory near Murray Bridge as part of the Southgate program.",
+    "power": {
+      "mw": {
+        "planned": 1000
+      },
+      "note": "Planned critical IT load at full buildout, subject to approval. The proposed power connection is 1.2 GW."
+    },
+    "source": {
+      "publisher": "Firmus",
+      "date": null,
+      "url": "https://firmus.co/sa-community"
+    },
+    "aliases": "Murray Bridge"
+  },
+  {
+    "id": "firmus-stirling-north",
+    "name": "Project Southgate · Stirling North",
+    "operator": "Firmus",
+    "place": "Stirling North, South Australia",
+    "country": "Australia",
+    "coords": [
+      -32.48,
+      137.84
+    ],
+    "status": "planned",
+    "description": "Firmus is seeking approvals for an AI factory near Port Augusta as part of the Southgate program.",
+    "power": {
+      "mw": {
+        "planned": 1300
+      },
+      "note": "Planned critical IT load at full buildout, subject to approval. The proposed power connection is 1.5 GW."
+    },
+    "source": {
+      "publisher": "Firmus",
+      "date": null,
+      "url": "https://firmus.co/sa-community"
+    },
+    "aliases": "Port Augusta"
+  },
+  {
+    "id": "nscale-glomfjord",
+    "name": "Nscale Glomfjord",
+    "operator": "Nscale",
+    "place": "Glomfjord, Nordland",
+    "country": "Norway",
+    "coords": [
+      66.82,
+      13.94
+    ],
+    "status": "operational",
+    "description": "Nscale operates an AI data center in Glomfjord with capacity to expand.",
+    "power": {
+      "mw": {
+        "operational": 30,
+        "planned": 30
+      },
+      "note": "Nscale reports 30 MW of live compute capacity and potential to expand to 60 MW total."
+    },
+    "source": {
+      "publisher": "Nscale",
+      "date": null,
+      "url": "https://www.nscale.com/ai-infrastructure"
+    },
+    "aliases": "Meløy"
+  },
+  {
+    "id": "groq-dammam",
+    "name": "GroqCloud Dammam",
+    "operator": "Groq / HUMAIN",
+    "place": "Dammam",
+    "country": "Saudi Arabia",
+    "coords": [
+      26.42,
+      50.09
+    ],
+    "status": "operational",
+    "description": "GroqCloud confirmed AI inference service from its Dammam data center and announced funding for additional accelerator deployments in Saudi Arabia.",
+    "source": {
+      "publisher": "Groq / HUMAIN",
+      "date": "2025-02-10",
+      "url": "https://groq.humain.ai/saudi-arabia-announces-1-5-billion-expansion-to-fuel-ai-powered-economy-with-groq/"
+    },
+    "aliases": "Saudi Arabia LPU inference Aramco"
+  },
+  {
+    "id": "airtrunk-jhb2",
+    "name": "AirTrunk JHB2",
+    "operator": "AirTrunk",
+    "place": "Iskandar Puteri, Johor",
+    "country": "Malaysia",
+    "coords": [
+      1.47,
+      103.63
+    ],
+    "status": "construction",
+    "description": "AirTrunk started building its second Johor campus during its 2025 financial year. The campus is designed for cloud and AI workloads.",
+    "power": {
+      "mw": {
+        "construction": 270
+      },
+      "url": "https://airtrunk.com/location/jhb2-johor/",
+      "note": "Published campus design capacity of over 270 MW. AirTrunk has not specified a phase breakdown."
+    },
+    "source": {
+      "publisher": "AirTrunk",
+      "date": null,
+      "url": "https://airtrunk.com/wp-content/uploads/2025/10/AT_Sustainability-Report-2025-Final.pdf"
+    },
+    "aliases": "Johor Bahru"
+  },
+  {
+    "id": "nebius-lappeenranta",
+    "name": "Nebius Lappeenranta",
+    "operator": "Nebius / Polarnode",
+    "place": "Lappeenranta, South Karelia",
+    "country": "Finland",
+    "coords": [
+      61.02,
+      28.27
+    ],
+    "status": "construction",
+    "description": "Nebius and Polarnode are building a multi-building AI factory in the Pajarila area. The first phase is expected to go live in 2027.",
+    "scale": {
+      "label": "Potential campus capacity",
+      "value": "Up to 310 MW"
+    },
+    "source": {
+      "publisher": "City of Lappeenranta",
+      "date": "2026-03-31",
+      "url": "https://www.lappeenranta.fi/fi/ajankohtaista/exceptional-data-center-investment-in-lappeenranta-nebius-to-construct-ai-factory-to-pajarila"
+    },
+    "aliases": "Finland Pajarila"
+  },
+  {
+    "id": "softbank-sakai",
+    "name": "Osaka Sakai AI Data Center",
+    "operator": "SoftBank",
+    "place": "Sakai, Osaka",
+    "country": "Japan",
+    "coords": [
+      34.59,
+      135.43
+    ],
+    "status": "construction",
+    "description": "SoftBank is adapting the former Sharp display factory into an AI campus with a target to open in its fiscal year ending March 2028.",
+    "power": {
+      "mw": {
+        "construction": 140
+      },
+      "url": "https://www.softbank.jp/en/corp/sustainability/materiality/next-gen-infra/",
+      "note": "SoftBank’s announced power capacity for the first opening milestone."
+    },
+    "source": {
+      "publisher": "SoftBank",
+      "date": "2026-05-11",
+      "url": "https://www.softbank.jp/en/corp/news/press/sbkk/2026/20260511_01/"
+    },
+    "aliases": "Osaka Japan Sharp Brain Data Center"
+  },
+  {
+    "id": "ecodatacenter-borlange",
+    "name": "Kvarnsveden AI Campus",
+    "operator": "EcoDataCenter / Mistral AI",
+    "place": "Borlänge, Dalarna",
+    "country": "Sweden",
+    "coords": [
+      60.51,
+      15.39
+    ],
+    "status": "construction",
+    "description": "EcoDataCenter started construction at the former Kvarnsveden paper mill in 2025. Mistral plans to deploy Vera Rubin GPUs at the campus.",
+    "power": {
+      "mw": {
+        "construction": 24
+      },
+      "url": "https://ecodatacenter.tech/hubfs/Annual%20Report%202025_EcoDC%20Holding%20AB_ENG.pdf",
+      "note": "Combined design capacity for buildings B1 and B2, as reported in the 2025 annual report."
+    },
+    "source": {
+      "publisher": "EcoDataCenter",
+      "date": "2026-02-11",
+      "url": "https://ecodatacenter.tech/press/mistral-ai-and-ecodatacenter-partner-to-build-ai-focused-data-center-in-sweden-3431886"
+    },
+    "aliases": "Sweden Borlange EDC2"
+  },
+  {
+    "id": "start-campus-sines",
+    "name": "SINES Data Campus",
+    "operator": "Start Campus / Nscale / Microsoft",
+    "place": "Sines, Setúbal",
+    "country": "Portugal",
+    "coords": [
+      37.96,
+      -8.88
+    ],
+    "status": "operational",
+    "description": "Start Campus has opened SIN01 and is developing five additional buildings. Nscale selected Sines for a Microsoft AI accelerator deployment.",
+    "power": {
+      "mw": {
+        "operational": 37.5
+      },
+      "note": "Capacity reported for SIN01. Start Campus lists five further buildings of 200 MW each in various stages of development and construction."
+    },
+    "source": {
+      "publisher": "Start Campus",
+      "date": null,
+      "url": "https://www.startcampus.pt/sustainability_update_2025"
+    },
+    "aliases": "Sines Portugal SIN01 SIN02"
+  },
+  {
+    "id": "nscale-loughton",
+    "name": "Nscale Loughton",
+    "operator": "Nscale",
+    "place": "Loughton, Essex",
+    "country": "United Kingdom",
+    "coords": [
+      51.65,
+      0.06
+    ],
+    "status": "planned",
+    "description": "Nscale lists a high-density AI campus near London designed for liquid-cooled accelerator deployments.",
+    "power": {
+      "mw": {
+        "planned": 90
+      },
+      "note": "Potential power allocation at full buildout."
+    },
+    "source": {
+      "publisher": "Nscale",
+      "date": null,
+      "url": "https://www.nscale.com/ai-infrastructure"
+    },
+    "aliases": "England London Essex UK"
+  },
+  {
+    "id": "airtrunk-jhb3",
+    "name": "AirTrunk JHB3",
+    "operator": "AirTrunk",
+    "place": "Iskandar Puteri, Johor",
+    "country": "Malaysia",
+    "coords": [
+      1.45,
+      103.63
+    ],
+    "status": "planned",
+    "description": "AirTrunk announced this campus alongside JHB4. It reports more than 280 MW of combined planned IT load across the two sites.",
+    "source": {
+      "publisher": "AirTrunk",
+      "date": "2026-04-30",
+      "url": "https://airtrunk.com/airtrunk-doubles-down-in-malaysia-with-two-new-hyperscale-campuses-in-johor-bahru/"
+    },
+    "aliases": "Johor Bahru"
+  },
+  {
+    "id": "airtrunk-jhb4",
+    "name": "AirTrunk JHB4",
+    "operator": "AirTrunk",
+    "place": "Iskandar Puteri, Johor",
+    "country": "Malaysia",
+    "coords": [
+      1.45,
+      103.63
+    ],
+    "status": "planned",
+    "description": "AirTrunk announced this campus alongside JHB3. Its individual IT load has not been published.",
+    "source": {
+      "publisher": "AirTrunk",
+      "date": "2026-04-30",
+      "url": "https://airtrunk.com/airtrunk-doubles-down-in-malaysia-with-two-new-hyperscale-campuses-in-johor-bahru/"
+    },
+    "aliases": "Johor Bahru"
+  },
+  {
+    "id": "coreweave-den01",
+    "name": "atNorth DEN01",
+    "operator": "atNorth / CoreWeave",
+    "place": "Ballerup, Copenhagen",
+    "country": "Denmark",
+    "coords": [
+      55.73,
+      12.38
+    ],
+    "status": "operational",
+    "description": "CoreWeave reported most of its AI computing capacity online at atNorth’s Copenhagen data center in October 2026. The site has a district heating agreement to reuse surplus heat.",
+    "scale": {
+      "label": "CoreWeave IT capacity target",
+      "value": "22.5 MW"
+    },
+    "source": {
+      "publisher": "CoreWeave",
+      "date": "2026-10-27",
+      "url": "https://coreweave.com/news/coreweave-expands-global-ai-cloud-platform-with-new-capacity-in-denmark-and-first-ai-network-backbone"
+    },
+    "aliases": "Denmark Copenhagen Ballerup"
   }
 ];

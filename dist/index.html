@@ -9,11 +9,11 @@
   <link rel="icon" type="image/svg+xml" href="./atlas.svg">
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script defer src="./vendor/leaflet.js"></script>
   <script defer src="./vendor/leaflet.markercluster.js"></script>
   <script defer src="./data/basemap.js"></script>
-  <script defer src="./data/sites.js"></script>
+  <script defer src="./data/sites.js?v=20261105"></script>
   <script defer src="./atlas.js?v=3"></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <a href="./index.html" class="brand" aria-label="Compute Atlas home">
-        <img src="./atlas.svg" width="34" height="34" alt="">
+        <img src="./atlas.svg" width="28" height="28" alt="">
         <span>Compute<span class="brand-accent">Atlas</span></span>
       </a>
       <nav aria-label="Main navigation">
@@ -50,11 +50,7 @@
 
   <main id="explore" class="shell">
     <div class="intro">
-      <div class="intro-copy">
-        <div class="eyebrow"><span></span> GLOBAL INFRASTRUCTURE INDEX</div>
-        <h1>The AI data center <em>atlas.</em></h1>
-        <p>Explore the campuses powering AI today and the ones being built for tomorrow.</p>
-      </div>
+      <h1>The AI data center <em>atlas.</em></h1>
       <dl class="stats" aria-label="Atlas coverage">
         <div><dd id="stat-total">—</dd><dt>Tracked sites</dt></div>
         <div><dd id="stat-us">—</dd><dt>U.S. sites</dt></div>
@@ -86,7 +82,7 @@
               <span><i class="status-mark planned"></i> Planned</span>
             </div>
             <div class="legend-row legend-power">
-              <span>Size by documented MW</span>
+              <span>Area by documented MW</span>
               <span><i class="unknown-power-key"></i> MW unavailable</span>
               <span id="legend-coverage"></span>
             </div>
@@ -160,7 +156,7 @@
         <div><dt><i class="status-mark construction"></i> Under construction</dt><dd>Groundbreaking or physical work is confirmed. No operational AI phase has been verified.</dd></div>
         <div><dt><i class="status-mark planned"></i> Planned</dt><dd>A site and project are public, with no verified start of physical work. Plans may change.</dd></div>
       </dl>
-      <p>Circle area above a minimum size scales with documented power capacity in megawatts (MW). Each arc shows a phase’s share of that capacity. A campus can contribute MW to several phases, and filters apply to the overall site status. Dashed circles mark sites or groups with no documented MW.</p>
+      <p>Circle area above a 20-pixel minimum diameter scales in proportion to documented power capacity in megawatts (MW). Each arc shows a phase’s share of that capacity. A campus can contribute MW to several phases, and filters apply to the overall site status. Dashed circles mark sites or groups with no documented MW.</p>
       <p>Each site links to public evidence and pins mark approximate locations. Capacity figures use the source’s definition, such as critical IT load or total facility capacity. They represent installed or announced capacity. Totals may cover only part of a campus, and cluster labels show how many sites report a figure.</p>
       <button type="button" id="download" class="download"><svg class="icon"><use href="#icon-download"/></svg> Download the site data (CSV)</button>
     </div>
