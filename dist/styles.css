@@ -207,7 +207,8 @@ h1 em { color: var(--mint); font-style: normal; }
 .legend-row { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .legend-row > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .legend-power { color: #a7bad0; font-weight: 650; }
-.unknown-power-key { width: 9px; height: 9px; border: 1px dashed #a8b9ce; border-radius: 50%; }
+.unknown-power-key, .power-unknown { border: 1px dashed #a8b9ce; transform: rotate(45deg); }
+.unknown-power-key { width: 8px; height: 8px; }
 .map-notice { inset: 50% auto auto 50%; transform: translate(-50%, -50%); padding: 10px 12px; width: max-content; max-width: 85%; color: var(--muted); font-size: 13px; }
 #map .leaflet-control-attribution, #map .leaflet-control-scale-line {
   background: #0e1723d9;
@@ -240,16 +241,16 @@ h1 em { color: var(--mint); font-style: normal; }
 .status-mark.planned { background: transparent; border: 1.5px solid var(--status); }
 .site-marker, .cluster-marker {
   display: grid !important;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px #1423339c, 0 2px 12px #0005;
+  place-items: center;
 }
 .power-ring {
-  display: grid;
-  padding: 2.5px;
+  position: relative;
   border-radius: 50%;
 }
-.power-unknown { padding: 0; border: 1.5px dashed #a8b9ce; }
+.power-unknown { width: 11px; height: 11px; background: #1b2a3a; }
 .power-center {
+  position: absolute;
+  inset: min(16%, 4px);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -257,9 +258,8 @@ h1 em { color: var(--mint); font-style: normal; }
   color: #f4f8fb;
   font: 11px/1 var(--mono);
 }
-.site-marker .status-mark { width: 8px; height: 8px; }
-.site-marker.active, .site-marker:hover, .site-marker:focus-visible { outline: 2px solid var(--status); outline-offset: 3px; }
-.cluster-marker:hover, .cluster-marker:focus-visible { outline: 2px solid #e2f4fa; outline-offset: 3px; }
+.site-marker:is(.active, :hover) > *, .cluster-marker:hover > * { filter: brightness(1.35); }
+.site-marker:focus-visible, .cluster-marker:focus-visible { outline: 2px solid var(--status, #e2f4fa); outline-offset: 2px; border-radius: 5px; }
 #map .leaflet-tooltip {
   padding: 5px 8px;
   max-width: 285px;
@@ -273,6 +273,7 @@ h1 em { color: var(--mint); font-style: normal; }
 }
 #map .leaflet-tooltip-top::before { border-top-color: #40536a; }
 .tooltip-subtitle { display: block; margin-top: 3px; color: #a7bad0; font-weight: 650; }
+.method-inner p a { color: var(--mint); text-decoration: underline; }
 .power-stages { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 5px; color: #bdcde0; font-size: 10px; }
 .power-stages:empty { display: none; }
 .power-stages > span { display: inline-flex; align-items: center; gap: 5px; }

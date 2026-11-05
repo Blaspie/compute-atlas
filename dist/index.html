@@ -9,12 +9,12 @@
   <link rel="icon" type="image/svg+xml" href="./atlas.svg">
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
   <script defer src="./vendor/leaflet.js"></script>
   <script defer src="./vendor/leaflet.markercluster.js"></script>
   <script defer src="./data/basemap.js"></script>
-  <script defer src="./data/sites.js?v=20261105"></script>
-  <script defer src="./atlas.js?v=3"></script>
+  <script defer src="./data/sites.js?v=20261105-epoch"></script>
+  <script defer src="./atlas.js?v=4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -82,7 +82,7 @@
               <span><i class="status-mark planned"></i> Planned</span>
             </div>
             <div class="legend-row legend-power">
-              <span>Area by documented MW</span>
+              <span>Area by MW</span>
               <span><i class="unknown-power-key"></i> MW unavailable</span>
               <span id="legend-coverage"></span>
             </div>
@@ -95,7 +95,7 @@
             <p class="detail-location" id="detail-location"></p>
             <p class="detail-description" id="detail-description"></p>
             <div class="detail-power">
-              <dl class="detail-power-heading"><dt>Documented power</dt><dd id="detail-power-total"></dd></dl>
+              <dl class="detail-power-heading"><dt id="detail-power-label">Power capacity</dt><dd id="detail-power-total"></dd></dl>
               <div id="detail-power-stages"></div>
               <p id="detail-power-note" hidden></p>
               <a id="detail-power-source" target="_blank" rel="noopener noreferrer" hidden>Power source <svg class="icon"><use href="#icon-external"/></svg></a>
@@ -156,8 +156,9 @@
         <div><dt><i class="status-mark construction"></i> Under construction</dt><dd>Groundbreaking or physical work is confirmed. No operational AI phase has been verified.</dd></div>
         <div><dt><i class="status-mark planned"></i> Planned</dt><dd>A site and project are public, with no verified start of physical work. Plans may change.</dd></div>
       </dl>
-      <p>Circle area above a 20-pixel minimum diameter scales in proportion to documented power capacity in megawatts (MW). Each arc shows a phase’s share of that capacity. A campus can contribute MW to several phases, and filters apply to the overall site status. Dashed circles mark sites or groups with no documented MW.</p>
-      <p>Each site links to public evidence and pins mark approximate locations. Capacity figures use the source’s definition, such as critical IT load or total facility capacity. They represent installed or announced capacity. Totals may cover only part of a campus, and cluster labels show how many sites report a figure.</p>
+      <p>Circle area is directly proportional to capacity in megawatts (MW). A 1,000 MW circle is 18 pixels across. Each arc shows a phase’s share of capacity. Status filters apply to the overall site. Dashed diamonds mark sites or groups without a power figure.</p>
+      <p>≈ marks an estimate. Site details identify the basis for each figure. GPU-based estimates use public accelerator counts, manufacturer server or rack ratings, and a 14% allowance for other IT equipment. They describe estimated IT capacity, excluding facility overhead.</p>
+      <p>Pins mark approximate locations. Published figures use the source’s definition, such as critical IT load or total facility capacity. Selected estimates are adapted under the Creative Commons Attribution license. <a href="https://epoch.ai/data/data-centers-documentation" target="_blank" rel="noopener noreferrer">Epoch AI, AI data centers</a>, accessed November 5, 2026.</p>
       <button type="button" id="download" class="download"><svg class="icon"><use href="#icon-download"/></svg> Download the site data (CSV)</button>
     </div>
   </dialog>

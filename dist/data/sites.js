@@ -100,7 +100,17 @@ window.atlasSites = [
       "date": "2026-06-23",
       "url": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/"
     },
-    "aliases": "Racine Wisconsin Azure"
+    "aliases": "Racine Wisconsin Azure",
+    "power": {
+      "mw": {
+        "operational": 369,
+        "construction": 368,
+        "planned": 1526
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/microsoft-fairwater-wisconsin",
+      "note": "Epoch models 369 MW in the first facility, another 368 MW in the adjacent second facility, and 1,526 MW in the later nine-building buildout."
+    }
   },
   {
     "id": "rainier",
@@ -119,7 +129,16 @@ window.atlasSites = [
       "date": "2025-11-03",
       "url": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-project-rainier-online-amazon-nova-amazon-bedrock-and-more-november-3-2025/"
     },
-    "aliases": "AWS Anthropic Claude Indiana"
+    "aliases": "AWS Amazon Anthropic Claude Indiana Project Rainier New Carlisle",
+    "power": {
+      "mw": {
+        "operational": 1037,
+        "construction": 888
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle",
+      "note": "Epoch estimates 1,037 MW of operating IT load in New Carlisle and 888 MW more in its tracked expansion."
+    }
   },
   {
     "id": "meta-el-paso",
@@ -211,26 +230,34 @@ window.atlasSites = [
     "id": "fairwater-ga",
     "name": "Fairwater Atlanta",
     "operator": "Microsoft",
-    "place": "Atlanta metro, GA",
+    "place": "Fayetteville, GA",
     "country": "United States",
     "coords": [
-      33.76,
-      -84.61
+      33.46,
+      -84.53
     ],
     "status": "operational",
-    "description": "Microsoft says its Greater Atlanta AI supercomputers are running workloads. Fairwater Atlanta links directly with the Wisconsin site as part of its distributed AI system.",
+    "description": "Microsoft’s Fairwater AI installation in Fayetteville connects to the Wisconsin site as part of a distributed training system.",
     "source": {
       "publisher": "Microsoft Azure",
       "date": "2025-12-09",
       "url": "https://azure.microsoft.com/en-us/blog/microsofts-commitment-to-supporting-cloud-infrastructure-demand-in-the-united-states/"
     },
-    "aliases": "Georgia Douglasville Lithia Springs"
+    "aliases": "Georgia Atlanta metro Fayette County Azure",
+    "power": {
+      "mw": {
+        "operational": 636
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/microsoft-fairwater-atlanta",
+      "note": "Estimated operating IT capacity at the Fayetteville site. The figure covers this location within Microsoft’s distributed AI infrastructure."
+    }
   },
   {
     "id": "project-jupiter",
     "name": "Project Jupiter",
     "operator": "Oracle / OpenAI",
-    "place": "Doña Ana County, NM",
+    "place": "Santa Teresa, NM",
     "country": "United States",
     "coords": [
       31.9,
@@ -243,7 +270,15 @@ window.atlasSites = [
       "date": "2026-09-01",
       "url": "https://www.oracle.com/news/announcement/blog/the-work-came-home-2026-09-01/"
     },
-    "aliases": "Santa Teresa New Mexico"
+    "aliases": "Stargate New Mexico Santa Teresa Doña Ana County Oracle OpenAI",
+    "power": {
+      "mw": {
+        "construction": 1750
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-new-mexico",
+      "note": "Epoch’s projected IT capacity for the campus development. This figure covers the data center equipment load."
+    }
   },
   {
     "id": "meta-lebanon",
@@ -438,7 +473,15 @@ window.atlasSites = [
       "date": "2026-05-13",
       "url": "https://assets.nebius.com/assets/6aba98d1-946c-4891-a420-d2f0aa60da95/Nebius%20SHL_Q1%202026.pdf"
     },
-    "aliases": "New Jersey Microsoft"
+    "aliases": "New Jersey Microsoft",
+    "power": {
+      "mw": {
+        "operational": 50
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/microsoft-nebius-new-jersey",
+      "note": "Epoch’s estimated operating IT power for the initial installation. The published campus design allows expansion to 300 MW."
+    }
   },
   {
     "id": "condor-galaxy-1",
@@ -641,7 +684,7 @@ window.atlasSites = [
       "date": "2026-10-09",
       "url": "https://www.crusoe.ai/resources/blog/building-community-in-texas"
     },
-    "aliases": "Armstrong County Amarillo Texas"
+    "aliases": "Armstrong County Amarillo Texas Goodnight Project Llano"
   },
   {
     "id": "stargate-lordstown",
@@ -660,7 +703,15 @@ window.atlasSites = [
       "date": "2025-09-23",
       "url": "https://group.softbank/en/news/press/20250924"
     },
-    "aliases": "Ohio Trumbull County"
+    "aliases": "Ohio Trumbull County",
+    "power": {
+      "mw": {
+        "construction": 214
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-lordstown",
+      "note": "Epoch’s projected IT load for the Lordstown development underway."
+    }
   },
   {
     "id": "sbenergy-borden",
@@ -704,7 +755,17 @@ window.atlasSites = [
       "date": "2026-10-19",
       "url": "https://datacenters.atmeta.com/2026/10/new-albany-where-ohios-community-spirit-meets-the-frontier-of-ai/"
     },
-    "aliases": "Ohio Columbus Muse Wonder supercluster"
+    "aliases": "Ohio Columbus Muse Wonder supercluster",
+    "power": {
+      "mw": {
+        "operational": 471,
+        "construction": 269,
+        "planned": 282
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/meta-prometheus",
+      "note": "Epoch’s modeled 1,022 MW buildout includes 471 MW operating, 269 MW in the next identifiable buildout phases, and 282 MW in later phases."
+    }
   },
   {
     "id": "meta-cheyenne",
@@ -716,14 +777,23 @@ window.atlasSites = [
       41.12,
       -104.74
     ],
-    "status": "construction",
-    "description": "Meta broke ground on an AI-optimized campus in Cheyenne in 2024.",
+    "status": "operational",
+    "description": "Meta broke ground on the Cheyenne AI campus in 2024. Epoch estimates the first two buildings are now operating.",
     "source": {
       "publisher": "Meta",
       "date": "2024-07-02",
       "url": "https://datacenters.atmeta.com/2024/07/hello-cheyenne/"
     },
-    "aliases": "Wyoming Laramie County"
+    "aliases": "Wyoming Laramie County",
+    "power": {
+      "mw": {
+        "operational": 152,
+        "planned": 55
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/meta-cheyenne",
+      "note": "Estimated IT load of the first two buildings and the projected increase from further buildings."
+    }
   },
   {
     "id": "nebius-independence",
@@ -819,7 +889,15 @@ window.atlasSites = [
       "date": "2026-10-31",
       "url": "https://x.com/elonmusk/status/2116587474021691629"
     },
-    "aliases": "Colossus 2 Macrohardrr Mississippi Memphis Grok"
+    "aliases": "Colossus 2 Macrohardrr Mississippi Memphis Grok",
+    "power": {
+      "mw": {
+        "construction": 460
+      },
+      "estimate": "GPU-based estimate",
+      "url": "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
+      "note": "Based on 220,000 GB300 GPUs, a 132 kW rating per 72-GPU rack and a 14% allowance for other IT equipment. Actual draw depends on configuration and use."
+    }
   },
   {
     "id": "colossus-2-gun-range",
@@ -842,7 +920,15 @@ window.atlasSites = [
       "date": "2026-10-31",
       "url": "https://x.com/elonmusk/status/2116587474021691629"
     },
-    "aliases": "Colossus 2 Mississippi Memphis Tulane Grok"
+    "aliases": "Colossus 2 Mississippi Memphis Tulane Grok",
+    "power": {
+      "mw": {
+        "construction": 460
+      },
+      "estimate": "GPU-based estimate",
+      "url": "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
+      "note": "Based on 220,000 GB300 GPUs, a 132 kW rating per 72-GPU rack and a 14% allowance for other IT equipment. Actual draw depends on configuration and use."
+    }
   },
   {
     "id": "colossus-2-spam",
@@ -865,7 +951,15 @@ window.atlasSites = [
       "date": "2026-10-31",
       "url": "https://x.com/elonmusk/status/2116587474021691629"
     },
-    "aliases": "Colossus 2 Mississippi Memphis Hormel Tulane Grok"
+    "aliases": "Colossus 2 Mississippi Memphis Hormel Tulane Grok",
+    "power": {
+      "mw": {
+        "construction": 420
+      },
+      "estimate": "GPU-based estimate",
+      "url": "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
+      "note": "Based on 200,000 GB300 GPUs, a 132 kW rating per 72-GPU rack and a 14% allowance for other IT equipment. Actual draw depends on configuration and use."
+    }
   },
   {
     "id": "ports-pike",
@@ -1005,7 +1099,16 @@ window.atlasSites = [
       "date": null,
       "url": "https://www.amazoninnovationinpa.com/salem-township-innovation-campus/"
     },
-    "aliases": "Pennsylvania Luzerne County Susquehanna Cumulus"
+    "aliases": "Pennsylvania Luzerne County Susquehanna Cumulus Berwick",
+    "power": {
+      "mw": {
+        "operational": 108,
+        "construction": 61
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/aws-berwick",
+      "note": "Epoch estimates current IT capacity and the increase from the next building in the Salem Township buildout."
+    }
   },
   {
     "id": "coreweave-lancaster",
@@ -1055,7 +1158,462 @@ window.atlasSites = [
       "date": "2026-10-31",
       "url": "https://x.com/elonmusk/status/2116587474021691629"
     },
-    "aliases": "Colossus 2 Southaven Tennessee Mississippi Memphis Grok"
+    "aliases": "Colossus 2 Southaven Tennessee Mississippi Memphis Grok",
+    "power": {
+      "mw": {
+        "construction": 460
+      },
+      "estimate": "GPU-based estimate",
+      "url": "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
+      "note": "Based on 220,000 GB300 GPUs, a 132 kW rating per 72-GPU rack and a 14% allowance for other IT equipment. Actual draw depends on configuration and use."
+    }
+  },
+  {
+    "id": "qts-cedar-rapids",
+    "name": "QTS Cedar Rapids",
+    "operator": "QTS Data Centers",
+    "place": "Cedar Rapids, IA",
+    "country": "United States",
+    "coords": [
+      41.9,
+      -91.71
+    ],
+    "status": "construction",
+    "description": "QTS is building a multi-building hyperscale campus at the Big Cedar Industrial Center.",
+    "power": {
+      "mw": {
+        "construction": 1133
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/qts-cedar-rapids",
+      "note": "Projected IT capacity across the seven buildings in Epoch’s construction timeline."
+    },
+    "source": {
+      "publisher": "QTS Data Centers",
+      "date": null,
+      "url": "https://qtsdatacenters.com/?jet_download=a61fdd80da7828f0eb7422da99880b5dd80f2b64"
+    },
+    "aliases": "Iowa Big Cedar Fairfax"
+  },
+  {
+    "id": "google-fort-wayne",
+    "name": "Google Fort Wayne",
+    "operator": "Google",
+    "place": "Fort Wayne, IN",
+    "country": "United States",
+    "coords": [
+      41.03,
+      -85.05
+    ],
+    "status": "construction",
+    "description": "Google’s Fort Wayne campus is part of its Indiana data center investment. Epoch’s timeline tracks several buildings coming online in phases.",
+    "power": {
+      "mw": {
+        "construction": 345,
+        "planned": 518
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-fort-wayne",
+      "note": "Estimated IT load for the two buildings with visible work, plus the balance of the projected buildout."
+    },
+    "source": {
+      "publisher": "Google",
+      "date": null,
+      "url": "https://datacenters.google/locations/indiana/"
+    },
+    "aliases": "Indiana Allen County"
+  },
+  {
+    "id": "aws-ridgeland",
+    "name": "AWS Ridgeland",
+    "operator": "Amazon Web Services",
+    "place": "Ridgeland, MS",
+    "country": "United States",
+    "coords": [
+      32.4,
+      -90.12
+    ],
+    "status": "operational",
+    "description": "This AWS campus has operating data halls and a multi-building expansion tracked by Epoch.",
+    "power": {
+      "mw": {
+        "operational": 228,
+        "construction": 56,
+        "planned": 556
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/amazon-ridgeland",
+      "note": "Epoch models four operating buildings, a fifth being built, and later projected capacity."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": null,
+      "url": "https://epoch.ai/data/ai-data-centers/directory/amazon-ridgeland"
+    },
+    "aliases": "Amazon Mississippi Madison County Anthropic"
+  },
+  {
+    "id": "aws-madison-mega",
+    "name": "AWS Madison Mega Site",
+    "operator": "Amazon Web Services",
+    "place": "Canton, MS",
+    "country": "United States",
+    "coords": [
+      32.59,
+      -90.06
+    ],
+    "status": "operational",
+    "description": "Amazon is expanding its AWS data center campus at the Madison County Mega Site near Canton.",
+    "power": {
+      "mw": {
+        "operational": 284,
+        "construction": 399
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/amazon-madison-mega-site",
+      "note": "Epoch’s estimates for operating IT load and the additional capacity in the buildout underway."
+    },
+    "source": {
+      "publisher": "Amazon",
+      "date": null,
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-25-billion-mississippi-data-centers"
+    },
+    "aliases": "Amazon Mississippi Canton Anthropic"
+  },
+  {
+    "id": "helios-afton",
+    "name": "CoreWeave Helios",
+    "operator": "Galaxy / CoreWeave",
+    "place": "Afton, TX",
+    "country": "United States",
+    "coords": [
+      33.75,
+      -100.77
+    ],
+    "status": "operational",
+    "description": "Galaxy hosts CoreWeave at the Helios campus in West Texas. Phase I is delivering capacity, and the second phase is under construction.",
+    "power": {
+      "mw": {
+        "operational": 133,
+        "construction": 260,
+        "planned": 133
+      },
+      "url": "https://investor.galaxy.com/static-files/040b6ab8-8c2b-42d9-8355-c073517953e1",
+      "note": "Galaxy reports 526 MW of contracted critical IT load across the three Helios I phases. Helios II is a separate expansion opportunity."
+    },
+    "source": {
+      "publisher": "Galaxy",
+      "date": "2026-10-27",
+      "url": "https://investor.galaxy.com/news-releases/news-release-details/galaxy-announces-third-quarter-2026-financial-results"
+    },
+    "aliases": "CoreWeave Helios Texas Dickens County"
+  },
+  {
+    "id": "meta-bowling-green",
+    "name": "Meta Bowling Green",
+    "operator": "Meta",
+    "place": "Bowling Green, OH",
+    "country": "United States",
+    "coords": [
+      41.37,
+      -83.63
+    ],
+    "status": "construction",
+    "description": "Meta is building an AI-optimized data center campus near Bowling Green in Wood County.",
+    "power": {
+      "mw": {
+        "construction": 422
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/meta-bowling-green",
+      "note": "Projected IT load of the four buildings that Epoch identifies in the buildout."
+    },
+    "source": {
+      "publisher": "Meta",
+      "date": "2025-04-09",
+      "url": "https://datacenters.atmeta.com/2025/04/hello-bowling-green/"
+    },
+    "aliases": "Ohio Wood County Middleton Township"
+  },
+  {
+    "id": "google-omaha",
+    "name": "Google Omaha",
+    "operator": "Google",
+    "place": "Omaha, NE",
+    "country": "United States",
+    "coords": [
+      41.34,
+      -96.09
+    ],
+    "status": "operational",
+    "description": "Epoch tracks the State Street campus in Omaha separately from Google’s Papillion and Lincoln sites.",
+    "power": {
+      "mw": {
+        "operational": 237,
+        "planned": 158
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-omaha",
+      "note": "Modeled IT power of three operating buildings and two projected additions."
+    },
+    "source": {
+      "publisher": "Google",
+      "date": null,
+      "url": "https://www.datacenters.google/locations/nebraska/"
+    },
+    "aliases": "Nebraska State Street"
+  },
+  {
+    "id": "google-columbus",
+    "name": "Google Columbus",
+    "operator": "Google",
+    "place": "Columbus, OH",
+    "country": "United States",
+    "coords": [
+      39.86,
+      -82.99
+    ],
+    "status": "operational",
+    "description": "The South High Street campus is part of Google’s central Ohio footprint and has an additional building underway.",
+    "power": {
+      "mw": {
+        "operational": 303,
+        "construction": 83
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-columbus",
+      "note": "Epoch’s IT estimates for four operating buildings and the expansion building."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": null,
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-columbus"
+    },
+    "aliases": "Ohio South High Street Franklin County"
+  },
+  {
+    "id": "lake-mariner",
+    "name": "Lake Mariner Data Campus",
+    "operator": "TeraWulf / Fluidstack / Core42",
+    "place": "Barker, NY",
+    "country": "United States",
+    "coords": [
+      43.37,
+      -78.49
+    ],
+    "status": "operational",
+    "description": "TeraWulf hosts high-performance compute for Fluidstack and Core42 at its Lake Mariner campus.",
+    "power": {
+      "mw": {
+        "operational": 102,
+        "construction": 336
+      },
+      "note": "TeraWulf reported 102 MW delivered by July 2026 and another 336 MW under construction in CB-4 and CB-5. The figures cover Fluidstack and Core42 across the campus."
+    },
+    "source": {
+      "publisher": "TeraWulf",
+      "date": "2026-08-05",
+      "url": "https://investors.terawulf.com/news-events/press-releases/detail/144/terawulf-reports-second-quarter-2026-results"
+    },
+    "aliases": "Anthropic New York Niagara County"
+  },
+  {
+    "id": "google-pryor-north",
+    "name": "Google Pryor North",
+    "operator": "Google",
+    "place": "Pryor, OK",
+    "country": "United States",
+    "coords": [
+      36.22,
+      -95.27
+    ],
+    "status": "operational",
+    "description": "The northern Pryor installation is part of Google’s Mayes County data center footprint. Epoch tracks two buildings in this portion of the site.",
+    "power": {
+      "mw": {
+        "operational": 368
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-pryor-north",
+      "note": "Epoch’s estimated operating IT capacity for the north site."
+    },
+    "source": {
+      "publisher": "Google",
+      "date": null,
+      "url": "https://www.datacenters.google/locations/oklahoma/"
+    },
+    "aliases": "Oklahoma Mayes County"
+  },
+  {
+    "id": "meta-montgomery",
+    "name": "Meta Montgomery",
+    "operator": "Meta",
+    "place": "Montgomery, AL",
+    "country": "United States",
+    "coords": [
+      32.34,
+      -86.2
+    ],
+    "status": "operational",
+    "description": "Meta is expanding its AI-optimized Montgomery campus with additional buildings.",
+    "power": {
+      "mw": {
+        "operational": 153,
+        "construction": 205
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/meta-montgomery",
+      "note": "Estimated IT capacity of the operating buildings and the additional buildout tracked by Epoch."
+    },
+    "source": {
+      "publisher": "Meta",
+      "date": null,
+      "url": "https://datacenters.atmeta.com/2025/09/montgomery-were-growing/"
+    },
+    "aliases": "Alabama"
+  },
+  {
+    "id": "stack-nva02",
+    "name": "STACK NVA02",
+    "operator": "STACK Infrastructure",
+    "place": "Manassas, VA",
+    "country": "United States",
+    "coords": [
+      38.75,
+      -77.54
+    ],
+    "status": "operational",
+    "description": "STACK’s Prince William County campus supports dense compute workloads. Epoch identifies six buildings in the AI portion.",
+    "scale": {
+      "label": "Published full-campus capacity",
+      "value": "420 MW"
+    },
+    "power": {
+      "mw": {
+        "operational": 85,
+        "construction": 263
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/stack-infrastructure-nva02",
+      "note": "Epoch estimates the AI portion. STACK’s published 420 MW design capacity covers the broader campus."
+    },
+    "source": {
+      "publisher": "STACK Infrastructure",
+      "date": null,
+      "url": "https://www.stackinfra.com/locations/americas/northern-virginia/nva02/"
+    },
+    "aliases": "Northern Virginia Prince William County"
+  },
+  {
+    "id": "aws-new-albany",
+    "name": "AWS New Albany",
+    "operator": "Amazon Web Services",
+    "place": "New Albany, OH",
+    "country": "United States",
+    "coords": [
+      40.09,
+      -82.77
+    ],
+    "status": "operational",
+    "description": "Amazon operates data centers in New Albany. Epoch treats the neighboring AWS developments as one cluster.",
+    "power": {
+      "mw": {
+        "operational": 213,
+        "construction": 125
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/aws-new-albany",
+      "note": "Epoch estimates the AI share of operating capacity and the remaining buildings. Other cloud workloads are outside this estimate."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": null,
+      "url": "https://epoch.ai/data/ai-data-centers/directory/aws-new-albany"
+    },
+    "aliases": "Amazon Ohio Miller Road"
+  },
+  {
+    "id": "google-new-albany",
+    "name": "Google New Albany",
+    "operator": "Google",
+    "place": "New Albany, OH",
+    "country": "United States",
+    "coords": [
+      40.07,
+      -82.75
+    ],
+    "status": "operational",
+    "description": "Google operates this Beech Road site in central Ohio, separate from its Columbus campus.",
+    "power": {
+      "mw": {
+        "operational": 333
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-new-albany",
+      "note": "Epoch’s modeled operating IT power."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": null,
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-new-albany"
+    },
+    "aliases": "Ohio Beech Road"
+  },
+  {
+    "id": "qts-eagle-mountain",
+    "name": "QTS Eagle Mountain",
+    "operator": "QTS Data Centers",
+    "place": "Eagle Mountain, UT",
+    "country": "United States",
+    "coords": [
+      40.36,
+      -112.01
+    ],
+    "status": "construction",
+    "description": "QTS is developing a large campus in Eagle Mountain. Epoch’s timeline identifies two buildings underway and a third in the buildout plan.",
+    "power": {
+      "mw": {
+        "construction": 203,
+        "planned": 101
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/qts-eagle-mountain",
+      "note": "Modeled IT power for the first two buildings and the projected third building."
+    },
+    "source": {
+      "publisher": "QTS Data Centers",
+      "date": null,
+      "url": "https://q.com/data-centers/eagle-mountain/"
+    },
+    "aliases": "Utah Utah County"
+  },
+  {
+    "id": "google-storey",
+    "name": "Google Storey County",
+    "operator": "Google",
+    "place": "Storey County, NV",
+    "country": "United States",
+    "coords": [
+      39.53,
+      -119.48
+    ],
+    "status": "operational",
+    "description": "Google is building additional capacity at its Storey County site near Reno.",
+    "power": {
+      "mw": {
+        "operational": 161,
+        "construction": 139
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-storey-county",
+      "note": "Epoch’s operating IT estimate plus the next building with a modeled power figure."
+    },
+    "source": {
+      "publisher": "Google",
+      "date": null,
+      "url": "https://datacenters.google/locations/storey-county-nevada/"
+    },
+    "aliases": "Nevada Reno Tahoe Reno Industrial Center"
   },
   {
     "id": "telus-rimouski",
@@ -1176,7 +1734,15 @@ window.atlasSites = [
       "date": "2026-02-04",
       "url": "https://www.telekom.com/de/newsroom/aktuelles/medieninformationen/2026/02/deutschlands-erste-ki-fabrik-fuer-die-industrie"
     },
-    "aliases": "Munchen Munich Tucherpark NVIDIA"
+    "aliases": "Munchen Munich Tucherpark NVIDIA",
+    "power": {
+      "mw": {
+        "operational": 16
+      },
+      "estimate": "GPU-based estimate",
+      "url": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+      "note": "About 10,000 mixed B200 and RTX PRO GPUs. The 600–1,000 W board ratings, DGX B200 server overhead and 14% allowance for other IT equipment give an indicative 12–20 MW range. The circle uses its midpoint."
+    }
   },
   {
     "id": "stargate-uae",
@@ -1851,5 +2417,177 @@ window.atlasSites = [
       "url": "https://coreweave.com/news/coreweave-expands-global-ai-cloud-platform-with-new-capacity-in-denmark-and-first-ai-network-backbone"
     },
     "aliases": "Denmark Copenhagen Ballerup"
+  },
+  {
+    "id": "vnet-bayin",
+    "name": "VNET Bayin Ulanqab",
+    "operator": "VNET",
+    "place": "Ulanqab, Inner Mongolia",
+    "country": "China",
+    "coords": [
+      41.03,
+      113.13
+    ],
+    "status": "operational",
+    "description": "VNET is developing the Bayin AI campus in Ulanqab. Epoch tracks an operating eastern cluster and a later western buildout.",
+    "power": {
+      "mw": {
+        "operational": 221,
+        "construction": 479
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/vnet-bayin-ulanqab",
+      "note": "Estimated IT power of the operating cluster and the additional buildings in the tracked nine-building buildout."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": null,
+      "url": "https://epoch.ai/data/ai-data-centers/directory/vnet-bayin-ulanqab"
+    },
+    "aliases": "Inner Mongolia Wulanchabu"
+  },
+  {
+    "id": "dayone-nusajaya",
+    "name": "DayOne Nusajaya",
+    "operator": "DayOne",
+    "place": "Iskandar Puteri, Johor",
+    "country": "Malaysia",
+    "coords": [
+      1.44,
+      103.63
+    ],
+    "status": "operational",
+    "description": "DayOne operates its Nusajaya Tech Park campus in Johor. Epoch models the capacity of the site independently from DayOne Kempas.",
+    "power": {
+      "mw": {
+        "operational": 473
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/dayone-nusajaya",
+      "note": "Epoch’s site-level modeled IT capacity. DayOne publishes in-service capacity for the two Johor campuses together."
+    },
+    "source": {
+      "publisher": "DayOne",
+      "date": null,
+      "url": "https://dayonedc.com/market/johor"
+    },
+    "aliases": "NTP Nusajaya Tech Park GDS Johor Bahru"
+  },
+  {
+    "id": "envision-galaxy",
+    "name": "Envision Galaxy Ulanqab",
+    "operator": "Envision",
+    "place": "Ulanqab, Inner Mongolia",
+    "country": "China",
+    "coords": [
+      41.03,
+      113.13
+    ],
+    "status": "operational",
+    "description": "Envision commissioned the first phase of this renewable-powered AI campus in Ulanqab and plans further buildout.",
+    "scale": {
+      "label": "Developer’s long-term design",
+      "value": "Over 2 GW"
+    },
+    "power": {
+      "mw": {
+        "operational": 118,
+        "construction": 117,
+        "planned": 235
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/envision-galaxy-ulanqab",
+      "note": "The first building accounts for an estimated 118 MW. The next modeled milestone adds 117 MW and the later buildout adds another 235 MW."
+    },
+    "source": {
+      "publisher": "Envision",
+      "date": "2026-08-06",
+      "url": "https://www.prnewswire.com/news-releases/envision-commissions-galaxy-campus-in-ulanqab-establishing-a-new-model-for-gigawatt-scale-ai-infrastructure-302844834.html"
+    },
+    "aliases": "Inner Mongolia Wulanchabu"
+  },
+  {
+    "id": "huawei-wuhu",
+    "name": "Huawei Wuhu",
+    "operator": "Huawei Cloud",
+    "place": "Wuhu, Anhui",
+    "country": "China",
+    "coords": [
+      31.35,
+      118.39
+    ],
+    "status": "operational",
+    "description": "Huawei Cloud’s Wuhu development includes multiple zones. Epoch tracks eight buildings with AI infrastructure.",
+    "power": {
+      "mw": {
+        "operational": 199,
+        "construction": 165,
+        "planned": 93
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/huawei-wuhu",
+      "note": "The current five buildings account for an estimated 199 MW. The sixth adds 165 MW and the later buildings add another 93 MW."
+    },
+    "source": {
+      "publisher": "Huawei Cloud",
+      "date": null,
+      "url": "https://activity.huaweicloud.com/events/east-china1.html"
+    },
+    "aliases": "Anhui Jiangbei Ascend"
+  },
+  {
+    "id": "dayone-kempas",
+    "name": "DayOne Kempas",
+    "operator": "DayOne",
+    "place": "Kempas, Johor",
+    "country": "Malaysia",
+    "coords": [
+      1.56,
+      103.73
+    ],
+    "status": "operational",
+    "description": "Kempas Tech Park is DayOne’s second Johor campus and is tracked separately from Nusajaya.",
+    "power": {
+      "mw": {
+        "operational": 422
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/dayone-kempas",
+      "note": "Epoch’s modeled IT capacity rounded to the nearest MW. DayOne publishes in-service capacity for the two campuses together."
+    },
+    "source": {
+      "publisher": "DayOne",
+      "date": null,
+      "url": "https://dayonedc.com/market/johor"
+    },
+    "aliases": "KTP Kempas Tech Park Johor Bahru GDS"
+  },
+  {
+    "id": "huawei-horinger",
+    "name": "Huawei Horinger",
+    "operator": "Huawei Cloud",
+    "place": "Horinger, Inner Mongolia",
+    "country": "China",
+    "coords": [
+      40.38,
+      111.82
+    ],
+    "status": "operational",
+    "description": "Huawei’s Horinger campus near Hohhot has operating AI infrastructure and a building under construction in its eastern zone.",
+    "power": {
+      "mw": {
+        "operational": 184.3,
+        "construction": 162.1
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/huawei-horinger",
+      "note": "Modeled operating IT capacity and incremental capacity of the new building tracked by Epoch."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": null,
+      "url": "https://epoch.ai/data/ai-data-centers/directory/huawei-horinger"
+    },
+    "aliases": "Helingeer Hohhot Inner Mongolia Ascend"
   }
 ];

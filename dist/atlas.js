@@ -15,7 +15,7 @@ const statuses = {
 };
 const powerStages = Object.keys(statuses);
 const powerFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
-const formatMw = (mw) => powerFormat.format(mw) + " MW";
+const formatMw = (mw, approximate = false) => (approximate ? "≈" : "") + powerFormat.format(mw) + " MW";
 const bounds = {
   us: [[24, -125], [50.5, -66]],
   world: [[-49, -172], [72, 177]],
@@ -24,7 +24,6 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZ
 const normal = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 let sites = [];
-let atlasPowerMw = 1;
 let status = "all";
 let selected = null;
 let returnFocus = null;
@@ -100,21 +99,32 @@ function atlasLabels() {
 
 function summarizePower(members) {
   const mw = { operational: 0, construction: 0, planned: 0 };
-  let documented = 0;
+  const estimatedStages = new Set();
+  let available = 0;
+  let estimated = 0;
   for (const site of members) {
-    if (!site.power) continue;
-    documented++;
-    for (const stage of powerStages) mw[stage] += site.power.mw[stage] ?? 0;
+    const power = site.power;
+    if (!power) continue;
+    available++;
+    if (power.estimate) estimated++;
+    for (const stage of powerStages) {
+      const value = power.mw[stage] ?? 0;
+      mw[stage] += value;
+      if (value && power.estimate) estimatedStages.add(stage);
+    }
   }
-  return { mw, total: mw.operational + mw.construction + mw.planned, documented, count: members.length };
+  return { mw, total: mw.operational + mw.construction + mw.planned, available, estimated, estimatedStages, count: members.length };
 }
 
 function powerIcon(power, site) {
-  // Additional circle area above the minimum target size scales linearly with MW.
-  const size = Math.sqrt(20 ** 2 + (100 ** 2 - 20 ** 2) * power.total / atlasPowerMw);
+  const size = 18 * Math.sqrt(power.total / 1000);
+  // Keep the pointer target large enough to use even when the circle is tiny.
+  const hitSize = Math.max(24, size);
   const ring = document.createElement("div");
-  ring.className = "power-ring";
+  ring.className = "power-unknown";
   if (power.total) {
+    ring.className = "power-ring";
+    ring.style.width = ring.style.height = size + "px";
     let cumulativeMw = 0;
     const segments = [];
     for (const stage of powerStages) {
@@ -125,17 +135,15 @@ function powerIcon(power, site) {
       segments.push(statuses[stage].color + " " + start + "% " + end + "%");
     }
     ring.style.background = "conic-gradient(" + segments.join(", ") + ")";
-  } else {
-    ring.classList.add("power-unknown");
+    const center = document.createElement("span");
+    center.className = "power-center";
+    if (site && size >= 14) center.append(statusMark(site.status));
+    if (!site && size >= 24) center.textContent = power.count;
+    ring.append(center);
   }
-  const center = document.createElement("span");
-  center.className = "power-center";
-  if (site) center.append(statusMark(site.status));
-  else center.textContent = power.count;
-  ring.append(center);
   return L.divIcon({
     className: site ? "site-marker " + site.status : "cluster-marker",
-    html: ring, iconSize: [size, size],
+    html: ring, iconSize: [hitSize, hitSize],
   });
 }
 
@@ -145,7 +153,7 @@ function powerStageList(power) {
   for (const stage of powerStages) {
     if (!power.mw[stage]) continue;
     const item = document.createElement("span");
-    item.append(statusMark(stage), statuses[stage].label + " " + formatMw(power.mw[stage]));
+    item.append(statusMark(stage), statuses[stage].label + " " + formatMw(power.mw[stage], power.estimatedStages.has(stage)));
     breakdown.append(item);
   }
   return breakdown;
@@ -170,8 +178,8 @@ function clusterIcon(cluster) {
   const members = cluster.getAllChildMarkers().map((marker) => marker.options.atlasSite);
   const power = summarizePower(members);
   const icon = powerIcon(power);
-  const title = power.count + " sites · " + (power.total ? formatMw(power.total) : "MW unavailable");
-  const coverage = power.documented + " of " + power.count + " sites have documented MW";
+  const title = power.count + " sites · " + (power.total ? formatMw(power.total, power.estimated) : "MW unavailable");
+  const coverage = power.available + " of " + power.count + " sites with MW" + (power.estimated ? " · " + power.estimated + " estimated" : "");
   cluster.options.siteLabel = "Explore " + title + ". " + coverage;
   cluster.getElement()?.setAttribute("aria-label", cluster.options.siteLabel);
   cluster.options.tooltipAnchor = [0, -icon.options.iconSize[0] / 2];
@@ -253,12 +261,13 @@ function buildMap() {
 function makeMarker(site) {
   const power = summarizePower([site]);
   const icon = powerIcon(power, site);
+  const powerLabel = power.total ? formatMw(power.total, power.estimated) : "MW unavailable";
+  const basis = site.power?.estimate;
   const marker = L.marker(site.coords, {
-    siteLabel: [site.name, site.operator, statuses[site.status].label, power.total ? formatMw(power.total) : "MW unavailable"].join(", "),
+    siteLabel: [site.name, site.operator, statuses[site.status].label, powerLabel, basis].filter(Boolean).join(", "),
     atlasSite: site, riseOnHover: true, bubblingMouseEvents: false, icon,
   });
-  const powerLabel = power.total ? formatMw(power.total) + " documented" : "MW unavailable";
-  marker.bindTooltip(powerTooltip(site.name, site.operator + " · " + powerLabel, power), {
+  marker.bindTooltip(powerTooltip(site.name, [site.operator, powerLabel, basis].filter(Boolean).join(" · "), power), {
     direction: "top", offset: [0, -icon.options.iconSize[0] / 2 - 5],
   });
   marker.on("click", () => showSite(site, false));
@@ -353,7 +362,7 @@ function showSite(site, fromDirectory) {
   $("detail-operator").textContent = site.operator;
   $("detail-location").textContent = site.country === "United States" ? site.place : site.place + " · " + site.country;
   $("detail-description").textContent = site.description;
-  $("detail-spec").hidden = !site.scale || (!!site.power && /[GM]W\b/.test(site.scale.value));
+  $("detail-spec").hidden = !site.scale || (!!site.power && !site.power.estimate && /[GM]W\b/.test(site.scale.value));
   if (site.scale) {
     $("detail-spec-name").textContent = site.scale.label;
     $("detail-spec-value").textContent = site.scale.value;
@@ -363,7 +372,8 @@ function showSite(site, fromDirectory) {
   $("detail-date").dateTime = site.source.date ?? snapshotDate;
   $("detail-date").textContent = (site.source.date ? "" : "Checked ") + dateFormat.format(new Date(site.source.date ?? snapshotDate));
   const power = summarizePower([site]);
-  $("detail-power-total").textContent = power.total ? formatMw(power.total) : "Unavailable";
+  $("detail-power-label").textContent = site.power?.estimate ?? (site.power ? "Reported capacity" : "Power capacity");
+  $("detail-power-total").textContent = power.total ? formatMw(power.total, power.estimated) : "Unavailable";
   $("detail-power-stages").replaceChildren(powerStageList(power));
   $("detail-power-note").textContent = site.power?.note ?? "";
   $("detail-power-note").hidden = !site.power?.note;
@@ -397,7 +407,7 @@ function renderResults() {
   $("empty-state").hidden = visible.length !== 0;
   $("result-count").textContent = visible.length + (visible.length === 1 ? " site" : " sites");
   const power = summarizePower(visible);
-  $("legend-coverage").textContent = power.documented + "/" + power.count + " sites with MW";
+  $("legend-coverage").textContent = (power.available - power.estimated) + " reported · " + power.estimated + " estimated";
   filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === status)));
   syncMarkers();
 }
@@ -405,10 +415,10 @@ function renderResults() {
 function exportCsv() {
   const headers = ["Site", "Operator or project partners", "Place", "Country", "Status", "Latitude (approx.)",
     "Longitude (approx.)", "Published scale", "Scale type", "Description", "Source", "Source date", "Date checked", "Source URL",
-    "Operational MW", "Under construction MW", "Planned MW", "Power notes", "Power source URL"];
+    "Operational MW", "Under construction MW", "Planned MW", "Power basis", "Power notes", "Power source URL"];
   const records = sites.map((s) => [s.name, s.operator, s.place, s.country, statuses[s.status].label,
     ...s.coords, s.scale?.value, s.scale?.label, s.description, s.source.publisher, s.source.date, snapshotDate, s.source.url,
-    ...powerStages.map((stage) => s.power?.mw[stage]), s.power?.note, s.power && (s.power.url ?? s.source.url)]);
+    ...powerStages.map((stage) => s.power?.mw[stage]), s.power && (s.power.estimate ?? "Reported"), s.power?.note, s.power && (s.power.url ?? s.source.url)]);
   const csv = [headers, ...records].map((row) => row.map((value) => '"' + String(value ?? "").replaceAll('"', '""') + '"').join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
@@ -467,7 +477,6 @@ function start() {
   try {
     if (!Array.isArray(window.atlasSites)) throw new Error("Site data unavailable");
     sites = window.atlasSites;
-    atlasPowerMw = Math.max(1, summarizePower(sites).total);
     for (const site of sites) {
       site.search = normal([site.name, site.operator, site.place, site.country, site.aliases ?? ""].join(" "));
       if (map) markers.set(site.id, makeMarker(site));
