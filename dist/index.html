@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="Explore a sourced, interactive map of major AI data center campuses worldwide, with a closer look at the United States.">
+  <title>Compute Atlas — The AI data center atlas</title>
+  <link rel="icon" type="image/svg+xml" href="./atlas.svg">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./vendor/MarkerCluster.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/leaflet.js"></script>
+  <script defer src="./vendor/leaflet.markercluster.js"></script>
+  <script defer src="./atlas.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+    <symbol id="icon-stack" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01m-.01 9h.01m5-9h3m-3 9h3"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#directory">Skip to site directory</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="./" class="brand" aria-label="Compute Atlas home">
+        <img src="./atlas.svg" width="34" height="34" alt="">
+        <span>Compute<span class="brand-accent">Atlas</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#explore" class="nav-current" aria-current="page"><svg class="icon"><use href="#icon-map"/></svg> Explore</a>
+        <button type="button" data-method>Methodology</button>
+      </nav>
+      <span class="snapshot"><span></span> NOV 2026 SNAPSHOT</span>
+    </div>
+  </header>
+
+  <main id="explore" class="shell">
+    <div class="intro">
+      <div class="intro-copy">
+        <div class="eyebrow"><span></span> GLOBAL INFRASTRUCTURE INDEX</div>
+        <h1>The AI data center <em>atlas.</em></h1>
+        <p>Explore the campuses powering AI today and the ones being built for tomorrow.</p>
+      </div>
+      <dl class="stats" aria-label="Atlas coverage">
+        <div><dd id="stat-total">—</dd><dt>Tracked sites</dt></div>
+        <div><dd id="stat-us">—</dd><dt>U.S. sites</dt></div>
+        <div><dd id="stat-countries">—</dd><dt>Countries</dt></div>
+      </dl>
+    </div>
+
+    <div class="workspace">
+      <section class="card map-card" aria-labelledby="map-title">
+        <div class="card-head map-head">
+          <h2 id="map-title"><svg class="icon"><use href="#icon-globe"/></svg> Infrastructure map</h2>
+          <div class="scope" role="group" aria-label="Geographic scope">
+            <button type="button" data-scope="us" aria-pressed="true">United States</button>
+            <button type="button" data-scope="world" aria-pressed="false">World</button>
+          </div>
+        </div>
+        <div class="map-frame">
+          <div id="map" role="region" aria-label="Interactive AI data center map" aria-describedby="map-help"></div>
+          <p id="map-help" class="visually-hidden">Use the arrow keys to pan and plus or minus to zoom. Select a marker or a site in the directory to read its details.</p>
+          <div class="map-caption" aria-hidden="true">
+            <svg class="icon"><use href="#icon-target"/></svg><span id="map-scope-label">UNITED STATES</span>
+          </div>
+          <div class="map-controls" role="group" aria-label="Map controls">
+            <div class="zoom-controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon"><use href="#icon-plus"/></svg></button>
+              <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg class="icon"><use href="#icon-minus"/></svg></button>
+            </div>
+            <button type="button" id="reset-view" aria-label="Reset map view" title="Reset map view"><svg class="icon"><use href="#icon-target"/></svg></button>
+          </div>
+          <div class="map-notice" id="map-notice" role="status" hidden></div>
+          <div id="map-legend" class="map-legend" aria-label="Marker legend">
+            <span><i class="status-mark operational"></i> Operational</span>
+            <span><i class="status-mark construction"></i> Under construction</span>
+            <span><i class="status-mark planned"></i> Planned</span>
+          </div>
+          <article class="site-detail" id="site-detail" aria-labelledby="detail-title" hidden>
+            <button type="button" class="detail-close icon-button" id="close-detail" aria-label="Close site details" title="Close site details"><svg class="icon"><use href="#icon-close"/></svg></button>
+            <span id="detail-status" class="detail-status"></span>
+            <h3 id="detail-title" tabindex="-1"></h3>
+            <p class="detail-location" id="detail-location"></p>
+            <p class="detail-description" id="detail-description"></p>
+            <dl id="detail-spec" class="detail-spec" hidden><div><dt id="detail-spec-name"></dt><dd id="detail-spec-value"></dd></div></dl>
+            <div class="detail-source">
+              <a id="detail-source" target="_blank" rel="noopener noreferrer">View source <svg class="icon"><use href="#icon-external"/></svg></a>
+              <time id="detail-date"></time>
+            </div>
+          </article>
+          <noscript><div class="map-notice">Enable JavaScript to use the interactive map.</div></noscript>
+        </div>
+      </section>
+
+      <aside class="card directory" id="directory" aria-labelledby="directory-title">
+        <div class="card-head directory-head">
+          <h2 id="directory-title"><svg class="icon"><use href="#icon-stack"/></svg> Site directory</h2>
+          <output id="result-count" aria-live="polite">—</output>
+        </div>
+        <div class="directory-tools">
+          <div class="search-field">
+            <svg class="icon"><use href="#icon-search"/></svg>
+            <input id="search" type="search" placeholder="Search sites or operators" aria-label="Search sites, operators, and places" autocomplete="off" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <div class="filters" role="group" aria-label="Filter by project status">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="operational" aria-label="Operational" aria-pressed="false"><i class="status-mark operational"></i> Online</button>
+            <button type="button" data-filter="construction" aria-label="Under construction" aria-pressed="false"><i class="status-mark construction"></i> Building</button>
+            <button type="button" data-filter="planned" aria-pressed="false"><i class="status-mark planned"></i> Planned</button>
+          </div>
+        </div>
+        <ul id="site-list" class="site-list" aria-label="Matching data center sites"></ul>
+        <div class="empty" id="empty-state" hidden>
+          <svg class="icon"><use href="#icon-search"/></svg>
+          <p>No matching sites</p>
+          <span>Try a different search or clear your filters.</span>
+          <button type="button" id="clear-filters">Clear filters</button>
+        </div>
+        <div class="directory-foot"><svg class="icon"><use href="#icon-pin"/></svg> Select a site for details and sources</div>
+      </aside>
+    </div>
+
+    <footer class="footnote">
+      <span>Curated from public sources. Map locations are approximate.</span>
+      <button type="button" data-method><svg class="icon"><use href="#icon-info"/></svg> Sources &amp; methodology <svg class="icon"><use href="#icon-external"/></svg></button>
+    </footer>
+  </main>
+
+  <dialog id="methodology" aria-labelledby="method-title">
+    <div class="method-inner">
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close methodology"><svg class="icon"><use href="#icon-close"/></svg></button></form>
+      <div class="eyebrow"><span></span> ABOUT THE ATLAS</div>
+      <h2 id="method-title">Sources &amp; methodology</h2>
+      <p>This November 2026 snapshot covers selected large facilities publicly linked to AI training or inference. Sites qualify when a public source describes a major accelerator deployment, a named AI supercomputer, or a large campus designed for AI. This is a curated inventory with deeper U.S. coverage.</p>
+      <dl class="definitions">
+        <div><dt><i class="status-mark operational"></i> Operational</dt><dd>At least one phase designed for AI is in service. More buildings may still be in development.</dd></div>
+        <div><dt><i class="status-mark construction"></i> Under construction</dt><dd>Groundbreaking or physical work is confirmed. No operational AI phase has been verified.</dd></div>
+        <div><dt><i class="status-mark planned"></i> Planned</dt><dd>A site and project are public, with no verified start of physical work. Plans may change.</dd></div>
+      </dl>
+      <p>Each site links to a public source, with the publication date or the date checked. Pins mark the named community or area. Published scale figures identify the phase or target they describe, and use different measures that should not be added together.</p>
+      <button type="button" id="download" class="download"><svg class="icon"><use href="#icon-download"/></svg> Download the site data (CSV)</button>
+    </div>
+  </dialog>
+</body>
+</html>

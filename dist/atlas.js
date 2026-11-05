@@ -1,0 +1,423 @@
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const scopes = [...document.querySelectorAll("[data-scope]")];
+const filters = [...document.querySelectorAll("[data-filter]")];
+const list = $("site-list");
+const search = $("search");
+const detail = $("site-detail");
+const method = $("methodology");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const snapshotDate = "2026-11-05";
+const statuses = {
+  operational: { label: "Operational", color: "#76ebbd" },
+  construction: { label: "Under construction", color: "#f6b869" },
+  planned: { label: "Planned", color: "#aba5ff" },
+};
+const bounds = {
+  us: [[24, -125], [50.5, -66]],
+  world: [[-49, -172], [72, 177]],
+};
+const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+const normal = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
+let sites = [];
+let worldSites = [];
+let scope = "us";
+let status = "all";
+let selected = null;
+let returnFocus = null;
+let map;
+let clusters;
+let visible = [];
+const markers = new Map();
+const rows = new Map();
+
+async function loadJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error("Unable to load " + path);
+  return response.json();
+}
+
+function statusMark(key) {
+  const mark = document.createElement("i");
+  mark.className = "status-mark " + key;
+  mark.setAttribute("aria-hidden", "true");
+  return mark;
+}
+
+function addLabel(pane, text, lat, lon, kind = "") {
+  return L.marker([lat, lon], {
+    pane, interactive: false, keyboard: false,
+    icon: L.divIcon({
+      className: "geo-label " + kind,
+      html: text, iconSize: [110, 14], iconAnchor: [55, 7],
+    }),
+  });
+}
+
+function atlasLabels() {
+  const states = [
+    ["WA", 47.4, -120.8], ["OR", 43.95, -120.25], ["CA", 36.9, -119.65], ["NV", 39.45, -116.65],
+    ["ID", 44.5, -114.5], ["MT", 46.9, -110.6], ["WY", 43.1, -107.45], ["UT", 39.65, -111.8],
+    ["AZ", 34.45, -111.8], ["CO", 38.9, -105.7], ["NM", 34.6, -106], ["ND", 47.42, -100.3],
+    ["SD", 44.45, -100.3], ["NE", 41.7, -99.9], ["KS", 38.48, -98.3], ["OK", 35.55, -97.55],
+    ["TX", 30.75, -99.5], ["MN", 46.35, -94.4], ["IA", 42.05, -93.5], ["MO", 38.45, -92.4],
+    ["AR", 34.9, -92.45], ["LA", 31.05, -92.3], ["WI", 44.6, -90.2], ["IL", 40.04, -89.1],
+    ["MI", 44.1, -84.8], ["IN", 40.4, -86.6], ["OH", 40.45, -82.6], ["KY", 37.4, -85.15],
+    ["TN", 35.75, -86.1], ["MS", 32.5, -89.7], ["AL", 32.55, -86.6], ["GA", 32.75, -83.5],
+    ["FL", 27.5, -81.6], ["SC", 33.8, -80.75], ["NC", 35.4, -79.7], ["VA", 37.36, -79.15],
+    ["WV", 38.62, -80.75], ["PA", 41.1, -77.85], ["NY", 43.2, -75.4], ["ME", 45.25, -69.1],
+  ];
+  const nations = [
+    ["CANADA", 51.2, -105], ["MEXICO", 24, -102], ["BRAZIL", -11, -52], ["U.K.", 56, -3.2],
+    ["FRANCE", 46.4, 1.5], ["GERMANY", 51, 10.6], ["NORWAY", 62.9, 9.5], ["FINLAND", 63.5, 26],
+    ["INDIA", 22, 80], ["CHINA", 35, 101], ["JAPAN", 37.8, 140.5], ["AUSTRALIA", -24.5, 134],
+    ["SOUTH AFRICA", -29, 24], ["SAUDI ARABIA", 22.4, 45], ["INDONESIA", -4.2, 119],
+  ];
+  const oceans = [
+    ["PACIFIC OCEAN", 31.2, -122.7], ["ATLANTIC OCEAN", 33.4, -70.2],
+    ["GULF OF MEXICO", 24.9, -90.4],
+  ];
+  const continents = [
+    ["NORTH AMERICA", 48, -109], ["SOUTH AMERICA", -15, -61], ["EUROPE", 49, 29],
+    ["AFRICA", 5, 22], ["ASIA", 43, 91], ["OCEANIA", -23.5, 134],
+  ];
+  const globeOceans = [
+    ["PACIFIC OCEAN", 6, -146], ["ATLANTIC OCEAN", 3, -33], ["INDIAN OCEAN", -22, 75],
+  ];
+  const regional = L.layerGroup([
+    ...states.map(([text, lat, lon]) => addLabel("atlas-label", text, lat, lon)),
+    ...nations.map(([text, lat, lon]) => addLabel("atlas-label", text, lat, lon, "nation")),
+    ...oceans.map(([text, lat, lon]) => addLabel("atlas-label", text, lat, lon, "ocean")),
+  ]);
+  const global = L.layerGroup([
+    ...continents.map(([text, lat, lon]) => addLabel("atlas-label", text, lat, lon, "continent")),
+    ...globeOceans.map(([text, lat, lon]) => addLabel("atlas-label", text, lat, lon, "ocean")),
+  ]);
+  function updateLabels() {
+    const zoomed = map.getZoom() >= 3.5;
+    map.removeLayer(zoomed ? global : regional).addLayer(zoomed ? regional : global);
+  }
+  map.on("zoomend", updateLabels);
+  updateLabels();
+}
+
+function clusterIcon(cluster) {
+  const count = cluster.getChildCount();
+  const totals = { operational: 0, construction: 0, planned: 0 };
+  for (const marker of cluster.getAllChildMarkers()) totals[marker.options.status]++;
+  let offset = 0;
+  const segments = Object.keys(totals).filter((key) => totals[key]).map((key) => {
+    const start = offset;
+    offset += totals[key] / count * 100;
+    return statuses[key].color + " " + start + "% " + offset + "%";
+  });
+  const ring = document.createElement("div");
+  ring.className = "cluster-ring";
+  ring.style.background = "conic-gradient(" + segments.join(",") + ")";
+  const number = document.createElement("span");
+  number.textContent = count;
+  ring.append(number);
+  const size = count > 9 ? 36 : 31;
+  return L.divIcon({ className: "cluster-marker", html: ring, iconSize: [size, size] });
+}
+
+function resetView() {
+  if (!map) return;
+  map.fitBounds(bounds[scope], {
+    paddingTopLeft: [12, 20], paddingBottomRight: [12, 14], animate: false,
+  });
+}
+
+async function buildMap() {
+  if (!window.L?.markerClusterGroup) throw new Error("Map library unavailable");
+  map = L.map("map", {
+    // MarkerCluster's root uses an integer minimum zoom.
+    zoomControl: false, attributionControl: true, minZoom: 0, maxZoom: 10,
+    zoomSnap: 0.25, zoomDelta: 0.75, scrollWheelZoom: false,
+    preferCanvas: true, zoomAnimation: !reduceMotion.matches,
+    maxBounds: [[-82, -201], [83, 201]], maxBoundsViscosity: 0.65,
+  });
+  for (const [name, index] of [["atlas-land", 220], ["atlas-grid", 235], ["atlas-lines", 250], ["atlas-water", 260], ["atlas-label", 390]]) {
+    const pane = map.createPane(name);
+    pane.style.zIndex = index;
+    pane.style.pointerEvents = "none";
+    pane.setAttribute("aria-hidden", "true");
+  }
+  map.attributionControl.setPrefix(false).addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
+  L.control.scale({ position: "bottomright", maxWidth: 86, imperial: false }).addTo(map);
+  clusters = L.markerClusterGroup({
+    showCoverageOnHover: false, removeOutsideVisibleBounds: false,
+    maxClusterRadius: (zoom) => zoom <= 2 ? 36 : 25, animate: !reduceMotion.matches,
+    spiderfyDistanceMultiplier: 1.15, iconCreateFunction: clusterIcon,
+  }).addTo(map);
+  clusters.on("clusterclick", (event) => {
+    if (selected) clearSelection();
+    // Zoom and spiderfy behavior is supplied by Leaflet.markercluster.
+  });
+  map.on("layeradd", ({ layer }) => {
+    const el = layer.getElement?.();
+    if (!el) return;
+    if (layer.options?.siteLabel) el.setAttribute("aria-label", layer.options.siteLabel);
+    else if (layer.getChildCount) el.setAttribute("aria-label", "Explore " + layer.getChildCount() + " nearby sites");
+  });
+  map.on("zoomend", () => {
+    $("zoom-in").disabled = map.getZoom() >= map.getMaxZoom();
+    $("zoom-out").disabled = map.getZoom() <= map.getMinZoom();
+  });
+  map.on("click", () => clearSelection());
+  resetView();
+  new ResizeObserver(() => map.invalidateSize({ pan: false })).observe($("map"));
+  atlasLabels();
+
+  const graticule = [];
+  for (let lon = -180; lon <= 180; lon += 10) graticule.push([[-80, lon], [81, lon]]);
+  for (let lat = -70; lat <= 80; lat += 10) graticule.push([[lat, -180], [lat, 180]]);
+  L.polyline(graticule, {
+    pane: "atlas-grid", interactive: false, color: "#86a7be", opacity: 0.13, weight: 0.7, dashArray: "2 5",
+  }).addTo(map);
+
+  const layers = [
+    ["countries", "atlas-land", { color: "#4e677d", weight: 0.8, opacity: 0.75, fillColor: "#1d2e40", fillOpacity: 1 }],
+    ["borders", "atlas-lines", { color: "#4d657b", weight: 0.8, opacity: 0.74 }],
+    ["rivers", "atlas-lines", { color: "#405a6e", weight: 0.55, opacity: 0.52 }],
+    ["lakes", "atlas-water", { color: "#4f677b", weight: 0.62, opacity: 0.66, fillColor: "#122030", fillOpacity: 1 }],
+  ];
+  const loaded = await Promise.allSettled(layers.map(async ([name, pane, style]) => {
+    const shape = await loadJson("./data/" + name + ".json");
+    L.geoJSON(shape, { pane, interactive: false, style }).addTo(map);
+  }));
+  if (loaded[0].status === "rejected") throw loaded[0].reason;
+}
+
+function makeMarker(site) {
+  const marker = L.marker(site.coords, {
+    title: site.name, siteLabel: site.name + ", " + statuses[site.status].label,
+    status: site.status, riseOnHover: true, bubblingMouseEvents: false,
+    icon: L.divIcon({
+      className: "site-marker " + site.status,
+      html: statusMark(site.status), iconSize: [19, 19], iconAnchor: [9.5, 9.5],
+    }),
+  });
+  const tooltip = document.createElement("span");
+  tooltip.textContent = site.name;
+  marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
+  marker.on("click", () => showSite(site, false));
+  return marker;
+}
+
+function makeRow(site) {
+  const item = document.createElement("li");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "site-row " + site.status;
+  button.setAttribute("aria-controls", "site-detail");
+  button.setAttribute("aria-expanded", String(selected?.id === site.id));
+  button.setAttribute("aria-label", [site.name, site.place, site.operator, statuses[site.status].label].join(", "));
+  button.innerHTML = '<span class="row-marker" aria-hidden="true"></span><span class="row-copy"><span class="row-title"></span><span class="row-meta"></span></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>';
+  button.querySelector(".row-marker").append(statusMark(site.status));
+  button.querySelector(".row-title").textContent = site.name;
+  button.querySelector(".row-meta").textContent = site.place + " · " + site.operator;
+  button.addEventListener("click", () => showSite(site, true));
+  item.append(button);
+  rows.set(site.id, button);
+  return item;
+}
+
+function syncMarkers() {
+  if (!clusters) return;
+  clusters.clearLayers();
+  clusters.addLayers(visible.filter((site) => selected?.id !== site.id).map((site) => markers.get(site.id)));
+}
+
+function clearSelection(restore = false) {
+  if (!selected) return;
+  const old = selected;
+  selected = null;
+  rows.get(old.id)?.setAttribute("aria-expanded", "false");
+  if (map) {
+    const marker = markers.get(old.id);
+    marker.getElement()?.classList.remove("active");
+    map.removeLayer(marker);
+    marker.setZIndexOffset(0);
+    if (visible.includes(old)) clusters.addLayer(marker);
+  }
+  detail.hidden = true;
+  $("map-legend").hidden = false;
+  if (restore) {
+    const target = returnFocus?.isConnected ? returnFocus : rows.get(old.id);
+    target?.focus();
+  }
+  returnFocus = null;
+}
+
+function positionSite(site, zoom, center) {
+  const size = map.getSize();
+  const markerPoint = map.latLngToContainerPoint(site.coords);
+  const covered = markerPoint.x < detail.offsetLeft + detail.offsetWidth + 17 && markerPoint.y > detail.offsetTop - 18;
+  if (!center && !covered) return;
+  const target = size.x < 620
+    ? [size.x * 0.5, Math.max(66, detail.offsetTop * 0.53)]
+    : [size.x * 0.63, size.y * 0.46];
+  const next = map.project(site.coords, zoom).add([size.x / 2 - target[0], size.y / 2 - target[1]]);
+  map.setView(map.unproject(next, zoom), zoom, { animate: false });
+}
+
+function showSite(site, fromDirectory) {
+  if (selected?.id !== site.id) {
+    clearSelection();
+    selected = site;
+    const row = rows.get(site.id);
+    if (fromDirectory) returnFocus = row;
+    row?.setAttribute("aria-expanded", "true");
+    if (!fromDirectory && row) {
+      const rowBox = row.getBoundingClientRect();
+      const listBox = list.getBoundingClientRect();
+      if (rowBox.top < listBox.top) list.scrollTop += rowBox.top - listBox.top;
+      else if (rowBox.bottom > listBox.bottom) list.scrollTop += rowBox.bottom - listBox.bottom;
+    }
+    if (map) {
+      const marker = markers.get(site.id);
+      marker.closeTooltip();
+      clusters.removeLayer(marker);
+      marker.setLatLng(site.coords).setZIndexOffset(900).addTo(map);
+      marker.getElement()?.classList.add("active");
+      if (!fromDirectory) returnFocus = marker.getElement();
+    }
+  }
+
+  const state = $("detail-status");
+  state.className = "detail-status " + site.status;
+  state.replaceChildren(statusMark(site.status), statuses[site.status].label);
+  $("detail-title").textContent = site.name;
+  $("detail-location").textContent = [site.place, site.country === "United States" ? "" : site.country, site.operator].filter(Boolean).join(" · ");
+  $("detail-description").textContent = site.description;
+  $("detail-spec").hidden = !site.scale;
+  if (site.scale) {
+    $("detail-spec-name").textContent = site.scale.label;
+    $("detail-spec-value").textContent = site.scale.value;
+  }
+  $("detail-source").href = site.source.url;
+  $("detail-source").setAttribute("aria-label", "View " + site.source.publisher + " source for " + site.name);
+  $("detail-date").dateTime = site.source.date ?? snapshotDate;
+  $("detail-date").textContent = (site.source.date ? "" : "Checked ") + dateFormat.format(new Date(site.source.date ?? snapshotDate));
+  $("map-legend").hidden = true;
+  detail.hidden = false;
+
+  if (map) {
+    const zoom = fromDirectory ? Math.max(map.getZoom(), 5.5) : map.getZoom();
+    positionSite(site, zoom, fromDirectory);
+  }
+  if (fromDirectory && matchMedia("(max-width: 840px)").matches) {
+    detail.scrollIntoView({ block: "center", behavior: reduceMotion.matches ? "instant" : "smooth" });
+  }
+  $("detail-title").focus({ preventScroll: true });
+}
+
+function renderResults() {
+  const terms = normal(search.value.trim()).split(/\s+/).filter(Boolean);
+  visible = (scope === "us" ? sites : worldSites).filter((site) =>
+    (scope === "world" || site.country === "United States")
+    && (status === "all" || site.status === status)
+    && terms.every((term) => site.search.includes(term)),
+  );
+  if (selected && !visible.includes(selected)) clearSelection();
+  rows.clear();
+  list.replaceChildren(...visible.map(makeRow));
+  list.scrollTop = 0;
+  list.hidden = visible.length === 0;
+  $("empty-state").hidden = visible.length !== 0;
+  $("result-count").textContent = visible.length + (visible.length === 1 ? " site" : " sites");
+  scopes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.scope === scope)));
+  filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === status)));
+  $("map-scope-label").textContent = scope === "us" ? "UNITED STATES" : "WORLD";
+  syncMarkers();
+}
+
+function exportCsv() {
+  const headers = ["Site", "Operator or project partners", "Place", "Country", "Status", "Latitude (approx.)",
+    "Longitude (approx.)", "Published scale", "Scale type", "Description", "Source", "Source date", "Date checked", "Source URL"];
+  const records = sites.map((s) => [s.name, s.operator, s.place, s.country, statuses[s.status].label,
+    ...s.coords, s.scale?.value, s.scale?.label, s.description, s.source.publisher, s.source.date, snapshotDate, s.source.url]);
+  const csv = [headers, ...records].map((row) => row.map((value) => '"' + String(value ?? "").replaceAll('"', '""') + '"').join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "compute-atlas-2026-11.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+scopes.forEach((button) => button.addEventListener("click", () => {
+  if (scope === button.dataset.scope) return;
+  clearSelection();
+  scope = button.dataset.scope;
+  resetView();
+  renderResults();
+}));
+filters.forEach((button) => button.addEventListener("click", () => {
+  status = button.dataset.filter;
+  renderResults();
+}));
+search.addEventListener("input", renderResults);
+$("zoom-in").addEventListener("click", () => map?.zoomIn());
+$("zoom-out").addEventListener("click", () => map?.zoomOut());
+$("reset-view").addEventListener("click", () => {
+  clearSelection();
+  resetView();
+});
+$("close-detail").addEventListener("click", () => clearSelection(true));
+$("clear-filters").addEventListener("click", () => {
+  status = "all";
+  search.value = "";
+  renderResults();
+  search.focus();
+});
+document.querySelectorAll("[data-method]").forEach((button) => button.addEventListener("click", () => method.showModal()));
+method.addEventListener("click", (event) => {
+  if (event.target === method) method.close();
+});
+$("download").addEventListener("click", exportCsv);
+$("download").disabled = true;
+document.addEventListener("keydown", (event) => {
+  if (method.open || event.defaultPrevented) return;
+  if (event.key === "Escape" && selected) clearSelection(true);
+  if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey &&
+      !event.target.closest("input, textarea, [contenteditable]")) {
+    event.preventDefault();
+    search.focus();
+  }
+});
+
+async function start() {
+  const basemap = buildMap().catch((error) => {
+    $("map-notice").textContent = "Basemap unavailable. You can still browse the site directory.";
+    $("map-notice").hidden = false;
+    console.error(error);
+  });
+  try {
+    sites = await loadJson("./data/sites.json");
+    const usSites = sites.filter((site) => site.country === "United States");
+    const otherSites = sites.filter((site) => site.country !== "United States");
+    worldSites = Array.from({ length: Math.max(usSites.length, otherSites.length) }, (_, i) => [usSites[i], otherSites[i]]).flat().filter(Boolean);
+    for (const site of sites) {
+      site.search = normal([site.name, site.operator, site.place, site.country, site.aliases ?? ""].join(" "));
+      if (map) markers.set(site.id, makeMarker(site));
+    }
+    $("stat-total").textContent = sites.length;
+    $("stat-us").textContent = usSites.length;
+    $("stat-countries").textContent = new Set(sites.map((site) => site.country)).size;
+    $("download").disabled = false;
+    renderResults();
+  } catch (error) {
+    $("empty-state").querySelector("p").textContent = "Site data unavailable";
+    $("empty-state").querySelector("span").textContent = "Reload the page to try again.";
+    $("clear-filters").hidden = true;
+    $("empty-state").hidden = false;
+    list.hidden = true;
+    console.error(error);
+  }
+  await basemap;
+}
+start();
