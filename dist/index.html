@@ -9,12 +9,12 @@
   <link rel="icon" type="image/svg+xml" href="./atlas.svg">
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./vendor/MarkerCluster.css">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script defer src="./vendor/leaflet.js"></script>
   <script defer src="./vendor/leaflet.markercluster.js"></script>
   <script defer src="./data/basemap.js"></script>
   <script defer src="./data/sites.js"></script>
-  <script defer src="./atlas.js"></script>
+  <script defer src="./atlas.js?v=3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -66,23 +66,17 @@
       <section class="card map-card" aria-labelledby="map-title">
         <div class="card-head map-head">
           <h2 id="map-title"><svg class="icon"><use href="#icon-globe"/></svg> Infrastructure map</h2>
-          <div class="scope" role="group" aria-label="Geographic scope">
-            <button type="button" data-scope="us" aria-pressed="true">United States</button>
-            <button type="button" data-scope="world" aria-pressed="false">World</button>
-          </div>
+          <button type="button" class="fit-world" id="fit-world"><svg class="icon" aria-hidden="true"><use href="#icon-map"/></svg> Fit world</button>
         </div>
         <div class="map-frame">
-          <div id="map" role="region" aria-label="Interactive AI data center map" aria-describedby="map-help"></div>
-          <p id="map-help" class="visually-hidden">Use the arrow keys to pan. Scroll the mouse wheel or use plus and minus to zoom. Select a marker or a site in the directory to read its details.</p>
-          <div class="map-caption" aria-hidden="true">
-            <svg class="icon"><use href="#icon-target"/></svg><span id="map-scope-label">UNITED STATES</span>
-          </div>
+          <div id="map" role="region" aria-label="Interactive world map of AI data centers" aria-describedby="map-help"></div>
+          <p id="map-help" class="visually-hidden">The map opens over the United States. Use Fit world to zoom out to all regions. Use the arrow keys to pan, and the mouse wheel or plus and minus to zoom. Select a marker or a site in the directory for details.</p>
           <div class="map-controls" role="group" aria-label="Map controls">
             <div class="zoom-controls">
               <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon"><use href="#icon-plus"/></svg></button>
               <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg class="icon"><use href="#icon-minus"/></svg></button>
             </div>
-            <button type="button" id="reset-view" aria-label="Reset map view" title="Reset map view"><svg class="icon"><use href="#icon-target"/></svg></button>
+            <button type="button" id="reset-view" aria-label="Reset to U.S. view" title="Reset to U.S. view"><svg class="icon"><use href="#icon-target"/></svg></button>
           </div>
           <div class="map-notice" id="map-notice" role="status" hidden></div>
           <div id="map-legend" class="map-legend" aria-label="Marker legend">

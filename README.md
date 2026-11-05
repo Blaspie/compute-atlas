@@ -2,6 +2,8 @@
 
 An interactive, U.S.-focused map of selected major AI data centers, including operational, under-construction, and planned sites. The map, directory, filters, and CSV export share the November 2026 snapshot in `dist/data/sites.js`.
 
+The map opens over the U.S., and search and filters cover every region. Use **Fit world** to see all regions or the reset control to return to the starting view.
+
 ## Run locally
 
 Open `dist/index.html` directly in your browser and keep the `dist` folder together. For an HTTP preview, run `python -m http.server 8080 --bind 127.0.0.1 --directory dist` from the project directory and open [the local map](http://127.0.0.1:8080).

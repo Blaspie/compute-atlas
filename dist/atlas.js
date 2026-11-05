@@ -1,7 +1,6 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const scopes = [...document.querySelectorAll("[data-scope]")];
 const filters = [...document.querySelectorAll("[data-filter]")];
 const list = $("site-list");
 const search = $("search");
@@ -25,9 +24,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZ
 const normal = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 let sites = [];
-let worldSites = [];
 let atlasPowerMw = 1;
-let scope = "us";
 let status = "all";
 let selected = null;
 let returnFocus = null;
@@ -183,9 +180,9 @@ function clusterIcon(cluster) {
   return icon;
 }
 
-function resetView() {
+function fitView(viewBounds) {
   if (!map) return;
-  map.fitBounds(bounds[scope], {
+  map.fitBounds(viewBounds, {
     paddingTopLeft: [12, 20], paddingBottomRight: [12, 14], animate: false,
   });
 }
@@ -208,7 +205,7 @@ function buildMap() {
   map.attributionControl.setPrefix(false).addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
   L.control.scale({ position: "bottomright", maxWidth: 86, imperial: false }).addTo(map);
   clusters = L.markerClusterGroup({
-    showCoverageOnHover: false, removeOutsideVisibleBounds: false,
+    showCoverageOnHover: false,
     maxClusterRadius: (zoom) => zoom <= 2 ? 44 : 32, animate: !reduceMotion.matches,
     spiderfyDistanceMultiplier: 1.15, iconCreateFunction: clusterIcon,
   }).addTo(map);
@@ -229,7 +226,7 @@ function buildMap() {
     $("zoom-out").disabled = map.getZoom() <= map.getMinZoom();
   });
   map.on("click", () => clearSelection());
-  resetView();
+  fitView(bounds.us);
   new ResizeObserver(() => map.invalidateSize({ pan: false })).observe($("map"));
   atlasLabels();
 
@@ -388,9 +385,8 @@ function showSite(site, fromDirectory) {
 
 function renderResults() {
   const terms = normal(search.value.trim()).split(/\s+/).filter(Boolean);
-  visible = (scope === "us" ? sites : worldSites).filter((site) =>
-    (scope === "world" || site.country === "United States")
-    && (status === "all" || site.status === status)
+  visible = sites.filter((site) =>
+    (status === "all" || site.status === status)
     && terms.every((term) => site.search.includes(term)),
   );
   if (selected && !visible.includes(selected)) clearSelection();
@@ -402,9 +398,7 @@ function renderResults() {
   $("result-count").textContent = visible.length + (visible.length === 1 ? " site" : " sites");
   const power = summarizePower(visible);
   $("legend-coverage").textContent = power.documented + "/" + power.count + " sites with MW";
-  scopes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.scope === scope)));
   filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === status)));
-  $("map-scope-label").textContent = scope === "us" ? "UNITED STATES" : "WORLD";
   syncMarkers();
 }
 
@@ -424,13 +418,10 @@ function exportCsv() {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
-scopes.forEach((button) => button.addEventListener("click", () => {
-  if (scope === button.dataset.scope) return;
+$("fit-world").addEventListener("click", () => {
   clearSelection();
-  scope = button.dataset.scope;
-  resetView();
-  renderResults();
-}));
+  fitView(bounds.world);
+});
 filters.forEach((button) => button.addEventListener("click", () => {
   status = button.dataset.filter;
   renderResults();
@@ -440,7 +431,7 @@ $("zoom-in").addEventListener("click", () => map?.zoomIn());
 $("zoom-out").addEventListener("click", () => map?.zoomOut());
 $("reset-view").addEventListener("click", () => {
   clearSelection();
-  resetView();
+  fitView(bounds.us);
 });
 $("close-detail").addEventListener("click", () => clearSelection(true));
 $("clear-filters").addEventListener("click", () => {
@@ -477,15 +468,12 @@ function start() {
     if (!Array.isArray(window.atlasSites)) throw new Error("Site data unavailable");
     sites = window.atlasSites;
     atlasPowerMw = Math.max(1, summarizePower(sites).total);
-    const usSites = sites.filter((site) => site.country === "United States");
-    const otherSites = sites.filter((site) => site.country !== "United States");
-    worldSites = Array.from({ length: Math.max(usSites.length, otherSites.length) }, (_, i) => [usSites[i], otherSites[i]]).flat().filter(Boolean);
     for (const site of sites) {
       site.search = normal([site.name, site.operator, site.place, site.country, site.aliases ?? ""].join(" "));
       if (map) markers.set(site.id, makeMarker(site));
     }
     $("stat-total").textContent = sites.length;
-    $("stat-us").textContent = usSites.length;
+    $("stat-us").textContent = sites.filter((site) => site.country === "United States").length;
     $("stat-countries").textContent = new Set(sites.map((site) => site.country)).size;
     $("download").disabled = false;
     renderResults();
