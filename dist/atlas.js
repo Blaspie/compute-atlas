@@ -14,6 +14,9 @@ const statuses = {
   construction: { label: "Under construction", color: "#f6b869" },
   planned: { label: "Planned", color: "#aba5ff" },
 };
+const powerStages = Object.keys(statuses);
+const powerFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+const formatMw = (mw) => powerFormat.format(mw) + " MW";
 const bounds = {
   us: [[24, -125], [50.5, -66]],
   world: [[-49, -172], [72, 177]],
@@ -23,6 +26,7 @@ const normal = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").
 
 let sites = [];
 let worldSites = [];
+let atlasPowerMw = 1;
 let scope = "us";
 let status = "all";
 let selected = null;
@@ -32,12 +36,6 @@ let clusters;
 let visible = [];
 const markers = new Map();
 const rows = new Map();
-
-async function loadJson(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error("Unable to load " + path);
-  return response.json();
-}
 
 function statusMark(key) {
   const mark = document.createElement("i");
@@ -103,24 +101,86 @@ function atlasLabels() {
   updateLabels();
 }
 
-function clusterIcon(cluster) {
-  const count = cluster.getChildCount();
-  const totals = { operational: 0, construction: 0, planned: 0 };
-  for (const marker of cluster.getAllChildMarkers()) totals[marker.options.status]++;
-  let offset = 0;
-  const segments = Object.keys(totals).filter((key) => totals[key]).map((key) => {
-    const start = offset;
-    offset += totals[key] / count * 100;
-    return statuses[key].color + " " + start + "% " + offset + "%";
-  });
+function summarizePower(members) {
+  const mw = { operational: 0, construction: 0, planned: 0 };
+  let documented = 0;
+  for (const site of members) {
+    if (!site.power) continue;
+    documented++;
+    for (const stage of powerStages) mw[stage] += site.power.mw[stage] ?? 0;
+  }
+  return { mw, total: mw.operational + mw.construction + mw.planned, documented, count: members.length };
+}
+
+function powerIcon(power, site) {
+  // Additional circle area above the minimum target size scales linearly with MW.
+  const size = Math.sqrt(20 ** 2 + (100 ** 2 - 20 ** 2) * power.total / atlasPowerMw);
   const ring = document.createElement("div");
-  ring.className = "cluster-ring";
-  ring.style.background = "conic-gradient(" + segments.join(",") + ")";
-  const number = document.createElement("span");
-  number.textContent = count;
-  ring.append(number);
-  const size = count > 9 ? 36 : 31;
-  return L.divIcon({ className: "cluster-marker", html: ring, iconSize: [size, size] });
+  ring.className = "power-ring";
+  if (power.total) {
+    let cumulativeMw = 0;
+    const segments = [];
+    for (const stage of powerStages) {
+      if (!power.mw[stage]) continue;
+      const start = cumulativeMw / power.total * 100;
+      cumulativeMw += power.mw[stage];
+      const end = cumulativeMw / power.total * 100;
+      segments.push(statuses[stage].color + " " + start + "% " + end + "%");
+    }
+    ring.style.background = "conic-gradient(" + segments.join(", ") + ")";
+  } else {
+    ring.classList.add("power-unknown");
+  }
+  const center = document.createElement("span");
+  center.className = "power-center";
+  if (site) center.append(statusMark(site.status));
+  else center.textContent = power.count;
+  ring.append(center);
+  return L.divIcon({
+    className: site ? "site-marker " + site.status : "cluster-marker",
+    html: ring, iconSize: [size, size],
+  });
+}
+
+function powerStageList(power) {
+  const breakdown = document.createElement("div");
+  breakdown.className = "power-stages";
+  for (const stage of powerStages) {
+    if (!power.mw[stage]) continue;
+    const item = document.createElement("span");
+    item.append(statusMark(stage), statuses[stage].label + " " + formatMw(power.mw[stage]));
+    breakdown.append(item);
+  }
+  return breakdown;
+}
+
+function powerTooltip(title, subtitle, power) {
+  const content = document.createElement("div");
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  content.append(heading);
+  if (subtitle) {
+    const subheading = document.createElement("span");
+    subheading.className = "tooltip-subtitle";
+    subheading.textContent = subtitle;
+    content.append(subheading);
+  }
+  if (power.total) content.append(powerStageList(power));
+  return content;
+}
+
+function clusterIcon(cluster) {
+  const members = cluster.getAllChildMarkers().map((marker) => marker.options.atlasSite);
+  const power = summarizePower(members);
+  const icon = powerIcon(power);
+  const title = power.count + " sites · " + (power.total ? formatMw(power.total) : "MW unavailable");
+  const coverage = power.documented + " of " + power.count + " sites have documented MW";
+  cluster.options.siteLabel = "Explore " + title + ". " + coverage;
+  cluster.getElement()?.setAttribute("aria-label", cluster.options.siteLabel);
+  cluster.options.tooltipAnchor = [0, -icon.options.iconSize[0] / 2];
+  cluster.options.atlasClusterTooltip = powerTooltip(title, coverage, power);
+  cluster.setTooltipContent(cluster.options.atlasClusterTooltip);
+  return icon;
 }
 
 function resetView() {
@@ -130,12 +190,12 @@ function resetView() {
   });
 }
 
-async function buildMap() {
+function buildMap() {
   if (!window.L?.markerClusterGroup) throw new Error("Map library unavailable");
   map = L.map("map", {
     // MarkerCluster's root uses an integer minimum zoom.
     zoomControl: false, attributionControl: true, minZoom: 0, maxZoom: 10,
-    zoomSnap: 0.25, zoomDelta: 0.75, scrollWheelZoom: false,
+    zoomSnap: 0.25, zoomDelta: 0.75, scrollWheelZoom: true,
     preferCanvas: true, zoomAnimation: !reduceMotion.matches,
     maxBounds: [[-82, -201], [83, 201]], maxBoundsViscosity: 0.65,
   });
@@ -149,7 +209,7 @@ async function buildMap() {
   L.control.scale({ position: "bottomright", maxWidth: 86, imperial: false }).addTo(map);
   clusters = L.markerClusterGroup({
     showCoverageOnHover: false, removeOutsideVisibleBounds: false,
-    maxClusterRadius: (zoom) => zoom <= 2 ? 36 : 25, animate: !reduceMotion.matches,
+    maxClusterRadius: (zoom) => zoom <= 2 ? 44 : 32, animate: !reduceMotion.matches,
     spiderfyDistanceMultiplier: 1.15, iconCreateFunction: clusterIcon,
   }).addTo(map);
   clusters.on("clusterclick", (event) => {
@@ -160,7 +220,9 @@ async function buildMap() {
     const el = layer.getElement?.();
     if (!el) return;
     if (layer.options?.siteLabel) el.setAttribute("aria-label", layer.options.siteLabel);
-    else if (layer.getChildCount) el.setAttribute("aria-label", "Explore " + layer.getChildCount() + " nearby sites");
+    if (layer.options?.atlasClusterTooltip) {
+      layer.unbindTooltip().bindTooltip(layer.options.atlasClusterTooltip, { direction: "top", offset: [0, -5] });
+    }
   });
   map.on("zoomend", () => {
     $("zoom-in").disabled = map.getZoom() >= map.getMaxZoom();
@@ -184,25 +246,24 @@ async function buildMap() {
     ["rivers", "atlas-lines", { color: "#405a6e", weight: 0.55, opacity: 0.52 }],
     ["lakes", "atlas-water", { color: "#4f677b", weight: 0.62, opacity: 0.66, fillColor: "#122030", fillOpacity: 1 }],
   ];
-  const loaded = await Promise.allSettled(layers.map(async ([name, pane, style]) => {
-    const shape = await loadJson("./data/" + name + ".json");
-    L.geoJSON(shape, { pane, interactive: false, style }).addTo(map);
-  }));
-  if (loaded[0].status === "rejected") throw loaded[0].reason;
+  const basemap = window.atlasBasemap;
+  if (!basemap?.countries) throw new Error("Basemap data unavailable");
+  for (const [name, pane, style] of layers) {
+    L.geoJSON(basemap[name], { pane, interactive: false, style }).addTo(map);
+  }
 }
 
 function makeMarker(site) {
+  const power = summarizePower([site]);
+  const icon = powerIcon(power, site);
   const marker = L.marker(site.coords, {
-    title: site.name, siteLabel: site.name + ", " + statuses[site.status].label,
-    status: site.status, riseOnHover: true, bubblingMouseEvents: false,
-    icon: L.divIcon({
-      className: "site-marker " + site.status,
-      html: statusMark(site.status), iconSize: [19, 19], iconAnchor: [9.5, 9.5],
-    }),
+    siteLabel: [site.name, site.operator, statuses[site.status].label, power.total ? formatMw(power.total) : "MW unavailable"].join(", "),
+    atlasSite: site, riseOnHover: true, bubblingMouseEvents: false, icon,
   });
-  const tooltip = document.createElement("span");
-  tooltip.textContent = site.name;
-  marker.bindTooltip(tooltip, { direction: "top", offset: [0, -9] });
+  const powerLabel = power.total ? formatMw(power.total) + " documented" : "MW unavailable";
+  marker.bindTooltip(powerTooltip(site.name, site.operator + " · " + powerLabel, power), {
+    direction: "top", offset: [0, -icon.options.iconSize[0] / 2 - 5],
+  });
   marker.on("click", () => showSite(site, false));
   return marker;
 }
@@ -215,10 +276,11 @@ function makeRow(site) {
   button.setAttribute("aria-controls", "site-detail");
   button.setAttribute("aria-expanded", String(selected?.id === site.id));
   button.setAttribute("aria-label", [site.name, site.place, site.operator, statuses[site.status].label].join(", "));
-  button.innerHTML = '<span class="row-marker" aria-hidden="true"></span><span class="row-copy"><span class="row-title"></span><span class="row-meta"></span></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>';
+  button.innerHTML = '<span class="row-marker" aria-hidden="true"></span><span class="row-copy"><span class="row-title"></span><span class="row-operator"></span><span class="row-meta"></span></span><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>';
   button.querySelector(".row-marker").append(statusMark(site.status));
   button.querySelector(".row-title").textContent = site.name;
-  button.querySelector(".row-meta").textContent = site.place + " · " + site.operator;
+  button.querySelector(".row-operator").textContent = site.operator;
+  button.querySelector(".row-meta").textContent = site.place;
   button.addEventListener("click", () => showSite(site, true));
   item.append(button);
   rows.set(site.id, button);
@@ -291,9 +353,10 @@ function showSite(site, fromDirectory) {
   state.className = "detail-status " + site.status;
   state.replaceChildren(statusMark(site.status), statuses[site.status].label);
   $("detail-title").textContent = site.name;
-  $("detail-location").textContent = [site.place, site.country === "United States" ? "" : site.country, site.operator].filter(Boolean).join(" · ");
+  $("detail-operator").textContent = site.operator;
+  $("detail-location").textContent = site.country === "United States" ? site.place : site.place + " · " + site.country;
   $("detail-description").textContent = site.description;
-  $("detail-spec").hidden = !site.scale;
+  $("detail-spec").hidden = !site.scale || (!!site.power && /[GM]W\b/.test(site.scale.value));
   if (site.scale) {
     $("detail-spec-name").textContent = site.scale.label;
     $("detail-spec-value").textContent = site.scale.value;
@@ -302,6 +365,14 @@ function showSite(site, fromDirectory) {
   $("detail-source").setAttribute("aria-label", "View " + site.source.publisher + " source for " + site.name);
   $("detail-date").dateTime = site.source.date ?? snapshotDate;
   $("detail-date").textContent = (site.source.date ? "" : "Checked ") + dateFormat.format(new Date(site.source.date ?? snapshotDate));
+  const power = summarizePower([site]);
+  $("detail-power-total").textContent = power.total ? formatMw(power.total) : "Unavailable";
+  $("detail-power-stages").replaceChildren(powerStageList(power));
+  $("detail-power-note").textContent = site.power?.note ?? "";
+  $("detail-power-note").hidden = !site.power?.note;
+  const powerSource = $("detail-power-source");
+  powerSource.hidden = !site.power?.url || site.power.url === site.source.url;
+  if (!powerSource.hidden) powerSource.href = site.power.url;
   $("map-legend").hidden = true;
   detail.hidden = false;
 
@@ -329,6 +400,8 @@ function renderResults() {
   list.hidden = visible.length === 0;
   $("empty-state").hidden = visible.length !== 0;
   $("result-count").textContent = visible.length + (visible.length === 1 ? " site" : " sites");
+  const power = summarizePower(visible);
+  $("legend-coverage").textContent = power.documented + "/" + power.count + " sites with MW";
   scopes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.scope === scope)));
   filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === status)));
   $("map-scope-label").textContent = scope === "us" ? "UNITED STATES" : "WORLD";
@@ -337,9 +410,11 @@ function renderResults() {
 
 function exportCsv() {
   const headers = ["Site", "Operator or project partners", "Place", "Country", "Status", "Latitude (approx.)",
-    "Longitude (approx.)", "Published scale", "Scale type", "Description", "Source", "Source date", "Date checked", "Source URL"];
+    "Longitude (approx.)", "Published scale", "Scale type", "Description", "Source", "Source date", "Date checked", "Source URL",
+    "Operational MW", "Under construction MW", "Planned MW", "Power notes", "Power source URL"];
   const records = sites.map((s) => [s.name, s.operator, s.place, s.country, statuses[s.status].label,
-    ...s.coords, s.scale?.value, s.scale?.label, s.description, s.source.publisher, s.source.date, snapshotDate, s.source.url]);
+    ...s.coords, s.scale?.value, s.scale?.label, s.description, s.source.publisher, s.source.date, snapshotDate, s.source.url,
+    ...powerStages.map((stage) => s.power?.mw[stage]), s.power?.note, s.power && (s.power.url ?? s.source.url)]);
   const csv = [headers, ...records].map((row) => row.map((value) => '"' + String(value ?? "").replaceAll('"', '""') + '"').join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
@@ -390,14 +465,18 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-async function start() {
-  const basemap = buildMap().catch((error) => {
+function start() {
+  try {
+    buildMap();
+  } catch (error) {
     $("map-notice").textContent = "Basemap unavailable. You can still browse the site directory.";
     $("map-notice").hidden = false;
     console.error(error);
-  });
+  }
   try {
-    sites = await loadJson("./data/sites.json");
+    if (!Array.isArray(window.atlasSites)) throw new Error("Site data unavailable");
+    sites = window.atlasSites;
+    atlasPowerMw = Math.max(1, summarizePower(sites).total);
     const usSites = sites.filter((site) => site.country === "United States");
     const otherSites = sites.filter((site) => site.country !== "United States");
     worldSites = Array.from({ length: Math.max(usSites.length, otherSites.length) }, (_, i) => [usSites[i], otherSites[i]]).flat().filter(Boolean);
@@ -418,6 +497,5 @@ async function start() {
     list.hidden = true;
     console.error(error);
   }
-  await basemap;
 }
 start();

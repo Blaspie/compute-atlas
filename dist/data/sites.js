@@ -1,4 +1,4 @@
-[
+window.atlasSites = [
   {
     "id": "stargate-abilene",
     "name": "Stargate Abilene",
@@ -11,10 +11,18 @@
     ],
     "status": "operational",
     "description": "The first Stargate campus is running frontier AI training and inference on Oracle Cloud Infrastructure. The campus is being built out in phases.",
+    "power": {
+      "mw": {
+        "operational": 900,
+        "construction": 300
+      },
+      "url": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-new-900-mw-ai-factory-campus-in-abilene-texas-to-support-microsoft-ai-infrastructure",
+      "note": "Oracle reported 75% of the original campus delivered in September 2026. The split applies that share to Crusoe’s 1.2 GW figure. The adjacent Microsoft project is separate."
+    },
     "source": {
-      "publisher": "OpenAI",
-      "date": "2026-01-20",
-      "url": "https://openai.com/index/stargate-community/"
+      "publisher": "Oracle",
+      "date": null,
+      "url": "https://www.oracle.com/data-centers/"
     },
     "aliases": "Stargate I Texas Lancium"
   },
@@ -33,6 +41,13 @@
     "scale": {
       "label": "Reported installed accelerators",
       "value": "220,000+ GPUs"
+    },
+    "power": {
+      "mw": {
+        "operational": 130
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "note": "SpaceX disclosed about 130 MW of compute power for the first cluster. This is a partial figure for the Memphis site."
     },
     "source": {
       "publisher": "xAI",
@@ -53,6 +68,14 @@
     ],
     "status": "construction",
     "description": "Meta is building a multibuilding campus in northeast Louisiana to support its AI infrastructure. The project is being developed with funds managed by Blue Owl Capital.",
+    "power": {
+      "mw": {
+        "construction": 2000,
+        "planned": 3000
+      },
+      "url": "https://www.hochtief.com/news-media/press-releases/press-release/expanded-meta-data-center-creates-more-jobs-and-opportunity-in-richland-parish-louisiana",
+      "note": "The contractor reported an original build of roughly 2 GW of IT capacity and an expansion to 5 GW. The 3 GW increment is shown as planned."
+    },
     "source": {
       "publisher": "Meta",
       "date": "2025-10-21",
@@ -114,6 +137,12 @@
       "label": "Announced campus capacity",
       "value": "1 GW"
     },
+    "power": {
+      "mw": {
+        "construction": 1000
+      },
+      "note": "Meta reports a 1 GW campus under construction."
+    },
     "source": {
       "publisher": "Meta",
       "date": "2026-07-08",
@@ -132,10 +161,18 @@
       -98.53
     ],
     "status": "operational",
-    "description": "The first 100 MW building is operational at Applied Digital’s Ellendale campus. CoreWeave has leased capacity across several buildings, with more capacity under development.",
+    "description": "The first two data center buildings are operational at Applied Digital’s Ellendale campus. A third building is under construction for CoreWeave.",
     "scale": {
       "label": "First operational building",
       "value": "100 MW"
+    },
+    "power": {
+      "mw": {
+        "operational": 250,
+        "construction": 150
+      },
+      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000059/apld-20260831.htm",
+      "note": "In October 2026 Applied Digital reported that the first 100 MW building and second 150 MW building had reached capacity. A third 150 MW building was under construction."
     },
     "source": {
       "publisher": "Applied Digital",
@@ -156,6 +193,13 @@
     ],
     "status": "construction",
     "description": "Construction is underway on a Stargate AI campus in Washtenaw County. OpenAI has described the campus as a project of more than one gigawatt.",
+    "power": {
+      "mw": {
+        "construction": 1000
+      },
+      "url": "https://openai.com/index/expanding-stargate-to-michigan/",
+      "note": "OpenAI described the campus as more than 1 GW. The map uses 1,000 MW as the disclosed lower bound."
+    },
     "source": {
       "publisher": "Oracle",
       "date": "2026-09-28",
@@ -217,6 +261,12 @@
       "label": "Design capacity",
       "value": "1 GW"
     },
+    "power": {
+      "mw": {
+        "construction": 1000
+      },
+      "note": "Meta’s design capacity for the campus under construction."
+    },
     "source": {
       "publisher": "Meta",
       "date": "2026-02-11",
@@ -239,6 +289,13 @@
     "scale": {
       "label": "Operational in April 2026",
       "value": "132 MW"
+    },
+    "power": {
+      "mw": {
+        "operational": 132,
+        "construction": 130
+      },
+      "note": "The April 2026 filing lists about 132 MW operating and 262 MW in the initial conversion, leaving about 130 MW in construction."
     },
     "source": {
       "publisher": "Core Scientific SEC filing",
@@ -281,6 +338,13 @@
     "scale": {
       "label": "Announced campus capacity",
       "value": "1.2 GW"
+    },
+    "power": {
+      "mw": {
+        "construction": 1200
+      },
+      "url": "https://openai.com/index/stargate-sb-energy-partnership/",
+      "note": "OpenAI’s 1.2 GW capacity target for the Milam campus, which SB Energy lists as under construction."
     },
     "source": {
       "publisher": "SB Energy",
@@ -339,6 +403,13 @@
     ],
     "status": "construction",
     "description": "Vantage is building the Wisconsin Stargate campus for Oracle and OpenAI. The four-building campus is designed to provide close to one gigawatt of AI capacity.",
+    "power": {
+      "mw": {
+        "construction": 902
+      },
+      "url": "https://vantage-dc.com/data-center-locations/north-america/port-washington-wisconsin",
+      "note": "Vantage reports a combined 902 MW for the four buildings in this development."
+    },
     "source": {
       "publisher": "Vantage Data Centers",
       "date": "2026-04-27",
@@ -400,6 +471,13 @@
     ],
     "status": "construction",
     "description": "Nscale is building an AI campus near Point Pleasant. The developer has targeted early 2028 for completion of the initial phase.",
+    "power": {
+      "mw": {
+        "construction": 1350
+      },
+      "url": "https://www.nscale.com/ai-infrastructure/monarch",
+      "note": "Nscale’s published 1.35 GW design for Phase 1. The wider expansion potential is excluded."
+    },
     "source": {
       "publisher": "Nscale",
       "date": "2026-08-25",
@@ -419,6 +497,12 @@
     ],
     "status": "planned",
     "description": "Google has filed site plans for a large campus south of Cheyenne. Work on separate power infrastructure does not establish a start on the data center itself.",
+    "power": {
+      "mw": {
+        "planned": 590
+      },
+      "note": "The signed utility agreement covers up to 590 MW of dedicated grid service. This figure covers only the grid-connected portion of the proposed campus."
+    },
     "source": {
       "publisher": "Black Hills Corp.",
       "date": "2026-10-06",
@@ -442,6 +526,12 @@
       "label": "Operating critical capacity",
       "value": "72 MW"
     },
+    "power": {
+      "mw": {
+        "operational": 72
+      },
+      "note": "STACK reports 72 MW of operational critical capacity at POR03. Expansion figures are separate."
+    },
     "source": {
       "publisher": "STACK Infrastructure",
       "date": null,
@@ -461,6 +551,13 @@
     ],
     "status": "operational",
     "description": "The Southaven AI campus is a separate installation from Colossus 1 in Memphis. SpaceX reported that its first cluster began service in October 2025.",
+    "power": {
+      "mw": {
+        "operational": 430
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm",
+      "note": "SpaceX separately disclosed about 210 MW and 220 MW for the first two clusters in service. Later reports combine both Colossus campuses."
+    },
     "source": {
       "publisher": "SpaceX SEC filing",
       "date": "2026-05-20",
@@ -502,6 +599,12 @@
       "label": "Planned initial IT load",
       "value": "54 MW"
     },
+    "power": {
+      "mw": {
+        "planned": 54
+      },
+      "note": "The state announced 54 MW of IT load in the initial phase."
+    },
     "source": {
       "publisher": "Rio Grande do Sul government",
       "date": null,
@@ -521,6 +624,13 @@
     ],
     "status": "construction",
     "description": "The campus near Narvik was initially announced as Stargate Norway. Aker confirmed construction and later reported that Microsoft expanded its commitment at Kvandal.",
+    "power": {
+      "mw": {
+        "construction": 230
+      },
+      "url": "https://www.nscale.com/press-releases/nscale-microsoft-norway",
+      "note": "Nscale reports 230 MW for the Narvik campus covered by its expanded Microsoft agreement."
+    },
     "source": {
       "publisher": "Aker",
       "date": "2026-05-08",
@@ -540,6 +650,13 @@
     ],
     "status": "operational",
     "description": "Nebius expanded its Finnish facility to run high-density AI workloads. Its NVIDIA GB300 NVL72 deployment was serving production workloads in December 2025.",
+    "power": {
+      "mw": {
+        "operational": 75
+      },
+      "url": "https://nebius.com/newsroom/nebius-to-construct-310-mw-ai-factory-in-finland",
+      "note": "Nebius reported completion of the expansion at Mäntsälä to 75 MW in early 2026."
+    },
     "source": {
       "publisher": "Nebius",
       "date": "2025-12-17",
@@ -585,6 +702,14 @@
       "label": "Announced Stargate capacity",
       "value": "1 GW"
     },
+    "power": {
+      "mw": {
+        "construction": 200,
+        "planned": 800
+      },
+      "url": "https://www.g42.ai/resources/news/global-tech-alliance-launches-stargate-uae",
+      "note": "The 200 MW first cluster is part of the announced 1 GW Stargate build-out. The other 800 MW is planned capacity."
+    },
     "source": {
       "publisher": "G42",
       "date": null,
@@ -604,6 +729,13 @@
     ],
     "status": "construction",
     "description": "Google broke ground in April 2026 on the Visakhapatnam hub, which pairs a large AI data center with subsea connectivity and energy infrastructure.",
+    "power": {
+      "mw": {
+        "construction": 1000
+      },
+      "url": "https://blog.google/intl/en-in/company-news/from-seed-to-scale-partnering-with-indias-startups-to-build-the-ai-future/",
+      "note": "Google’s 1 GW target for the Vizag AI hub. The campus broke ground in April 2026."
+    },
     "source": {
       "publisher": "Google",
       "date": "2026-04-28",
@@ -627,6 +759,12 @@
       "label": "Announced first phase",
       "value": "168 MW"
     },
+    "power": {
+      "mw": {
+        "planned": 168
+      },
+      "note": "Reliance’s announced capacity for Meta’s facility within the Jamnagar campus."
+    },
     "source": {
       "publisher": "Reliance Industries",
       "date": "2026-06-10",
@@ -648,6 +786,13 @@
     "scale": {
       "label": "Announced campus scale",
       "value": "150+ MW"
+    },
+    "power": {
+      "mw": {
+        "operational": 50
+      },
+      "url": "https://airtrunk.com/wp-content/uploads/2024/10/AirTrunk-Liquid-Cooling-Report.pdf",
+      "note": "50 MW is a lower bound for the initial commissioned tranche. The campus design is larger."
     },
     "source": {
       "publisher": "AirTrunk",
@@ -671,6 +816,12 @@
     "scale": {
       "label": "Planned first phase",
       "value": "50 MW"
+    },
+    "power": {
+      "mw": {
+        "construction": 50
+      },
+      "note": "SoftBank’s announced capacity for the first phase under construction."
     },
     "source": {
       "publisher": "SoftBank",
@@ -714,6 +865,14 @@
     ],
     "status": "construction",
     "description": "QTS is developing a large campus on the former Blyth Power Station site. The developer reports earthworks as part of the first phase.",
+    "power": {
+      "mw": {
+        "construction": 144,
+        "planned": 576
+      },
+      "url": "https://www.corgan.com/projects/qts-data-center-campus-cambois",
+      "note": "The campus plan specifies 72 MW of IT capacity per building. Phase 1 includes two of the ten buildings."
+    },
     "source": {
       "publisher": "QTS Data Centers",
       "date": null,
@@ -737,6 +896,12 @@
       "label": "Published first phase",
       "value": "60 MW"
     },
+    "power": {
+      "mw": {
+        "operational": 60
+      },
+      "note": "Éclairion reports 60 MW in its operational first phase."
+    },
     "source": {
       "publisher": "Éclairion",
       "date": null,
@@ -756,6 +921,14 @@
     ],
     "status": "construction",
     "description": "SK broke ground on this AI-dedicated campus in August 2025. AWS plans to offer an AI Zone using the facility.",
+    "power": {
+      "mw": {
+        "construction": 100,
+        "planned": 900
+      },
+      "url": "https://www.ulsan.go.kr/u/rep/bbs/view.do?bbsId=BBS_0000000000000027&dataId=182204&mId=001004003001000000",
+      "note": "Ulsan described about 100 MW under construction and a plan to expand the campus to 1 GW."
+    },
     "source": {
       "publisher": "SK Group",
       "date": "2025-10-01",
@@ -778,6 +951,14 @@
     "scale": {
       "label": "Published technical space",
       "value": "41,000 m²"
+    },
+    "power": {
+      "mw": {
+        "operational": 40,
+        "construction": 185
+      },
+      "url": "https://www.nextdc.com/hubfs/ASX%20Announcements/1H26%20Results%20Presentation.pdf",
+      "note": "NEXTDC’s first-half FY2026 presentation reports 40 MW operational and 185 MW in progress."
     },
     "source": {
       "publisher": "NEXTDC",
@@ -802,6 +983,13 @@
       "label": "Planned Tasmania deployment",
       "value": "36,000 GPUs"
     },
+    "power": {
+      "mw": {
+        "construction": 44
+      },
+      "url": "https://firmus.co/newsroom/tasmanian-world-first-ai-factory-zone-clears-path-for-firmus-project-southgate",
+      "note": "Firmus announced 44 MW for Stage 1a. This excludes other Tasmanian and mainland developments."
+    },
     "source": {
       "publisher": "Firmus",
       "date": null,
@@ -815,12 +1003,21 @@
     "operator": "iXAfrica Data Centres",
     "place": "Nairobi",
     "country": "Kenya",
-    "coords": [-1.33, 36.9],
+    "coords": [
+      -1.33,
+      36.9
+    ],
     "status": "operational",
     "description": "The first AI-ready phase of the Nairobi hyperscale campus has opened. The 4.5 MW facility forms part of a wider 22.5 MW campus.",
     "scale": {
       "label": "Operational first phase",
       "value": "4.5 MW"
+    },
+    "power": {
+      "mw": {
+        "operational": 4.5
+      },
+      "note": "iXAfrica’s 4.5 MW first phase in service at the Nairobi campus."
     },
     "source": {
       "publisher": "iXAfrica Data Centres",
@@ -829,4 +1026,4 @@
     },
     "aliases": "East Africa"
   }
-]
+];
