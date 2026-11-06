@@ -1,11 +1,10 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const filters = [...document.querySelectorAll("[data-filter]")];
+const phaseButtons = document.querySelectorAll("[data-phase]");
 const list = $("site-list");
 const search = $("search");
 const minPower = $("min-power");
-const phaseSelect = $("capacity-phase");
 const detail = $("site-detail");
 const method = $("methodology");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -27,7 +26,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZ
 const normal = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 let sites = [];
-let status = "all";
+let phase = "all";
 let selected = null;
 let returnFocus = null;
 let map;
@@ -122,7 +121,6 @@ function summarizePower(members, phase = "all") {
 
 function describePower(total, estimated) {
   if (!total) return "MW unavailable";
-  const phase = phaseSelect.value;
   const scope = phase === "all" ? "total" : statuses[phase].label.toLowerCase();
   return formatMw(total, estimated) + " " + scope;
 }
@@ -187,7 +185,7 @@ function powerTooltip(title, subtitle, power) {
 
 function clusterIcon(cluster) {
   const members = cluster.getAllChildMarkers().map((marker) => marker.options.atlasSite);
-  const power = summarizePower(members, phaseSelect.value);
+  const power = summarizePower(members, phase);
   const icon = powerIcon(power);
   const title = power.count + " sites · " + describePower(power.total, power.estimated);
   const coverage = power.available + " of " + power.count + " sites with MW" + (power.estimated ? " · " + power.estimated + " estimated" : "");
@@ -278,7 +276,7 @@ function makeMarker(site) {
 
 function updateMarkerPower(marker) {
   const site = marker.options.atlasSite;
-  const power = summarizePower([site], phaseSelect.value);
+  const power = summarizePower([site], phase);
   const icon = powerIcon(power, site);
   const powerLabel = describePower(power.total, power.estimated);
   const basis = site.power?.estimate;
@@ -423,11 +421,9 @@ function showSite(site, fromDirectory) {
 
 function renderResults() {
   const terms = normal(search.value.trim()).split(/\s+/).filter(Boolean);
-  const phase = phaseSelect.value;
   const minimum = Math.max(0, minPower.valueAsNumber || 0);
   visible = sites.filter((site) =>
-    (status === "all" || site.status === status)
-    && (phase === "all" || site.power?.mw[phase] > 0)
+    (phase === "all" || site.power?.mw[phase] > 0)
     && terms.every((term) => site.search.includes(term))
     && (!minimum || summarizePower([site]).total >= minimum),
   );
@@ -448,12 +444,15 @@ function renderResults() {
   $("legend-stages").hidden = phase !== "all";
   $("legend-unavailable").hidden = phase !== "all";
   $("legend-coverage").textContent = (power.available - power.estimated) + " reported · " + power.estimated + " estimated";
-  filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === status)));
   syncMarkers();
 }
 
-function changePowerPhase() {
-  markers.forEach(updateMarkerPower);
+function changePowerPhase(nextPhase) {
+  if (phase !== nextPhase) {
+    phase = nextPhase;
+    phaseButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.phase === phase)));
+    markers.forEach(updateMarkerPower);
+  }
   renderResults();
 }
 
@@ -477,13 +476,9 @@ $("fit-world").addEventListener("click", () => {
   clearSelection();
   fitView(bounds.world);
 });
-filters.forEach((button) => button.addEventListener("click", () => {
-  status = button.dataset.filter;
-  renderResults();
-}));
+phaseButtons.forEach((button) => button.addEventListener("click", () => changePowerPhase(button.dataset.phase)));
 search.addEventListener("input", renderResults);
 minPower.addEventListener("input", renderResults);
-phaseSelect.addEventListener("change", changePowerPhase);
 $("zoom-in").addEventListener("click", () => map?.zoomIn());
 $("zoom-out").addEventListener("click", () => map?.zoomOut());
 $("reset-view").addEventListener("click", () => {
@@ -492,11 +487,9 @@ $("reset-view").addEventListener("click", () => {
 });
 $("close-detail").addEventListener("click", () => clearSelection(true));
 $("clear-filters").addEventListener("click", () => {
-  status = "all";
   search.value = "";
   minPower.value = "";
-  phaseSelect.value = "all";
-  changePowerPhase();
+  changePowerPhase("all");
   search.focus();
 });
 document.querySelectorAll("[data-method]").forEach((button) => button.addEventListener("click", () => method.showModal()));
@@ -509,7 +502,7 @@ document.addEventListener("keydown", (event) => {
   if (method.open || event.defaultPrevented) return;
   if (event.key === "Escape" && selected) clearSelection(true);
   if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey &&
-      !event.target.closest("input, textarea, select, [contenteditable]")) {
+      !event.target.closest("input, textarea, [contenteditable]")) {
     event.preventDefault();
     search.focus();
   }
