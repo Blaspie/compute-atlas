@@ -2,7 +2,7 @@
 
 An interactive, U.S.-focused map of selected major AI data centers, including operational, under-construction, and planned sites. The map, directory, filters, and CSV export share the November 2026 snapshot in `dist/data/sites.js`.
 
-The map opens over the U.S., and search and filters cover every region. Use **Fit world** to see all regions or the reset control to return to the starting view. The directory shows each site's total MW across recorded phases, with the largest first.
+The map opens over the U.S., and search and filters cover every region. Use **Fit world** to see all regions or the reset control to return to the starting view. **Capacity view** sizes the map circles and ranks the directory by operating MW, MW under construction, or full buildout. The two phase views show sites with MW recorded for that phase. Full buildout includes every site and sums the capacity recorded across phases.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ Open `dist/index.html` directly in your browser and keep the `dist` folder toget
 
 Record one named site per entry, group its phases, and use approximate community-level coordinates. Use a public operator, developer, or government source to verify an AI use case and milestone. Mark a site operational only once at least one phase designed for AI is in service; mark construction when groundbreaking or physical work is confirmed. A public proposal with no verified physical work is planned. An optional scale figure must specify what it describes, such as operating IT load or proposed capacity. Keep an undated source's `date` as `null`.
 
-Add capacity in `power.mw` with `operational`, `construction`, or `planned` values in megawatts. Record each phase once and explain its scope in `power.note`. Use `power.url` when the capacity comes from a separate source. Set `power.estimate` to the estimate label when all the values on the record are modeled. Leave phases blank when their power or scope is unknown.
+Add capacity in `power.mw` with `operational`, `construction`, or `planned` values in megawatts. Record each phase once and explain its scope in `power.note`, including when a figure covers the whole facility. Use `power.url` when the capacity comes from a separate source. Set `power.estimate` to a label when all values on the record are estimates or projections. Leave phases blank when their power or scope is unknown.
 
 Circle area is directly proportional to the combined MW. Diameter in pixels is `18 * sqrt(MW / 1000)`, with a separate pointer target for small circles. The outline shows each phase’s share. A dashed diamond marks missing capacity.
 

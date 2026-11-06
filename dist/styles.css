@@ -30,10 +30,10 @@
 [hidden] { display: none !important; }
 body { margin: 0; min-width: 300px; }
 a { color: inherit; text-decoration: none; }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .35; }
-button:focus-visible, a:focus-visible, input:focus-visible, #map:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, #map:focus-visible {
   outline: 2px solid var(--mint);
   outline-offset: 3px;
 }
@@ -121,6 +121,9 @@ h1 em { color: var(--mint); font-style: normal; }
 .stats > div:last-child { padding-right: 0; }
 .stats dd { margin: 0 0 2px; font-size: 24px; font-weight: 800; line-height: 1.08; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
 .stats dt { color: var(--dim); font: 10px/1.4 var(--mono); text-transform: uppercase; white-space: nowrap; letter-spacing: .06em; }
+.capacity-view { display: grid; flex: none; gap: 4px; color: var(--dim); font: 10px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.capacity-view select { min-height: 32px; padding: 4px 9px; border: 1px solid #304257; border-radius: 6px; background: #172535; color: var(--ink); font: 750 12px Manrope, system-ui, sans-serif; letter-spacing: normal; text-transform: none; cursor: pointer; }
+.capacity-view select:hover { border-color: #58758c; }
 
 .workspace {
   --panel-height: clamp(548px, 74svh, 900px);
@@ -437,11 +440,13 @@ dialog::backdrop { background: #060b13bd; backdrop-filter: blur(4px); }
   .workspace { gap: 12px; }
 }
 @media (max-width: 840px) {
+  .intro { flex-wrap: wrap; }
   .workspace { grid-template-columns: minmax(0, 1fr); --panel-height: 462px; }
   .map-card { height: clamp(448px, 66svh, 705px); }
 }
 @media (max-width: 600px) {
   .intro { align-items: flex-start; flex-direction: column; gap: 8px; padding: 10px 0; }
+  .capacity-view { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .stats > div:first-child { padding-left: 0; border: 0; }
   .stats dd { font-size: 21px; }
 }

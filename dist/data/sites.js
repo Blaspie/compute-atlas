@@ -962,6 +962,52 @@ window.atlasSites = [
     }
   },
   {
+    "id": "spacex-starbase",
+    "name": "SpaceX Starbase",
+    "operator": "SpaceX",
+    "place": "Starbase, TX",
+    "country": "United States",
+    "coords": [
+      25.927,
+      -97.371
+    ],
+    "status": "construction",
+    "description": "The city building permit log lists SpaceX as the applicant for a data center on its 444-acre Texas Highway 4 site. SemiAnalysis documented steel and roof work on the first data hall and preparations for another in late October 2026.",
+    "source": {
+      "publisher": "SemiAnalysis",
+      "date": "2026-11-03",
+      "url": "https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will"
+    },
+    "aliases": "SpaceXAI xAI Cameron County Brownsville Boca Chica Garcia 40193 TX 4"
+  },
+  {
+    "id": "cochise-191",
+    "name": "Cochise 191 Data Center",
+    "operator": "Tombstone Resources (applicant)",
+    "place": "Cochise, AZ",
+    "country": "United States",
+    "coords": [
+      32.067,
+      -109.884
+    ],
+    "status": "planned",
+    "description": "The proposal calls for up to nine AI computing buildings in four phases near the Apache Generating Station. The applicant named SpaceX as the host of its community meeting. The application is pending county review.",
+    "source": {
+      "publisher": "Cochise County Development Services",
+      "date": "2026-11-04",
+      "url": "https://cochise.az.gov/1014/Data-Centers"
+    },
+    "aliases": "SU26-22 supercompute campus Willcox Playa Apache Generating Station SpaceX",
+    "power": {
+      "mw": {
+        "planned": 6000
+      },
+      "estimate": "Applicant projection",
+      "url": "https://cochise.az.gov/DocumentCenter/View/28998",
+      "note": "The application projects 6,000 MW of total campus electrical demand at full buildout. This includes facility loads. The IT-only capacity is undisclosed."
+    }
+  },
+  {
     "id": "ports-pike",
     "name": "PORTS-Pike Technology Campus",
     "operator": "SB Energy / OpenAI / NVIDIA",

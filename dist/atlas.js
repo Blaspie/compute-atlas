@@ -4,6 +4,7 @@ const $ = (id) => document.getElementById(id);
 const filters = [...document.querySelectorAll("[data-filter]")];
 const list = $("site-list");
 const search = $("search");
+const phaseSelect = $("capacity-phase");
 const detail = $("site-detail");
 const method = $("methodology");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -14,6 +15,7 @@ const statuses = {
   planned: { label: "Planned", color: "#aba5ff" },
 };
 const powerStages = Object.keys(statuses);
+const powerMetrics = { all: "total MW", operational: "operating MW", construction: "MW under construction" };
 const powerFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const formatMw = (mw, approximate = false) => (approximate ? "≈" : "") + powerFormat.format(mw) + " MW";
 const bounds = {
@@ -97,23 +99,31 @@ function atlasLabels() {
   updateLabels();
 }
 
-function summarizePower(members) {
+function summarizePower(members, phase = "all") {
+  const stages = phase === "all" ? powerStages : [phase];
   const mw = { operational: 0, construction: 0, planned: 0 };
   const estimatedStages = new Set();
   let available = 0;
   let estimated = 0;
   for (const site of members) {
     const power = site.power;
-    if (!power) continue;
+    if (!power || (phase !== "all" && !power.mw[phase])) continue;
     available++;
     if (power.estimate) estimated++;
-    for (const stage of powerStages) {
+    for (const stage of stages) {
       const value = power.mw[stage] ?? 0;
       mw[stage] += value;
       if (value && power.estimate) estimatedStages.add(stage);
     }
   }
   return { mw, total: mw.operational + mw.construction + mw.planned, available, estimated, estimatedStages, count: members.length };
+}
+
+function describePower(total, estimated) {
+  if (!total) return "MW unavailable";
+  const phase = phaseSelect.value;
+  const scope = phase === "all" ? "total" : statuses[phase].label.toLowerCase();
+  return formatMw(total, estimated) + " " + scope;
 }
 
 function powerIcon(power, site) {
@@ -176,9 +186,9 @@ function powerTooltip(title, subtitle, power) {
 
 function clusterIcon(cluster) {
   const members = cluster.getAllChildMarkers().map((marker) => marker.options.atlasSite);
-  const power = summarizePower(members);
+  const power = summarizePower(members, phaseSelect.value);
   const icon = powerIcon(power);
-  const title = power.count + " sites · " + (power.total ? formatMw(power.total, power.estimated) : "MW unavailable");
+  const title = power.count + " sites · " + describePower(power.total, power.estimated);
   const coverage = power.available + " of " + power.count + " sites with MW" + (power.estimated ? " · " + power.estimated + " estimated" : "");
   cluster.options.siteLabel = "Explore " + title + ". " + coverage;
   cluster.getElement()?.setAttribute("aria-label", cluster.options.siteLabel);
@@ -259,19 +269,26 @@ function buildMap() {
 }
 
 function makeMarker(site) {
-  const power = summarizePower([site]);
+  const marker = L.marker(site.coords, { atlasSite: site, riseOnHover: true, bubblingMouseEvents: false });
+  marker.on("click", () => showSite(site, false));
+  updateMarkerPower(marker);
+  return marker;
+}
+
+function updateMarkerPower(marker) {
+  const site = marker.options.atlasSite;
+  const power = summarizePower([site], phaseSelect.value);
   const icon = powerIcon(power, site);
-  const powerLabel = power.total ? formatMw(power.total, power.estimated) : "MW unavailable";
+  const powerLabel = describePower(power.total, power.estimated);
   const basis = site.power?.estimate;
-  const marker = L.marker(site.coords, {
-    siteLabel: [site.name, site.operator, statuses[site.status].label, powerLabel, basis].filter(Boolean).join(", "),
-    atlasSite: site, riseOnHover: true, bubblingMouseEvents: false, icon,
-  });
-  marker.bindTooltip(powerTooltip(site.name, [site.operator, powerLabel, basis].filter(Boolean).join(" · "), power), {
+  marker.options.siteLabel = [site.name, site.operator, statuses[site.status].label, powerLabel, basis].filter(Boolean).join(", ");
+  marker.setIcon(icon);
+  const element = marker.getElement();
+  element?.setAttribute("aria-label", marker.options.siteLabel);
+  element?.classList.toggle("active", selected?.id === site.id);
+  marker.unbindTooltip().bindTooltip(powerTooltip(site.name, [site.operator, powerLabel, basis].filter(Boolean).join(" · "), power), {
     direction: "top", offset: [0, -icon.options.iconSize[0] / 2 - 5],
   });
-  marker.on("click", () => showSite(site, false));
-  return marker;
 }
 
 function makeRow(site, totalMw) {
@@ -283,7 +300,7 @@ function makeRow(site, totalMw) {
   button.setAttribute("aria-controls", "site-detail");
   button.setAttribute("aria-expanded", String(selected?.id === site.id));
   button.setAttribute("aria-label", [site.name, site.place, site.operator, statuses[site.status].label,
-    totalMw ? power + " total" : "Power unavailable", site.power?.estimate].filter(Boolean).join(", "));
+    describePower(totalMw, site.power?.estimate), site.power?.estimate].filter(Boolean).join(", "));
   button.innerHTML = `
     <span class="row-marker" aria-hidden="true"></span>
     <span class="row-copy">
@@ -405,12 +422,14 @@ function showSite(site, fromDirectory) {
 
 function renderResults() {
   const terms = normal(search.value.trim()).split(/\s+/).filter(Boolean);
+  const phase = phaseSelect.value;
   visible = sites.filter((site) =>
     (status === "all" || site.status === status)
+    && (phase === "all" || site.power?.mw[phase] > 0)
     && terms.every((term) => site.search.includes(term)),
   );
   if (selected && !visible.includes(selected)) clearSelection();
-  const ranked = visible.map((site) => ({ site, totalMw: summarizePower([site]).total }));
+  const ranked = visible.map((site) => ({ site, totalMw: summarizePower([site], phase).total }));
   ranked.sort((a, b) => b.totalMw - a.totalMw || a.site.name.localeCompare(b.site.name));
   rows.clear();
   list.replaceChildren(...ranked.map(({ site, totalMw }) => makeRow(site, totalMw)));
@@ -418,10 +437,19 @@ function renderResults() {
   list.hidden = visible.length === 0;
   $("empty-state").hidden = visible.length !== 0;
   $("result-count").textContent = visible.length + (visible.length === 1 ? " site" : " sites");
-  const power = summarizePower(visible);
+  $("directory-order").textContent = "Highest " + powerMetrics[phase] + " first";
+  $("legend-metric").textContent = "Area by " + powerMetrics[phase];
+  $("legend-stages").hidden = phase !== "all";
+  $("legend-unavailable").hidden = phase !== "all";
+  const power = summarizePower(visible, phase);
   $("legend-coverage").textContent = (power.available - power.estimated) + " reported · " + power.estimated + " estimated";
   filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === status)));
   syncMarkers();
+}
+
+function changePowerPhase() {
+  markers.forEach(updateMarkerPower);
+  renderResults();
 }
 
 function exportCsv() {
@@ -449,6 +477,7 @@ filters.forEach((button) => button.addEventListener("click", () => {
   renderResults();
 }));
 search.addEventListener("input", renderResults);
+phaseSelect.addEventListener("change", changePowerPhase);
 $("zoom-in").addEventListener("click", () => map?.zoomIn());
 $("zoom-out").addEventListener("click", () => map?.zoomOut());
 $("reset-view").addEventListener("click", () => {
@@ -459,7 +488,8 @@ $("close-detail").addEventListener("click", () => clearSelection(true));
 $("clear-filters").addEventListener("click", () => {
   status = "all";
   search.value = "";
-  renderResults();
+  phaseSelect.value = "all";
+  changePowerPhase();
   search.focus();
 });
 document.querySelectorAll("[data-method]").forEach((button) => button.addEventListener("click", () => method.showModal()));
@@ -472,7 +502,7 @@ document.addEventListener("keydown", (event) => {
   if (method.open || event.defaultPrevented) return;
   if (event.key === "Escape" && selected) clearSelection(true);
   if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey &&
-      !event.target.closest("input, textarea, [contenteditable]")) {
+      !event.target.closest("input, textarea, select, [contenteditable]")) {
     event.preventDefault();
     search.focus();
   }
