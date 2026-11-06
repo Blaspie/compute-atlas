@@ -593,29 +593,31 @@ window.atlasSites = [
   },
   {
     "id": "colossus-2",
-    "name": "Colossus II · Macrohard",
+    "name": "Colossus II",
     "operator": "SpaceXAI (xAI)",
-    "place": "Memphis, TN",
+    "place": "Memphis, TN / Southaven, MS",
     "country": "United States",
     "coords": [
       35.003,
       -90.05
     ],
     "status": "operational",
-    "description": "The original Colossus II installation on Tulane Road brought its first two Blackwell clusters online. SpaceX also reports a wider Colossus II buildout across Memphis and Southaven.",
+    "description": "The campus spans the Tennessee–Mississippi line and includes Macrohard, Macroharder, Minihard, the Gun Range training expansion, and the Project Spam inference retrofit.",
     "power": {
       "mw": {
-        "operational": 430
+        "operational": 946,
+        "construction": 1465
       },
-      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026021860/filename1.htm",
-      "note": "SpaceX attributed 210 MW and 220 MW to the first two clusters at the Tulane Road site. Later group disclosures cover multiple sites."
+      "estimate": "Epoch AI and GPU-based estimates",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/colossus-2",
+      "note": "Epoch AI estimates 946 MW in service and 1,531 MW through Building 3 in Q1 2027. Construction includes the 585 MW difference plus Gun Range (≈460 MW for 220,000 GB300 GPUs) and Project Spam (≈420 MW for about 200,000 GB300 GPUs). GPU estimates use 132 kW per 72-GPU rack plus 14% for other IT equipment."
     },
     "source": {
-      "publisher": "SpaceX Q3 SEC filing",
-      "date": "2026-10-20",
-      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
+      "publisher": "SpaceXAI operator update",
+      "date": "2026-10-31",
+      "url": "https://x.com/elonmusk/status/2116587474021691629"
     },
-    "aliases": "Colossus 2 Tennessee Tulane Grok Anthropic"
+    "aliases": "Colossus 2 Macrohard Macroharder Macrohardrr Minihard Gun Range Project Spam Hormel Tennessee Mississippi Tulane Stateline Grok Anthropic Cursor"
   },
   {
     "id": "crusoe-microsoft-abilene",
@@ -877,99 +879,6 @@ window.atlasSites = [
     "aliases": "Louisiana Alexandria Rapides Parish"
   },
   {
-    "id": "colossus-2-macroharder",
-    "name": "Colossus II · Macroharder",
-    "operator": "SpaceXAI (xAI)",
-    "place": "Southaven, MS",
-    "country": "United States",
-    "coords": [
-      34.994,
-      -90.06
-    ],
-    "status": "construction",
-    "description": "Mississippi announced this Stateline Road expansion as MACROHARDRR. SpaceXAI reported GB300 GPUs installed for training in October.",
-    "scale": {
-      "label": "Reported installed accelerators",
-      "value": "220,000 GB300 GPUs"
-    },
-    "source": {
-      "publisher": "SpaceXAI operator update",
-      "date": "2026-10-31",
-      "url": "https://x.com/elonmusk/status/2116587474021691629"
-    },
-    "aliases": "Colossus 2 Macrohardrr Mississippi Memphis Grok",
-    "power": {
-      "mw": {
-        "construction": 460
-      },
-      "estimate": "GPU-based estimate",
-      "url": "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
-      "note": "Based on 220,000 GB300 GPUs, a 132 kW rating per 72-GPU rack and a 14% allowance for other IT equipment. Actual draw depends on configuration and use."
-    }
-  },
-  {
-    "id": "colossus-2-gun-range",
-    "name": "Colossus II · Gun Range",
-    "operator": "SpaceXAI (xAI)",
-    "place": "Southaven, MS",
-    "country": "United States",
-    "coords": [
-      34.987,
-      -90.052
-    ],
-    "status": "construction",
-    "description": "SpaceXAI is building out a training facility at the former Southaven police training site. The operator targeted the end of November 2026 for service.",
-    "scale": {
-      "label": "Target accelerator deployment",
-      "value": "220,000 GB300 GPUs"
-    },
-    "source": {
-      "publisher": "SpaceXAI operator update",
-      "date": "2026-10-31",
-      "url": "https://x.com/elonmusk/status/2116587474021691629"
-    },
-    "aliases": "Colossus 2 Mississippi Memphis Tulane Grok",
-    "power": {
-      "mw": {
-        "construction": 460
-      },
-      "estimate": "GPU-based estimate",
-      "url": "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
-      "note": "Based on 220,000 GB300 GPUs, a 132 kW rating per 72-GPU rack and a 14% allowance for other IT equipment. Actual draw depends on configuration and use."
-    }
-  },
-  {
-    "id": "colossus-2-spam",
-    "name": "Colossus II · Spam",
-    "operator": "SpaceXAI (xAI)",
-    "place": "Southaven, MS",
-    "country": "United States",
-    "coords": [
-      34.994,
-      -90.041
-    ],
-    "status": "construction",
-    "description": "SpaceXAI is converting a former Hormel facility to run AI inference. The operator targeted December 2026 for service.",
-    "scale": {
-      "label": "Target accelerator deployment",
-      "value": "About 200,000 GB300 GPUs"
-    },
-    "source": {
-      "publisher": "SpaceXAI operator update",
-      "date": "2026-10-31",
-      "url": "https://x.com/elonmusk/status/2116587474021691629"
-    },
-    "aliases": "Colossus 2 Mississippi Memphis Hormel Tulane Grok",
-    "power": {
-      "mw": {
-        "construction": 420
-      },
-      "estimate": "GPU-based estimate",
-      "url": "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
-      "note": "Based on 200,000 GB300 GPUs, a 132 kW rating per 72-GPU rack and a 14% allowance for other IT equipment. Actual draw depends on configuration and use."
-    }
-  },
-  {
     "id": "spacex-starbase",
     "name": "SpaceX Starbase",
     "operator": "SpaceX",
@@ -1190,37 +1099,6 @@ window.atlasSites = [
       "url": "https://chirisatechnologyparks.com/blue-owl-and-chirisa-technology-parks-close-4-billion-joint-venture-partnership-including-machine-investment-group-for-lancaster-campus/"
     },
     "aliases": "Pennsylvania Lancaster County"
-  },
-  {
-    "id": "colossus-2-minihard",
-    "name": "Colossus II · Minihard",
-    "operator": "SpaceXAI (xAI)",
-    "place": "Tulane Road, Memphis metro",
-    "country": "United States",
-    "coords": [
-      34.999,
-      -90.05
-    ],
-    "status": "construction",
-    "description": "SpaceXAI developed this expansion on an adjacent Tulane Road parcel near the Tennessee–Mississippi line. Its October update reports GB300 GPUs installed for training.",
-    "scale": {
-      "label": "Reported installed accelerators",
-      "value": "220,000 GB300 GPUs"
-    },
-    "source": {
-      "publisher": "SpaceXAI operator update",
-      "date": "2026-10-31",
-      "url": "https://x.com/elonmusk/status/2116587474021691629"
-    },
-    "aliases": "Colossus 2 Southaven Tennessee Mississippi Memphis Grok",
-    "power": {
-      "mw": {
-        "construction": 460
-      },
-      "estimate": "GPU-based estimate",
-      "url": "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
-      "note": "Based on 220,000 GB300 GPUs, a 132 kW rating per 72-GPU rack and a 14% allowance for other IT equipment. Actual draw depends on configuration and use."
-    }
   },
   {
     "id": "qts-cedar-rapids",
