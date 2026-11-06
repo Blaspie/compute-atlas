@@ -4,6 +4,7 @@ const $ = (id) => document.getElementById(id);
 const filters = [...document.querySelectorAll("[data-filter]")];
 const list = $("site-list");
 const search = $("search");
+const minPower = $("min-power");
 const phaseSelect = $("capacity-phase");
 const detail = $("site-detail");
 const method = $("methodology");
@@ -15,7 +16,7 @@ const statuses = {
   planned: { label: "Planned", color: "#aba5ff" },
 };
 const powerStages = Object.keys(statuses);
-const powerMetrics = { all: "total MW", operational: "operating MW", construction: "MW under construction" };
+const powerMetrics = { all: "total MW", operational: "operating MW", construction: "MW under construction", planned: "planned MW" };
 const powerFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const formatMw = (mw, approximate = false) => (approximate ? "≈" : "") + powerFormat.format(mw) + " MW";
 const bounds = {
@@ -423,10 +424,12 @@ function showSite(site, fromDirectory) {
 function renderResults() {
   const terms = normal(search.value.trim()).split(/\s+/).filter(Boolean);
   const phase = phaseSelect.value;
+  const minimum = Math.max(0, minPower.valueAsNumber || 0);
   visible = sites.filter((site) =>
     (status === "all" || site.status === status)
     && (phase === "all" || site.power?.mw[phase] > 0)
-    && terms.every((term) => site.search.includes(term)),
+    && terms.every((term) => site.search.includes(term))
+    && (!minimum || summarizePower([site]).total >= minimum),
   );
   if (selected && !visible.includes(selected)) clearSelection();
   const ranked = visible.map((site) => ({ site, totalMw: summarizePower([site], phase).total }));
@@ -436,12 +439,14 @@ function renderResults() {
   list.scrollTop = 0;
   list.hidden = visible.length === 0;
   $("empty-state").hidden = visible.length !== 0;
-  $("result-count").textContent = visible.length + (visible.length === 1 ? " site" : " sites");
+  const power = summarizePower(visible, phase);
+  const count = visible.length + (visible.length === 1 ? " site" : " sites");
+  const total = power.available || !visible.length ? formatMw(power.total, power.estimated) : "MW unavailable";
+  $("result-count").textContent = count + " · " + total;
   $("directory-order").textContent = "Highest " + powerMetrics[phase] + " first";
   $("legend-metric").textContent = "Area by " + powerMetrics[phase];
   $("legend-stages").hidden = phase !== "all";
   $("legend-unavailable").hidden = phase !== "all";
-  const power = summarizePower(visible, phase);
   $("legend-coverage").textContent = (power.available - power.estimated) + " reported · " + power.estimated + " estimated";
   filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === status)));
   syncMarkers();
@@ -477,6 +482,7 @@ filters.forEach((button) => button.addEventListener("click", () => {
   renderResults();
 }));
 search.addEventListener("input", renderResults);
+minPower.addEventListener("input", renderResults);
 phaseSelect.addEventListener("change", changePowerPhase);
 $("zoom-in").addEventListener("click", () => map?.zoomIn());
 $("zoom-out").addEventListener("click", () => map?.zoomOut());
@@ -488,6 +494,7 @@ $("close-detail").addEventListener("click", () => clearSelection(true));
 $("clear-filters").addEventListener("click", () => {
   status = "all";
   search.value = "";
+  minPower.value = "";
   phaseSelect.value = "all";
   changePowerPhase();
   search.focus();

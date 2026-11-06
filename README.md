@@ -2,7 +2,7 @@
 
 An interactive, U.S.-focused map of selected major AI data centers, including operational, under-construction, and planned sites. The map, directory, filters, and CSV export share the November 2026 snapshot in `dist/data/sites.js`.
 
-The map opens over the U.S., and search and filters cover every region. Use **Fit world** to see all regions or the reset control to return to the starting view. **Capacity view** sizes the map circles and ranks the directory by operating MW, MW under construction, or full buildout. The two phase views show sites with MW recorded for that phase. Full buildout includes every site and sums the capacity recorded across phases.
+The map opens over the U.S., and search and filters cover every region. Use **Fit world** to see all regions or the reset control to return to the starting view. **Capacity view** sizes the map circles, ranks the directory, and totals the matching sites’ recorded MW. Choose operating, under construction, planned, or full buildout. Each phase view includes sites with MW recorded for that phase. Full buildout sums all recorded phases. **Min. buildout MW** filters sites by their combined capacity across all phases in every view.
 
 ## Run locally
 

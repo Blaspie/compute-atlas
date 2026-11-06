@@ -390,8 +390,8 @@ window.atlasSites = [
   },
   {
     "id": "stratos",
-    "name": "Stratos Project",
-    "operator": "Stratos development team",
+    "name": "Wonder Valley Utah · Stratos",
+    "operator": "O’Leary Digital",
     "place": "Box Elder County, UT",
     "country": "United States",
     "coords": [
@@ -399,13 +399,21 @@ window.atlasSites = [
       -112.68
     ],
     "status": "planned",
-    "description": "The proposed Hansel Valley development combines a large AI and cloud campus with new power infrastructure. County action authorized creation of a project area; the development remains a proposal.",
+    "description": "O’Leary Digital proposes a phased AI and cloud campus with dedicated on-site generation in the Stratos Project Area in Hansel Valley. The development is in planning and permitting.",
     "source": {
-      "publisher": "Box Elder County",
-      "date": "2026-05-04",
-      "url": "https://www.boxeldercountyut.gov/DocumentCenter/View/2140/Box-Elder-County-Authorizes-MIDA-to-Initiate-Stratos-Project-PDF_"
+      "publisher": "Military Installation Development Authority",
+      "date": null,
+      "url": "https://www.midaut.org/stratos"
     },
-    "aliases": "Utah Hansel Valley MIDA"
+    "aliases": "Stratos Project Hansel Valley MIDA O'Leary Oleary",
+    "power": {
+      "mw": {
+        "planned": 5500
+      },
+      "estimate": "Developer projection",
+      "url": "https://www.olearydigital.ai/",
+      "note": "The developer’s full-buildout concept specifies 55 buildings per campus at 100 MW of IT load each. Phase 1 accounts for up to 1,000 MW of that load. The separate 7,500 MW figure describes on-site power generation."
+    }
   },
   {
     "id": "google-wilbarger",
@@ -2131,6 +2139,33 @@ window.atlasSites = [
       "url": "https://ixafrica.co.ke/kenyas-cloud-ai-capability-expands-with-ixafrica-data-centres-4-5mw-hyperscale-facility/"
     },
     "aliases": "East Africa"
+  },
+  {
+    "id": "wonder-valley-alberta",
+    "name": "Wonder Valley Alberta",
+    "operator": "O’Leary Digital",
+    "place": "Greenview, Alberta",
+    "country": "Canada",
+    "coords": [
+      54.812,
+      -118.683
+    ],
+    "status": "planned",
+    "description": "O’Leary Digital proposes an off-grid AI data center park at the Greenview Industrial Gateway south of Grande Prairie. Alberta lists the first phase as proposed.",
+    "source": {
+      "publisher": "Alberta Major Projects",
+      "date": null,
+      "url": "https://majorprojects.alberta.ca/details/Wonder-Valley-AI-Data-Centre-Park/11477"
+    },
+    "aliases": "Greenview Industrial Gateway Grande Prairie O'Leary Oleary",
+    "power": {
+      "mw": {
+        "planned": 5500
+      },
+      "estimate": "Developer projection",
+      "url": "https://www.olearydigital.ai/",
+      "note": "The developer’s full-buildout concept specifies 55 buildings per campus at 100 MW of IT load each. Phase 1 accounts for up to 1,000 MW of that load. The separate 7,500 MW figure describes on-site power generation."
+    }
   },
   {
     "id": "meta-alberta",
