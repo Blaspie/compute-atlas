@@ -817,9 +817,13 @@ window.atlasSites = [
     ],
     "status": "construction",
     "description": "Nebius broke ground in May 2026 on the first phase of a four-building AI campus at Route 78 and Little Blue Parkway.",
-    "scale": {
-      "label": "Potential campus capacity",
-      "value": "Up to 1.2 GW"
+    "power": {
+      "mw": {
+        "planned": 1200
+      },
+      "estimate": "Developer projection",
+      "url": "https://nebius.com/independencemo",
+      "note": "Full facility capacity across four buildings, including 800 MW from Independence Power and Light and a planned 400 MW of on-site generation."
     },
     "source": {
       "publisher": "Nebius",
@@ -1648,6 +1652,294 @@ window.atlasSites = [
       "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-071671/wulf-20260930.htm"
     },
     "aliases": "Justified Data Campus Hancock County Century Aluminum Kentucky"
+  },
+  {
+    "id": "creekstone-delta",
+    "name": "Creekstone Delta Gigasite",
+    "operator": "Creekstone Energy",
+    "place": "Delta, UT",
+    "country": "United States",
+    "coords": [
+      39.32,
+      -112.54
+    ],
+    "status": "construction",
+    "description": "Creekstone is developing a high-density AI campus in Millard County. The developer reports work on the site’s power and gas infrastructure.",
+    "power": {
+      "mw": {
+        "planned": 4610
+      },
+      "estimate": "Developer projection",
+      "url": "https://www.creekstone.energy/ai-infrastructure",
+      "note": "Creekstone models 4,610 MW of full-build IT load and 220 MW of initial IT load. Its separate facility power headline exceeds 10 GW."
+    },
+    "source": {
+      "publisher": "Creekstone Energy",
+      "date": "2026-07-15",
+      "url": "https://www.creekstone.energy/progress"
+    },
+    "aliases": "Delta Millard County Utah Gigasite HPC"
+  },
+  {
+    "id": "msb-matrix-sulphur-springs",
+    "name": "MSB Matrix",
+    "operator": "MSB Global",
+    "place": "Sulphur Springs, TX",
+    "country": "United States",
+    "coords": [
+      33.13,
+      -95.6
+    ],
+    "status": "construction",
+    "description": "MSB Global plans a three-phase AI training and HPC campus at Matrix Business Reserve. The developer reports that substation construction is underway.",
+    "power": {
+      "mw": {
+        "planned": 3000
+      },
+      "estimate": "Developer projection",
+      "note": "The 3,000 MW buildout design calls for 30 buildings rated at 100 MW of critical IT load each."
+    },
+    "source": {
+      "publisher": "MSB Global",
+      "date": null,
+      "url": "https://msbglobalservices.com/sulphur-springs/"
+    },
+    "aliases": "Matrix Business Reserve Hopkins County Sulphur Springs Texas"
+  },
+  {
+    "id": "fluidstack-heartland",
+    "name": "Fluidstack Heartland",
+    "operator": "Fluidstack / Potentia",
+    "place": "Sullivan County, IN",
+    "country": "United States",
+    "coords": [
+      38.94,
+      -87.53
+    ],
+    "status": "construction",
+    "description": "Fluidstack is developing a data center for its AI cloud at Heartland Industrial Park near Merom. Potentia reports construction underway at the park and publishes capacity for the entire park.",
+    "scale": {
+      "label": "Heartland Industrial Park planned capacity",
+      "value": "2.1+ GW"
+    },
+    "source": {
+      "publisher": "Potentia",
+      "date": null,
+      "url": "https://www.potentia.inc/parks/"
+    },
+    "aliases": "Heartland Industrial Park Merom New Lebanon Sullivan Indiana"
+  },
+  {
+    "id": "iren-sweetwater",
+    "name": "IREN Sweetwater Hub",
+    "operator": "IREN",
+    "place": "Nolan & Fisher counties, TX",
+    "country": "United States",
+    "coords": [
+      32.47,
+      -100.4
+    ],
+    "status": "construction",
+    "description": "IREN’s Sweetwater Hub includes the Sweetwater 1 and Sweetwater 2 developments. IREN reports construction of liquid-cooled data centers underway at Sweetwater 1.",
+    "power": {
+      "mw": {
+        "planned": 2000
+      },
+      "note": "Combined gross grid capacity for the two developments: 1,400 MW at Sweetwater 1 and 600 MW at Sweetwater 2."
+    },
+    "source": {
+      "publisher": "IREN (SEC filing)",
+      "date": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
+    },
+    "aliases": "Sweetwater 1 Sweetwater 2 Iris Energy Nolan Fisher Texas"
+  },
+  {
+    "id": "joule-holden",
+    "name": "Joule Energy and Data Center Campus",
+    "operator": "Joule Capital Partners",
+    "place": "Holden, UT",
+    "country": "United States",
+    "coords": [
+      39.11,
+      -112.17
+    ],
+    "status": "construction",
+    "description": "Joule is building an AI and HPC campus near Holden with dedicated on-site generation. The project has a conditional use permit from Millard County.",
+    "power": {
+      "mw": {
+        "construction": 1400
+      },
+      "url": "https://d36oiwf74r1rap.cloudfront.net/wp-content/uploads/2026/04/Data-Center-Growth-FS-Apr2026.pdf",
+      "note": "The University of Utah’s Gardner Policy Institute lists 1,400 MW of nameplate capacity for the phase under construction. The Caterpillar power supply initiative has a broader 4 GW target."
+    },
+    "source": {
+      "publisher": "Joule Capital Partners",
+      "date": null,
+      "url": "https://joulepower.ai/"
+    },
+    "aliases": "Joule HP Compute Campus Millard County Caterpillar Holden Delta Utah"
+  },
+  {
+    "id": "pax-pennsylvania-digital-i",
+    "name": "PAX Pennsylvania Digital I",
+    "operator": "Pennsylvania Data Center Partners / PowerHouse Data Centers",
+    "place": "Middlesex Township, PA",
+    "country": "United States",
+    "coords": [
+      40.25,
+      -77.16
+    ],
+    "status": "construction",
+    "description": "Pennsylvania Data Center Partners and PowerHouse are developing three campuses for AI and cloud workloads near Carlisle. The developer targets the first utility delivery for late 2027.",
+    "power": {
+      "mw": {
+        "construction": 450,
+        "planned": 900
+      },
+      "estimate": "Developer projection",
+      "note": "Planned utility service is 450 MW for the first campus and 450 MW for each of the two later campuses, totaling 1,350 MW."
+    },
+    "source": {
+      "publisher": "Pennsylvania Data Center Partners",
+      "date": null,
+      "url": "https://www.padatacenters.com/campus"
+    },
+    "aliases": "PAX-1 Carlisle Cumberland County Pennsylvania Digital 1"
+  },
+  {
+    "id": "prometheus-hyperscale-evanston",
+    "name": "Prometheus Hyperscale Evanston",
+    "operator": "Prometheus Hyperscale",
+    "place": "Evanston, WY",
+    "country": "United States",
+    "coords": [
+      41.28,
+      -110.81
+    ],
+    "status": "planned",
+    "description": "Prometheus plans a hyperscale AI campus in Uinta County. The county approved a conditional use permit for the site in June 2026.",
+    "power": {
+      "mw": {
+        "planned": 1250
+      },
+      "estimate": "Developer projection",
+      "note": "Capacity in the initial phased campus design. The developer describes expansion to 5 GW as a possible later buildout."
+    },
+    "source": {
+      "publisher": "Prometheus Hyperscale",
+      "date": "2026-06-17",
+      "url": "https://www.prnewswire.com/news-releases/prometheus-hyperscale-secures-unanimous-conditional-use-permit-approval-from-uinta-county-commissioners-302803665.html"
+    },
+    "aliases": "Atlas Industrial Park Uinta County Wyoming Hyperscale Whitebox"
+  },
+  {
+    "id": "zenith-volts-roswell",
+    "name": "Zenith Volts Roswell",
+    "operator": "Zenith Volts",
+    "place": "Chaves County, NM",
+    "country": "United States",
+    "coords": [
+      33.1,
+      -104.52
+    ],
+    "status": "planned",
+    "description": "Zenith Volts proposes a data center for AI, cloud, and HPC south of Roswell. Chaves County approved a special use permit for the associated solar project.",
+    "power": {
+      "mw": {
+        "planned": 1250
+      },
+      "estimate": "Developer projection",
+      "note": "The developer’s target for power capacity supported by the site design. The county’s solar generation permit covers a separate 1,265 MW figure."
+    },
+    "source": {
+      "publisher": "Zenith Volts",
+      "date": "2025-08-25",
+      "url": "https://www.prnewswire.com/news-releases/zenith-volts-corp-secures-county-approval-for-scalable-data-center-20-miles-south-of-roswell-nm-targeting-operation-by-november-2027-302537746.html"
+    },
+    "aliases": "Roswell Chaves County New Mexico"
+  },
+  {
+    "id": "cloudburst-san-marcos",
+    "name": "CloudBurst San Marcos GigaCenter",
+    "operator": "CloudBurst Data Centers / Evolve",
+    "place": "San Marcos, TX",
+    "country": "United States",
+    "coords": [
+      29.82,
+      -97.91
+    ],
+    "status": "construction",
+    "description": "CloudBurst and Evolve broke ground in November 2025 on an AI and HPC campus in the San Marcos–New Braunfels corridor.",
+    "power": {
+      "mw": {
+        "construction": 50,
+        "planned": 1150
+      },
+      "estimate": "Developer projection",
+      "note": "The first 50 MW is included in the 1,200 MW AI and HPC campus plan. The remaining 1,150 MW is planned for later phases."
+    },
+    "source": {
+      "publisher": "Evolve",
+      "date": "2025-11-05",
+      "url": "https://evolveincorporated.com/company-news/cloudburst-and-evolve-break-ground-on-1-2gw-flagship-ai-data-center-campus-incentral-texas"
+    },
+    "aliases": "San Marcos Data Center I Hays Guadalupe New Braunfels Texas"
+  },
+  {
+    "id": "t5-chicago-iv",
+    "name": "T5 Chicago IV",
+    "operator": "T5 Data Centers",
+    "place": "Grayslake, IL",
+    "country": "United States",
+    "coords": [
+      42.33,
+      -88.04
+    ],
+    "status": "construction",
+    "description": "T5 is developing its Grayslake campus for cloud and AI workloads. The village issued the first building permit in 2026.",
+    "power": {
+      "mw": {
+        "planned": 1200
+      },
+      "estimate": "Developer projection",
+      "url": "https://t5datacenters.com/resources/t5-data-centers-expands-chicago-footprint-with-acquisition-of-fifth-data-center-chi-v/",
+      "note": "T5’s expanded Grayslake campus plan is 1,200 MW. The earlier 480 MW critical IT design was for a smaller footprint."
+    },
+    "source": {
+      "publisher": "Village of Grayslake",
+      "date": null,
+      "url": "https://www.villageofgrayslake.com/datacenterinfo"
+    },
+    "aliases": "CHI IV Grayslake T5 at Chicago IV Lake County Illinois"
+  },
+  {
+    "id": "core-scientific-muskogee",
+    "name": "Core Scientific Muskogee",
+    "operator": "Core Scientific / CoreWeave / AMD",
+    "place": "Muskogee, OK",
+    "country": "United States",
+    "coords": [
+      35.78,
+      -95.28
+    ],
+    "status": "operational",
+    "description": "Core Scientific’s first Muskogee building is serving CoreWeave. A second building is under construction and was included in Core Scientific’s AMD agreement.",
+    "power": {
+      "mw": {
+        "operational": 70,
+        "construction": 82.5,
+        "planned": 847.5
+      },
+      "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-26-030918/exhibit991polarispressre.htm",
+      "note": "About 70 MW is billable to CoreWeave and 82.5 MW is under construction. Planned MW are the remaining share of the company’s approximate 1,000 MW leasable buildout target, which corresponds to about 1,500 MW gross."
+    },
+    "source": {
+      "publisher": "Core Scientific (SEC filing)",
+      "date": "2026-07-28",
+      "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001839341-26-000013/q2fy26earningsdeck728am.htm"
+    },
+    "aliases": "Port Muskogee Polaris DS CoreWeave AMD Oklahoma"
   },
   {
     "id": "telus-rimouski",
