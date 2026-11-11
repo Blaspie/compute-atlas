@@ -1548,6 +1548,108 @@ window.atlasSites = [
     "aliases": "Nevada Reno Tahoe Reno Industrial Center"
   },
   {
+    "id": "lambda-red-clay",
+    "name": "Lambda Red Clay",
+    "operator": "Lambda / Cloverleaf Infrastructure",
+    "place": "Lowndes County, AL",
+    "country": "United States",
+    "coords": [
+      32.27,
+      -86.51
+    ],
+    "status": "planned",
+    "description": "Lambda announced a $33.1 billion AI data center campus near Burkville on a site developed by Cloverleaf Infrastructure. Construction is targeted for early 2027.",
+    "power": {
+      "mw": {
+        "planned": 1000
+      },
+      "estimate": "Developer projection",
+      "url": "https://redclaydatacenter.com/wp-content/uploads/2026/10/Commissioner-Packet_Combined-PDF.pdf",
+      "note": "Cloverleaf’s 1,000 MW base case for the campus. The briefing packet describes expansion to 1,500 MW as potential."
+    },
+    "source": {
+      "publisher": "Lambda",
+      "date": "2026-11-04",
+      "url": "https://lambda.com/blog/lambda-to-invest-33-billion-in-alabama-with-new-data-center"
+    },
+    "aliases": "Project Red Clay Technology Center Campus Sandstone Cliffs Burkville Alabama"
+  },
+  {
+    "id": "riot-corsicana",
+    "name": "Riot Corsicana",
+    "operator": "Riot Platforms / Anthropic",
+    "place": "Corsicana, TX",
+    "country": "United States",
+    "coords": [
+      31.96,
+      -96.51
+    ],
+    "status": "planned",
+    "description": "Riot signed a powered-land lease with Anthropic for a three-phase AI data center buildout at its Corsicana campus. The lease targets first delivery in June 2027.",
+    "power": {
+      "mw": {
+        "planned": 910
+      },
+      "note": "Critical IT capacity in the Anthropic lease: 400 MW, 200 MW and 310 MW across three phases."
+    },
+    "source": {
+      "publisher": "Riot Platforms (SEC filing)",
+      "date": "2026-11-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm"
+    },
+    "aliases": "Navarro County Texas Corsicana Anthropic"
+  },
+  {
+    "id": "openai-project-camellia",
+    "name": "OpenAI Project Camellia",
+    "operator": "OpenAI",
+    "place": "Effingham County, GA",
+    "country": "United States",
+    "coords": [
+      32.25,
+      -81.29
+    ],
+    "status": "planned",
+    "description": "OpenAI is developing a phased AI campus at the Savannah Gateway Industrial Hub. The proposed Georgia Power service would come online in stages from 2028 through 2032.",
+    "power": {
+      "mw": {
+        "planned": 3200
+      },
+      "note": "Planned Georgia Power electric service to the campus. OpenAI has not published a separate IT load."
+    },
+    "source": {
+      "publisher": "OpenAI",
+      "date": "2026-07-22",
+      "url": "https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community/"
+    },
+    "aliases": "Rincon Georgia Savannah Gateway Hodgeville Research Forest"
+  },
+  {
+    "id": "terawulf-justified",
+    "name": "TeraWulf Justified",
+    "operator": "TeraWulf / Anthropic",
+    "place": "Hawesville, KY",
+    "country": "United States",
+    "coords": [
+      37.92,
+      -86.76
+    ],
+    "status": "construction",
+    "description": "TeraWulf is building an AI campus at the former Hawesville aluminum smelter. The Anthropic leases target deliveries from late 2027 through the first half of 2028.",
+    "power": {
+      "mw": {
+        "construction": 401
+      },
+      "note": "Approximately 401 MW of leased critical IT capacity. The utility agreement covers up to 482 MW of electric service."
+    },
+    "source": {
+      "publisher": "TeraWulf (SEC filing)",
+      "date": "2026-11-06",
+      "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-071671/wulf-20260930.htm"
+    },
+    "aliases": "Justified Data Campus Hancock County Century Aluminum Kentucky"
+  },
+  {
     "id": "telus-rimouski",
     "name": "TELUS Sovereign AI Factory",
     "operator": "TELUS",
@@ -2548,5 +2650,238 @@ window.atlasSites = [
       "url": "https://epoch.ai/data/ai-data-centers/directory/huawei-horinger"
     },
     "aliases": "Helingeer Hohhot Inner Mongolia Ascend"
+  },
+  {
+    "id": "quantum-dc-tungkillo",
+    "name": "Tungkillo Compute and Energy Hub",
+    "operator": "Quantum DC",
+    "place": "Tungkillo, South Australia",
+    "country": "Australia",
+    "coords": [
+      -34.83,
+      139.1
+    ],
+    "status": "planned",
+    "description": "Quantum DC proposes an AI and cloud campus with dedicated energy infrastructure on Collins Road east of Adelaide. A development application is pending submission.",
+    "power": {
+      "mw": {
+        "planned": 1200
+      },
+      "estimate": "Developer projection",
+      "note": "Approximate hyperscale data center capacity in Quantum DC’s proposal. The developer has not published a separate IT load."
+    },
+    "source": {
+      "publisher": "Quantum DC",
+      "date": "2026-11-05",
+      "url": "https://quantumdc.com.au/tungkillo"
+    },
+    "aliases": "Adelaide Hills Collins Road Quantum DC"
+  },
+  {
+    "id": "gingerah-project-meridien",
+    "name": "Gingerah Project Meridien",
+    "operator": "Gingerah Energy / Karajarri Traditional Lands Association",
+    "place": "La Grange, Western Australia",
+    "country": "Australia",
+    "coords": [
+      -18.8,
+      121.94
+    ],
+    "status": "planned",
+    "description": "Gingerah Energy and the Karajarri Traditional Lands Association propose an off-grid AI training campus south of Broome. The project has been referred for federal environmental review.",
+    "power": {
+      "mw": {
+        "planned": 1000
+      },
+      "estimate": "Developer projection",
+      "note": "Proposed upper bound for IT load across the campus. The project has a separate generation and storage proposal."
+    },
+    "source": {
+      "publisher": "WA Investments",
+      "date": null,
+      "url": "https://wainvestments.com.au/projects/gingerah-energy-hub/?project=view"
+    },
+    "aliases": "Gingerah Energy Hub Broome Bidyadanga La Grange Karajarri"
+  },
+  {
+    "id": "iren-redbank",
+    "name": "IREN Redbank",
+    "operator": "IREN",
+    "place": "Wagga Wagga, New South Wales",
+    "country": "Australia",
+    "coords": [
+      -35.2,
+      147.41
+    ],
+    "status": "planned",
+    "description": "IREN has proposed a data center campus for high-performance computing west of the Gregadoo Waste Management Centre. Assessment and grid connection work are ongoing, with first power targeted for 2029.",
+    "power": {
+      "mw": {
+        "planned": 900
+      },
+      "estimate": "Developer projection",
+      "note": "IREN’s published total planned capacity for the campus. The grid connection is being pursued and the IT load is unspecified."
+    },
+    "source": {
+      "publisher": "IREN",
+      "date": null,
+      "url": "https://redbankdatacentre.com.au/"
+    },
+    "aliases": "Redbank Data Centre Gregadoo Wagga NSW"
+  },
+  {
+    "id": "drax-north-yorkshire",
+    "name": "Drax North Yorkshire",
+    "operator": "Drax / Brookfield / Radiant",
+    "place": "Drax, North Yorkshire",
+    "country": "United Kingdom",
+    "coords": [
+      53.74,
+      -0.99
+    ],
+    "status": "planned",
+    "description": "Drax, Brookfield and Radiant plan a data center campus for cloud and AI workloads at Drax Power Station. The first phase is targeted for early 2028.",
+    "power": {
+      "mw": {
+        "planned": 100
+      },
+      "estimate": "Developer projection",
+      "note": "First-phase capacity target. The partners describe 500 MW as a subsequent expansion ambition."
+    },
+    "source": {
+      "publisher": "Drax",
+      "date": "2026-11-03",
+      "url": "https://www.drax.com/news/drax-brookfield-and-radiant-announce-20bn-partnership-to-deliver-gw-scale-data-centre-capacity-at-drax-power-station/"
+    },
+    "aliases": "Selby Drax Power Station England UK"
+  },
+  {
+    "id": "everwind-point-tupper",
+    "name": "EverWind Point Tupper",
+    "operator": "EverWind / Anthropic",
+    "place": "Point Tupper, Nova Scotia",
+    "country": "Canada",
+    "coords": [
+      45.59,
+      -61.37
+    ],
+    "status": "planned",
+    "description": "EverWind plans an AI data center campus at Point Tupper with Anthropic as the first tenant. The first phase is targeted for late 2027.",
+    "power": {
+      "mw": {
+        "planned": 420
+      },
+      "estimate": "Developer projection",
+      "note": "The campus plan includes a 95 MW initial facility and 325 MW of later expansion, subject to grid and regulatory approvals."
+    },
+    "source": {
+      "publisher": "EverWind",
+      "date": "2026-10-16",
+      "url": "https://everwindfuels.com/2026/10/everwind-announces-10-billion-investment-in-point-tupper-data-centre-campus-and-renewable-energy-portfolio-across-nova-scotia/"
+    },
+    "aliases": "Port Hawkesbury Strait of Canso EverWind Data Centres"
+  },
+  {
+    "id": "iren-badajoz",
+    "name": "IREN Badajoz",
+    "operator": "IREN",
+    "place": "Badajoz, Extremadura",
+    "country": "Spain",
+    "coords": [
+      38.88,
+      -6.97
+    ],
+    "status": "planned",
+    "description": "IREN secured grid-connected power and a civil works license for its Badajoz AI campus. It targets initial operations in 2028.",
+    "power": {
+      "mw": {
+        "planned": 300
+      },
+      "estimate": "Developer projection",
+      "note": "Approximate capacity of the proposed campus. IREN’s announcement does not specify a separate IT load."
+    },
+    "source": {
+      "publisher": "IREN",
+      "date": "2026-10-21",
+      "url": "https://iren.gcs-web.com/news-releases/news-release-details/iren-advance-europes-sovereign-ai-ambitions-300mw-spanish-campus"
+    },
+    "aliases": "IREN Europe Iberia AI factory"
+  },
+  {
+    "id": "neoai-pohang",
+    "name": "NeoAI Cloud Pohang",
+    "operator": "NeoAI Cloud",
+    "place": "Pohang, North Gyeongsang",
+    "country": "South Korea",
+    "coords": [
+      35.95,
+      129.41
+    ],
+    "status": "construction",
+    "description": "Hyundai E&C began construction of NeoAI Cloud’s GPU data center in the Gwangmyeong industrial complex in June 2026. Operations are targeted for the second half of 2027.",
+    "power": {
+      "mw": {
+        "construction": 32
+      },
+      "note": "Hyundai E&C reports 32 MW of IT load and 40 MW of power intake for the first phase."
+    },
+    "source": {
+      "publisher": "Hyundai E&C",
+      "date": "2026-09-21",
+      "url": "https://newsroom.hdec.kr/en/newsroom/news_view.aspx?NewsListType=news_list&NewsSeq=1569&NewsType=SOCIAL"
+    },
+    "aliases": "Ocheon-eup Gwangmyeong Korea SC Capital Partners"
+  },
+  {
+    "id": "crusoe-araico-itaipu",
+    "name": "Crusoe / Araico Itaipú",
+    "operator": "Crusoe / Araico",
+    "place": "Hernandarias, Alto Paraná",
+    "country": "Paraguay",
+    "coords": [
+      -25.41,
+      -54.61
+    ],
+    "status": "planned",
+    "description": "Crusoe and Araico plan an AI cloud facility near the Itaipú substation. Crusoe targets an initial deployment in mid-2027.",
+    "power": {
+      "mw": {
+        "planned": 106
+      },
+      "estimate": "Developer projection",
+      "note": "The partnership plans to scale to 106 MW of IT capacity. Its longer-term option would bring total IT capacity to approximately 280 MW."
+    },
+    "source": {
+      "publisher": "Crusoe",
+      "date": "2026-10-22",
+      "url": "https://www.crusoe.ai/resources/newsroom/crusoe-araico-hydroelectric-ai-infrastructure-partnership"
+    },
+    "aliases": "Itaipu Hydroelectric Dam Ciudad del Este Crusoe Cloud"
+  },
+  {
+    "id": "ctrls-bodh-gaya",
+    "name": "CtrlS Bodh Gaya AI Factory",
+    "operator": "CtrlS Datacenters",
+    "place": "Bodh Gaya, Bihar",
+    "country": "India",
+    "coords": [
+      24.7,
+      84.99
+    ],
+    "status": "planned",
+    "description": "CtrlS signed a letter of intent with the Bihar government for a hyperscale AI factory in Bodh Gaya. This is a separate project from its operating Patna data center.",
+    "power": {
+      "mw": {
+        "planned": 150
+      },
+      "estimate": "Developer projection",
+      "note": "Capacity proposed in the letter of intent. The operator has not published a separate IT load."
+    },
+    "source": {
+      "publisher": "CtrlS Datacenters",
+      "date": "2026-10-13",
+      "url": "https://www.ctrls.com/press-release-ctrls-plan-to-invest-rs-10000-crore-bihar-patna-datacenter/"
+    },
+    "aliases": "Bodhgaya Gaya Patna Bihar CtrlS"
   }
 ];
