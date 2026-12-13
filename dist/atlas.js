@@ -8,7 +8,7 @@ const minPower = $("min-power");
 const detail = $("site-detail");
 const method = $("methodology");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const snapshotDate = "2026-11-05";
+const snapshotDate = "2026-12-13";
 const statuses = {
   operational: { label: "Operational", color: "#76ebbd" },
   construction: { label: "Under construction", color: "#f6b869" },
@@ -396,7 +396,7 @@ function showSite(site, fromDirectory) {
   $("detail-source").href = site.source.url;
   $("detail-source").setAttribute("aria-label", "View " + site.source.publisher + " source for " + site.name);
   $("detail-date").dateTime = site.source.date ?? snapshotDate;
-  $("detail-date").textContent = (site.source.date ? "" : "Checked ") + dateFormat.format(new Date(site.source.date ?? snapshotDate));
+  $("detail-date").textContent = (site.source.date ? "" : "Snapshot ") + dateFormat.format(new Date(site.source.date ?? snapshotDate));
   const power = summarizePower([site]);
   $("detail-power-label").textContent = site.power?.estimate ?? (site.power ? "Reported capacity" : "Power capacity");
   $("detail-power-total").textContent = power.total ? formatMw(power.total, power.estimated) : "Unavailable";
@@ -424,7 +424,10 @@ function renderResults() {
   const minimum = Math.max(0, minPower.valueAsNumber || 0);
   visible = sites.filter((site) =>
     (phase === "all" || site.power?.mw[phase] > 0)
-    && terms.every((term) => site.search.includes(term))
+    // Match campus numbers as whole words to keep Colossus II and III distinct.
+    && terms.every((term) => terms.length > 1 && /^(\d+|i{1,3}|iv)$/.test(term)
+      ? site.search.split(" ").includes(term)
+      : site.search.includes(term))
     && (!minimum || summarizePower([site]).total >= minimum),
   );
   if (selected && !visible.includes(selected)) clearSelection();
@@ -458,7 +461,7 @@ function changePowerPhase(nextPhase) {
 
 function exportCsv() {
   const headers = ["Site", "Operator or project partners", "Place", "Country", "Status", "Latitude (approx.)",
-    "Longitude (approx.)", "Published scale", "Scale type", "Description", "Source", "Source date", "Date checked", "Source URL",
+    "Longitude (approx.)", "Published scale", "Scale type", "Description", "Source", "Source date", "Snapshot date", "Source URL",
     "Operational MW", "Under construction MW", "Planned MW", "Power basis", "Power notes", "Power source URL"];
   const records = sites.map((s) => [s.name, s.operator, s.place, s.country, statuses[s.status].label,
     ...s.coords, s.scale?.value, s.scale?.label, s.description, s.source.publisher, s.source.date, snapshotDate, s.source.url,
@@ -467,7 +470,7 @@ function exportCsv() {
   const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "compute-atlas-2026-11.csv";
+  link.download = `compute-atlas-${snapshotDate.slice(0, 7)}.csv`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }

@@ -10,7 +10,7 @@ window.atlasSites = [
       -99.74
     ],
     "status": "operational",
-    "description": "The first Stargate campus is running frontier AI training and inference on Oracle Cloud Infrastructure. The campus is being built out in phases.",
+    "description": "Oracle says the original Stargate campus is nearly complete and was used to train Astra-6. Its November update did not give a new MW breakdown.",
     "power": {
       "mw": {
         "operational": 900,
@@ -21,15 +21,15 @@ window.atlasSites = [
     },
     "source": {
       "publisher": "Oracle",
-      "date": null,
-      "url": "https://www.oracle.com/data-centers/"
+      "date": "2026-11-20",
+      "url": "https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"
     },
-    "aliases": "Stargate I Texas Lancium"
+    "aliases": "Stargate I Texas Lancium Astra-6"
   },
   {
     "id": "colossus",
     "name": "Colossus 1",
-    "operator": "SpaceXAI (xAI)",
+    "operator": "SpaceXSI (xAI)",
     "place": "Memphis, TN",
     "country": "United States",
     "coords": [
@@ -54,7 +54,7 @@ window.atlasSites = [
       "date": "2026-10-20",
       "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
     },
-    "aliases": "Colossus I Tennessee SpaceX Anthropic Grok"
+    "aliases": "Colossus I Tennessee SpaceX Anthropic Grok SpaceXAI"
   },
   {
     "id": "hyperion",
@@ -105,11 +105,11 @@ window.atlasSites = [
       "mw": {
         "operational": 369,
         "construction": 368,
-        "planned": 1526
+        "planned": 1610
       },
       "estimate": "Epoch AI estimate",
       "url": "https://epoch.ai/data/ai-data-centers/directory/microsoft-fairwater-wisconsin",
-      "note": "Epoch models 369 MW in the first facility, another 368 MW in the adjacent second facility, and 1,526 MW in the later nine-building buildout."
+      "note": "Epoch projects 737 MW of IT capacity in the first two facilities and another 1,610 MW in buildings 3–9."
     }
   },
   {
@@ -151,7 +151,7 @@ window.atlasSites = [
       -106.42
     ],
     "status": "construction",
-    "description": "Meta and BlackRock’s investment partners are developing a 1 GW campus for AI and other Meta workloads. Meta expects the first capacity to come online in 2028.",
+    "description": "Texas regulators approved the neighboring McCloud power plant to supply Meta’s El Paso AI campus. Meta expects the first data center capacity in 2028.",
     "scale": {
       "label": "Announced campus capacity",
       "value": "1 GW"
@@ -160,12 +160,13 @@ window.atlasSites = [
       "mw": {
         "construction": 1000
       },
-      "note": "Meta reports a 1 GW campus under construction."
+      "url": "https://about.fb.com/news/2026/07/meta-announces-new-venture-with-blackrock-to-develop-data-center-in-el-paso/",
+      "note": "Meta’s announced campus capacity. The 366 MW McCloud generation project supplies the campus and is excluded from the total."
     },
     "source": {
-      "publisher": "Meta",
-      "date": "2026-07-08",
-      "url": "https://about.fb.com/news/2026/07/meta-announces-new-venture-with-blackrock-to-develop-data-center-in-el-paso/"
+      "publisher": "Data Center Dynamics",
+      "date": "2026-12-07",
+      "url": "https://www.datacenterdynamics.com/en/news/texas-puc-approves-366mw-natural-gas-facility-for-up-to-1gw-meta-data-center-in-el-paso-texas/"
     },
     "aliases": "Texas"
   },
@@ -264,13 +265,13 @@ window.atlasSites = [
       -106.68
     ],
     "status": "construction",
-    "description": "Work is underway on the southern New Mexico Stargate campus near Santa Teresa. Oracle is the project’s AI tenant.",
+    "description": "Clayco and Kiewit have finished the structural frames of three of the four data centers at Oracle’s Stargate campus near Santa Teresa. The first topped out in October, followed by buildings B and C.",
     "source": {
-      "publisher": "Oracle",
-      "date": "2026-09-01",
-      "url": "https://www.oracle.com/news/announcement/blog/the-work-came-home-2026-09-01/"
+      "publisher": "Data Center Dynamics",
+      "date": "2026-12-11",
+      "url": "https://www.datacenterdynamics.com/en/news/two-more-buildings-topped-out-at-project-jupiter-campus-in-new-mexico/"
     },
-    "aliases": "Stargate New Mexico Santa Teresa Doña Ana County Oracle OpenAI",
+    "aliases": "Stargate New Mexico Santa Teresa Doña Ana County Oracle OpenAI Project Miner STACK Clayco Kiewit",
     "power": {
       "mw": {
         "construction": 1750
@@ -320,22 +321,17 @@ window.atlasSites = [
       -97.2
     ],
     "status": "operational",
-    "description": "Core Scientific is converting this former crypto mining campus to AI and high-performance computing. Its April filing reported four buildings in service, with additional capacity under development.",
-    "scale": {
-      "label": "Operational in April 2026",
-      "value": "132 MW"
-    },
+    "description": "Core Scientific reported that its conversion of the Denton mining campus for CoreWeave was substantially complete. It was billing for about 260 MW by November 5.",
     "power": {
       "mw": {
-        "operational": 132,
-        "construction": 130
+        "operational": 260
       },
-      "note": "The April 2026 filing lists about 132 MW operating and 262 MW in the initial conversion, leaving about 130 MW in construction."
+      "note": "Approximate capacity in billing for the initial CoreWeave conversion, as reported by Core Scientific in November."
     },
     "source": {
-      "publisher": "Core Scientific SEC filing",
-      "date": "2026-04-21",
-      "url": "https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001193125-26-165121/d149019dex992.htm"
+      "publisher": "Core Scientific (SEC filing)",
+      "date": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000028/q3fy26earningsdeckvfinal.htm"
     },
     "aliases": "Texas Dallas"
   },
@@ -362,31 +358,26 @@ window.atlasSites = [
     "id": "stargate-milam",
     "name": "Stargate Milam County",
     "operator": "SB Energy / OpenAI",
-    "place": "Milam County, TX",
+    "place": "Burlington, TX",
     "country": "United States",
     "coords": [
-      30.65,
-      -97.05
+      31.01,
+      -97.01
     ],
     "status": "construction",
-    "description": "SB Energy lists the Milam site as under construction. OpenAI selected the developer to build and operate the 1.2 GW campus at the former Sandow industrial site.",
-    "scale": {
-      "label": "Announced campus capacity",
-      "value": "1.2 GW"
-    },
+    "description": "SB Energy started construction in April on two AI buildings leased to an OpenAI affiliate. The Milam County project is also known as Freebird.",
     "power": {
       "mw": {
-        "construction": 1200
+        "construction": 753
       },
-      "url": "https://openai.com/index/stargate-sb-energy-partnership/",
-      "note": "OpenAI’s 1.2 GW capacity target for the Milam campus, which SB Energy lists as under construction."
+      "note": "SB Energy reports 308 MW and 445 MW of critical IT load for the two buildings. OpenAI’s earlier 1.2 GW announcement covered the broader campus."
     },
     "source": {
-      "publisher": "SB Energy",
-      "date": null,
-      "url": "https://sbenergy.com/digital-infrastructure/"
+      "publisher": "SB Energy (SEC filing)",
+      "date": "2026-11-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm"
     },
-    "aliases": "Sandow Rockdale Texas"
+    "aliases": "Burlington Freebird Rockdale Texas Milam County Stargate"
   },
   {
     "id": "stratos",
@@ -471,15 +462,15 @@ window.atlasSites = [
       -74.99
     ],
     "status": "operational",
-    "description": "Nebius is serving Microsoft from its phased Vineland AI campus developed with DataOne. The design provides for expansion up to 300 MW.",
+    "description": "Nebius delivered additional capacity to Microsoft through November. The remaining deliveries are now scheduled for Q2 2027.",
     "scale": {
       "label": "Announced expansion potential",
       "value": "300 MW"
     },
     "source": {
-      "publisher": "Nebius",
-      "date": "2026-05-13",
-      "url": "https://assets.nebius.com/assets/6aba98d1-946c-4891-a420-d2f0aa60da95/Nebius%20SHL_Q1%202026.pdf"
+      "publisher": "Nebius (SEC filing)",
+      "date": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
     },
     "aliases": "New Jersey Microsoft",
     "power": {
@@ -488,7 +479,7 @@ window.atlasSites = [
       },
       "estimate": "Epoch AI estimate",
       "url": "https://epoch.ai/data/ai-data-centers/directory/microsoft-nebius-new-jersey",
-      "note": "Epoch’s estimated operating IT power for the initial installation. The published campus design allows expansion to 300 MW."
+      "note": "Epoch’s 50 MW estimate covers the initial installation. Nebius has not disclosed MW for the latest deliveries. The 300 MW design is an expansion ceiling."
     }
   },
   {
@@ -513,7 +504,7 @@ window.atlasSites = [
   {
     "id": "monarch",
     "name": "Monarch Compute Campus",
-    "operator": "Nscale",
+    "operator": "Nscale / Anthropic",
     "place": "Mason County, WV",
     "country": "United States",
     "coords": [
@@ -521,18 +512,19 @@ window.atlasSites = [
       -82.1
     ],
     "status": "construction",
-    "description": "Nscale is building an AI campus near Point Pleasant. The developer has targeted early 2028 for completion of the initial phase.",
+    "description": "Nscale announced a staged construction pause on December 9 while it seeks financing. Crews had already begun work on the campus near Point Pleasant, where Anthropic has contracted for GPU capacity.",
     "power": {
       "mw": {
-        "construction": 1350
+        "construction": 1370
       },
-      "url": "https://www.nscale.com/ai-infrastructure/monarch",
-      "note": "Nscale’s published 1.35 GW design for Phase 1. The wider expansion potential is excluded."
+      "estimate": "Developer projection",
+      "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+      "note": "Phase one remains in Building during the staged pause. Nscale specifies 1,370 MW of IT capacity within 2 GW of gross power. Later expansion is excluded."
     },
     "source": {
-      "publisher": "Nscale",
-      "date": "2026-08-25",
-      "url": "https://www.nscale.com/press-releases/nscale-stem-skilled-trades-gift-mason-county"
+      "publisher": "WV MetroNews",
+      "date": "2026-12-09",
+      "url": "https://wvmetronews.com/2026/12/09/nscale-temporarily-pausing-construction-at-sprawling-monarch-compute-campus-as-company-seeks-to-finalize-financing-for-data-centers/"
     },
     "aliases": "West Virginia Point Pleasant"
   },
@@ -594,7 +586,7 @@ window.atlasSites = [
   {
     "id": "colossus-2",
     "name": "Colossus II",
-    "operator": "SpaceXAI (xAI)",
+    "operator": "SpaceXSI (xAI)",
     "place": "Memphis, TN / Southaven, MS",
     "country": "United States",
     "coords": [
@@ -602,22 +594,22 @@ window.atlasSites = [
       -90.05
     ],
     "status": "operational",
-    "description": "The campus spans the Tennessee–Mississippi line and includes Macrohard, Macroharder, Minihard, the Gun Range training expansion, and the Project Spam inference retrofit.",
+    "description": "The Memphis–Southaven campus now receives grid power directly from the Tennessee Valley Authority. It includes Macrohard, Macroharder, Minihard, Gun Range and Project Spam.",
     "power": {
       "mw": {
-        "operational": 946,
-        "construction": 1465
+        "operational": 1246,
+        "construction": 530
       },
-      "estimate": "Epoch AI and GPU-based estimates",
+      "estimate": "Epoch AI estimate",
       "url": "https://epoch.ai/data/ai-data-centers/directory/colossus-2",
-      "note": "Epoch AI estimates 946 MW in service and 1,531 MW through Building 3 in Q1 2027. Construction includes the 585 MW difference plus Gun Range (≈460 MW for 220,000 GB300 GPUs) and Project Spam (≈420 MW for about 200,000 GB300 GPUs). GPU estimates use 132 kW per 72-GPU rack plus 14% for other IT equipment."
+      "note": "Epoch AI estimates 1,246 MW of IT capacity in service and another 265 MW each for Gun Range and Project Spam. Its 1,776 MW projection includes all five buildings. The grid connection adds no separate IT load."
     },
     "source": {
-      "publisher": "SpaceXAI operator update",
-      "date": "2026-10-31",
-      "url": "https://x.com/elonmusk/status/2116587474021691629"
+      "publisher": "Data Center Dynamics",
+      "date": "2026-12-01",
+      "url": "https://www.datacenterdynamics.com/en/news/tennessee-valley-authority-connects-spacexsis-12gw-colossus-2-data-center-to-its-grid/"
     },
-    "aliases": "Colossus 2 Macrohard Macroharder Macrohardrr Minihard Gun Range Project Spam Hormel Tennessee Mississippi Tulane Stateline Grok Anthropic Cursor"
+    "aliases": "Colossus 2 Macrohard Macroharder Macrohardrr Minihard Gun Range Project Spam Hormel Tennessee Mississippi Tulane Stateline Grok Anthropic Cursor SpaceXAI Reflection TVA"
   },
   {
     "id": "crusoe-microsoft-abilene",
@@ -734,17 +726,18 @@ window.atlasSites = [
       -101.43
     ],
     "status": "planned",
-    "description": "SB Energy lists a Borden County data center campus in its digital infrastructure portfolio.",
+    "description": "SB Energy has secured land and a grid connection agreement for the Borden County campus. Permitting and lease negotiations are underway.",
     "power": {
       "mw": {
-        "planned": 840
+        "planned": 836
       },
-      "note": "Approximate total site capacity published by the developer."
+      "estimate": "Developer projection",
+      "note": "Proposed critical IT load in SB Energy’s November filing. The developer has yet to announce a tenant."
     },
     "source": {
-      "publisher": "SB Energy",
-      "date": null,
-      "url": "https://sbenergy.com/digital-infrastructure/"
+      "publisher": "SB Energy (SEC filing)",
+      "date": "2026-11-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm"
     },
     "aliases": "Texas"
   },
@@ -759,7 +752,7 @@ window.atlasSites = [
       -82.76
     ],
     "status": "operational",
-    "description": "Meta confirmed that this Ohio supercluster trained its Muse Wonder models. Prometheus uses high-density racks with closed-loop cooling.",
+    "description": "Meta trained its Muse Wonder models at this Ohio supercluster. Epoch’s November update attributes the latest increase in operating capacity to additional halls served by the Socrates power plants.",
     "source": {
       "publisher": "Meta",
       "date": "2026-10-19",
@@ -768,13 +761,13 @@ window.atlasSites = [
     "aliases": "Ohio Columbus Muse Wonder supercluster",
     "power": {
       "mw": {
-        "operational": 471,
-        "construction": 269,
+        "operational": 676,
+        "construction": 64,
         "planned": 282
       },
       "estimate": "Epoch AI estimate",
       "url": "https://epoch.ai/data/ai-data-centers/directory/meta-prometheus",
-      "note": "Epoch’s modeled 1,022 MW buildout includes 471 MW operating, 269 MW in the next identifiable buildout phases, and 282 MW in later phases."
+      "note": "Epoch estimates 676 MW of IT capacity in service and 64 MW for building 13. Later deliveries account for the remaining 282 MW."
     }
   },
   {
@@ -816,19 +809,19 @@ window.atlasSites = [
       -94.34
     ],
     "status": "construction",
-    "description": "Nebius broke ground in May 2026 on the first phase of a four-building AI campus at Route 78 and Little Blue Parkway.",
+    "description": "Nebius broke ground in May on the first of four buildings. In November it reported a 300 MW increase to 1.1 GW of contracted power, with first capacity expected in 2027.",
     "power": {
       "mw": {
         "planned": 1200
       },
       "estimate": "Developer projection",
       "url": "https://nebius.com/independencemo",
-      "note": "Full facility capacity across four buildings, including 800 MW from Independence Power and Light and a planned 400 MW of on-site generation."
+      "note": "The full facility design combines 800 MW of utility power with 400 MW of planned on-site generation. The 1.1 GW contracted figure overlaps this design. Phase sizes are undisclosed."
     },
     "source": {
-      "publisher": "Nebius",
-      "date": "2026-05-12",
-      "url": "https://nebius.com/newsroom/nebius-breaks-ground-on-gigawatt-scale-ai-factory-in-independence-missouri"
+      "publisher": "Nebius (SEC filing)",
+      "date": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
     },
     "aliases": "Missouri Kansas City Jackson County"
   },
@@ -842,18 +835,20 @@ window.atlasSites = [
       46.98,
       -96.88
     ],
-    "status": "construction",
-    "description": "Applied Digital is building two facilities for AI and high-performance computing near Harwood. An unnamed hyperscaler leased the first 200 MW.",
+    "status": "operational",
+    "description": "Applied Digital completed the fit-out of its first 25 MW hall and declared it ready for service in November. The remaining halls are still in development.",
     "power": {
       "mw": {
-        "construction": 300
+        "operational": 25,
+        "construction": 275
       },
-      "note": "Total capacity of the two buildings under construction."
+      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000059/apld-20260831.htm",
+      "note": "Online counts the 25 MW ready for customer use. It is part of the 75 MW that passed base building tests. The campus has two 150 MW buildings."
     },
     "source": {
-      "publisher": "Applied Digital SEC filing",
-      "date": "2026-10-07",
-      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000059/apld-20260831.htm"
+      "publisher": "Applied Digital",
+      "date": "2026-11-24",
+      "url": "https://ir.applieddigital.com/news-events/press-releases/detail/166/applied-digital-achieves-initial-25-mw-ready-for-service-in"
     },
     "aliases": "North Dakota Fargo"
   },
@@ -868,17 +863,18 @@ window.atlasSites = [
       -92.67
     ],
     "status": "construction",
-    "description": "Applied Digital is building two high-density facilities for a hyperscale customer in Rapides Parish.",
+    "description": "Applied Digital priced $1.49 billion in financing for one of the two 150 MW buildings under construction for a hyperscale customer in Rapides Parish.",
     "power": {
       "mw": {
         "construction": 300
       },
-      "note": "Critical IT load across the two buildings. The utility supply rating is 430 MW."
+      "note": "Critical IT load across the two buildings. The utility supply rating is 430 MW.",
+      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000059/apld-20260831.htm"
     },
     "source": {
-      "publisher": "Applied Digital SEC filing",
-      "date": "2026-10-07",
-      "url": "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000059/apld-20260831.htm"
+      "publisher": "Applied Digital",
+      "date": "2026-12-08",
+      "url": "https://ir.applieddigital.com/news-events/press-releases/detail/168/applied-digital-announces-pricing-of-1-49-billion-of"
     },
     "aliases": "Louisiana Alexandria Rapides Parish"
   },
@@ -893,18 +889,22 @@ window.atlasSites = [
       -97.371
     ],
     "status": "construction",
-    "description": "The city building permit log lists SpaceX as the applicant for a data center on its 444-acre Texas Highway 4 site. SemiAnalysis documented steel and roof work on the first data hall and preparations for another in late October 2026.",
+    "description": "SpaceX says its conventional AI training cluster is under construction. Its November filing describes a separate proposed cluster called Starmind for training with space-optimized GPUs. Neither has a published IT load.",
     "source": {
-      "publisher": "SemiAnalysis",
-      "date": "2026-11-03",
-      "url": "https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will"
+      "publisher": "SpaceX permit filing",
+      "date": "2026-11-13",
+      "url": "https://assets.bwbx.io/documents/users/iqjWHBFdfxIU/rH57J6twEXVQ/v0"
     },
-    "aliases": "SpaceXAI xAI Cameron County Brownsville Boca Chica Garcia 40193 TX 4"
+    "aliases": "SpaceXAI xAI Cameron County Brownsville Boca Chica Garcia 40193 TX 4 Starmind SpaceXSI",
+    "scale": {
+      "label": "Proposed fuel cell generation",
+      "value": "4.3 GW"
+    }
   },
   {
     "id": "cochise-191",
-    "name": "Cochise 191 Data Center",
-    "operator": "Tombstone Resources (applicant)",
+    "name": "SpaceX Cochise Supercompute Campus",
+    "operator": "SpaceX / Tombstone Resources",
     "place": "Cochise, AZ",
     "country": "United States",
     "coords": [
@@ -912,20 +912,20 @@ window.atlasSites = [
       -109.884
     ],
     "status": "planned",
-    "description": "The proposal calls for up to nine AI computing buildings in four phases near the Apache Generating Station. The applicant named SpaceX as the host of its community meeting. The application is pending county review.",
+    "description": "On December 9, Cochise County granted conditional special use approval for the original 747 acres near the Apache Generating Station. A development agreement and building permits are still required.",
     "source": {
-      "publisher": "Cochise County Development Services",
-      "date": "2026-11-04",
-      "url": "https://cochise.az.gov/1014/Data-Centers"
+      "publisher": "Cochise County",
+      "date": "2026-12-11",
+      "url": "https://www.cochise.az.gov/1014/Data-Centers"
     },
-    "aliases": "SU26-22 supercompute campus Willcox Playa Apache Generating Station SpaceX",
+    "aliases": "SU26-22 supercompute campus Willcox Playa Apache Generating Station SpaceX Cochise 191 Data Center Colossus III Colossus 3 Arizona SpaceXSI",
     "power": {
       "mw": {
         "planned": 6000
       },
       "estimate": "Applicant projection",
-      "url": "https://cochise.az.gov/DocumentCenter/View/28998",
-      "note": "The application projects 6,000 MW of total campus electrical demand at full buildout. This includes facility loads. The IT-only capacity is undisclosed."
+      "url": "https://cochise.az.gov/DocumentCenter/View/29426/SU26-22-Application-November-30-2026-PDF?bidId=#page=22",
+      "note": "SpaceX proposes about 1,500 MW in phase one and 6,000 MW of peak facility demand across all four phases. The full proposal extends beyond the acreage approved in December."
     }
   },
   {
@@ -939,18 +939,17 @@ window.atlasSites = [
       -83.01
     ],
     "status": "planned",
-    "description": "OpenAI plans to use this multi-phase AI campus at the U.S. Department of Energy’s Portsmouth site. SB Energy is the developer and operator.",
+    "description": "An OpenAI affiliate has signed a lease for the 17-building PORTS-Pike campus at the former Portsmouth uranium enrichment site. SB Energy is still pursuing permits.",
     "power": {
       "mw": {
-        "planned": 8000
+        "planned": 8024
       },
-      "url": "https://sbenergy.com/nvidia-ai-compute-ports-pike-ohio/",
-      "note": "Target IT capacity across all phases. The initial 4.25 GW design and later 3.75 GW option are included in the total."
+      "note": "SB Energy lists 4,248 MW of critical IT load in buildings 1–9 and 3,776 MW in buildings 10–17. Delivery is scheduled in stages through 2032."
     },
     "source": {
-      "publisher": "OpenAI",
-      "date": "2026-08-17",
-      "url": "https://openai.com/index/openai-joins-ports-pike-project/"
+      "publisher": "SB Energy (SEC filing)",
+      "date": "2026-11-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm"
     },
     "aliases": "Ohio Portsmouth Pike County SoftBank Stargate"
   },
@@ -965,7 +964,7 @@ window.atlasSites = [
       -99.53
     ],
     "status": "construction",
-    "description": "The Shackelford County Stargate development is building an AI campus with a dedicated power microgrid.",
+    "description": "Oracle confirmed that its next Stargate campus is fully permitted. The first NVIDIA Vera Rubin racks are due for handover as construction continues.",
     "power": {
       "mw": {
         "construction": 1400
@@ -975,8 +974,8 @@ window.atlasSites = [
     },
     "source": {
       "publisher": "Oracle",
-      "date": null,
-      "url": "https://www.oracle.com/data-centers/shackelford-county/"
+      "date": "2026-11-20",
+      "url": "https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"
     },
     "aliases": "Texas Vantage Frontier Abilene"
   },
@@ -1115,14 +1114,14 @@ window.atlasSites = [
       -91.71
     ],
     "status": "construction",
-    "description": "QTS is building a multi-building hyperscale campus at the Big Cedar Industrial Center.",
+    "description": "QTS is building seven facilities at the Big Cedar Industrial Center. Epoch’s latest review shows three buildings with cooling equipment installed. Google has a separate campus nearby.",
     "power": {
       "mw": {
         "construction": 1133
       },
       "estimate": "Epoch AI estimate",
       "url": "https://epoch.ai/data/ai-data-centers/directory/qts-cedar-rapids",
-      "note": "Projected IT capacity across the seven buildings in Epoch’s construction timeline."
+      "note": "Epoch projects 448 MW of IT capacity in buildings 1–3 and a further 685 MW in buildings 4–7. Customer handover is unconfirmed."
     },
     "source": {
       "publisher": "QTS Data Centers",
@@ -1141,16 +1140,17 @@ window.atlasSites = [
       41.03,
       -85.05
     ],
-    "status": "construction",
-    "description": "Google’s Fort Wayne campus is part of its Indiana data center investment. Epoch’s timeline tracks several buildings coming online in phases.",
+    "status": "operational",
+    "description": "Epoch AI estimates that the first 173 MW hall entered service in December. Google has not confirmed the opening date.",
     "power": {
       "mw": {
-        "construction": 345,
+        "operational": 173,
+        "construction": 172,
         "planned": 518
       },
       "estimate": "Epoch AI estimate",
       "url": "https://epoch.ai/data/ai-data-centers/directory/google-fort-wayne",
-      "note": "Estimated IT load for the two buildings with visible work, plus the balance of the projected buildout."
+      "note": "Estimated IT capacity. Epoch projects 345 MW across the first two halls and 863 MW at full buildout."
     },
     "source": {
       "publisher": "Google",
@@ -1227,7 +1227,7 @@ window.atlasSites = [
       -100.77
     ],
     "status": "operational",
-    "description": "Galaxy hosts CoreWeave at the Helios campus in West Texas. Phase I is delivering capacity, and the second phase is under construction.",
+    "description": "Galaxy is delivering capacity to CoreWeave in phase one and building phase two. Texas registered Helios 5 for phase three on November 23, with completion targeted for June 2028.",
     "power": {
       "mw": {
         "operational": 133,
@@ -1238,11 +1238,11 @@ window.atlasSites = [
       "note": "Galaxy reports 526 MW of contracted critical IT load across the three Helios I phases. Helios II is a separate expansion opportunity."
     },
     "source": {
-      "publisher": "Galaxy",
-      "date": "2026-10-27",
-      "url": "https://investor.galaxy.com/news-releases/news-release-details/galaxy-announces-third-quarter-2026-financial-results"
+      "publisher": "Texas Department of Licensing and Regulation",
+      "date": "2026-11-23",
+      "url": "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2027006560"
     },
-    "aliases": "CoreWeave Helios Texas Dickens County"
+    "aliases": "CoreWeave Helios Texas Dickens County Helios 5"
   },
   {
     "id": "meta-bowling-green",
@@ -1614,17 +1614,18 @@ window.atlasSites = [
       -81.29
     ],
     "status": "planned",
-    "description": "OpenAI is developing a phased AI campus at the Savannah Gateway Industrial Hub. The proposed Georgia Power service would come online in stages from 2028 through 2032.",
+    "description": "Effingham County commissioners approved the site plan for OpenAI’s campus at the Savannah Gateway Industrial Hub on November 17. Power delivery is scheduled in stages.",
     "power": {
       "mw": {
         "planned": 3200
       },
-      "note": "Planned Georgia Power electric service to the campus. OpenAI has not published a separate IT load."
+      "url": "https://www.georgiapower.com/news-hub/press-releases/contract-openai-approved-part-portfolio-delivering-950-million-annual-savings.html",
+      "note": "Approved Georgia Power service for the campus. The contract’s flexible demand provision covers part of that service."
     },
     "source": {
-      "publisher": "OpenAI",
-      "date": "2026-07-22",
-      "url": "https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community/"
+      "publisher": "WTOC",
+      "date": "2026-11-17",
+      "url": "https://www.wtoc.com/2026/11/18/effingham-county-commissioners-vote-approve-project-camellia-site-plan/"
     },
     "aliases": "Rincon Georgia Savannah Gateway Hodgeville Research Forest"
   },
@@ -1639,17 +1640,18 @@ window.atlasSites = [
       -86.76
     ],
     "status": "construction",
-    "description": "TeraWulf is building an AI campus at the former Hawesville aluminum smelter. The Anthropic leases target deliveries from late 2027 through the first half of 2028.",
+    "description": "TeraWulf has begun erecting structural steel for its first building at the former Hawesville aluminum smelter. The Anthropic leases target deliveries from late 2027 through the first half of 2028.",
     "power": {
       "mw": {
         "construction": 401
       },
-      "note": "Approximately 401 MW of leased critical IT capacity. The utility agreement covers up to 482 MW of electric service."
+      "note": "Approximately 401 MW of leased critical IT capacity. The utility agreement covers up to 482 MW of electric service.",
+      "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-071671/wulf-20260930.htm"
     },
     "source": {
-      "publisher": "TeraWulf (SEC filing)",
-      "date": "2026-11-06",
-      "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-071671/wulf-20260930.htm"
+      "publisher": "Data Center Dynamics",
+      "date": "2026-11-20",
+      "url": "https://www.datacenterdynamics.com/en/news/terawulf-starts-construction-at-kentucky-data-center-campus/"
     },
     "aliases": "Justified Data Campus Hancock County Century Aluminum Kentucky"
   },
@@ -1942,6 +1944,654 @@ window.atlasSites = [
     "aliases": "Port Muskogee Polaris DS CoreWeave AMD Oklahoma"
   },
   {
+    "id": "google-columbia-ga",
+    "name": "Google Columbia County",
+    "operator": "Google",
+    "place": "Appling, GA",
+    "country": "United States",
+    "coords": [
+      33.48,
+      -82.3
+    ],
+    "status": "construction",
+    "description": "Google announced a $17 billion campus in Columbia County on December 2. Construction is underway near Augusta. Google has not published the share of capacity devoted to AI.",
+    "power": {
+      "mw": {
+        "planned": 1900
+      },
+      "estimate": "Reported utility projection",
+      "url": "https://www.gpb.org/news/2026/12/03/google-says-they-will-spend-17-billion-on-their-columbia-county-data-center",
+      "note": "Georgia Public Broadcasting reports that Georgia Power approved 1.9 GW of campus demand. Google did not confirm the figure. The phase breakdown and IT load are unknown."
+    },
+    "source": {
+      "publisher": "Google",
+      "date": "2026-12-02",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/"
+    },
+    "aliases": "Georgia Augusta Appling White Oak"
+  },
+  {
+    "id": "fluidstack-cameron",
+    "name": "Fluidstack Cameron County",
+    "operator": "Fluidstack",
+    "place": "Harlingen, TX",
+    "country": "United States",
+    "coords": [
+      26.19,
+      -97.64
+    ],
+    "status": "construction",
+    "description": "Fluidstack has started its first phase in the Rio Grande Valley. The December filings cover two buildings, HRL 101 and HRL 102, on the same campus.",
+    "power": {
+      "mw": {
+        "construction": 1500
+      },
+      "estimate": "Developer projection",
+      "url": "https://fluidstack.io/community/building-compute-in-cameron-county",
+      "note": "Fluidstack projects up to 1.5 GW in the first phase. It has not specified a separate IT load or committed to further phases."
+    },
+    "source": {
+      "publisher": "Data Center Dynamics",
+      "date": "2026-12-04",
+      "url": "https://www.datacenterdynamics.com/en/news/fluidstack-files-for-two-data-center-buildings-in-cameron-county-texas/"
+    },
+    "aliases": "Texas Rio Grande Valley Confluence Compute HRL 101 HRL 102"
+  },
+  {
+    "id": "stn-landman",
+    "name": "Project Landman",
+    "operator": "STN / ChronoScale",
+    "place": "Odessa, TX",
+    "country": "United States",
+    "coords": [
+      31.85,
+      -102.37
+    ],
+    "status": "construction",
+    "description": "STN is installing modular AI data halls in West Texas. ChronoScale has a confirmed 65 MW order for an AI lab, with further orders contingent on the customer.",
+    "power": {
+      "mw": {
+        "construction": 400,
+        "planned": 1000
+      },
+      "estimate": "Developer projection",
+      "url": "https://www.stninc.com/project-landman",
+      "note": "STN describes a 400 MW initial deployment and a 1.4 GW campus plan. ChronoScale’s potential 350 MW deployment, including its initial 65 MW order, is part of that footprint."
+    },
+    "source": {
+      "publisher": "STN",
+      "date": "2026-11-18",
+      "url": "https://www.stninc.com/newsroom/stn-and-chronoscale-form-partnership-to-develop-odessa-ai-campus"
+    },
+    "aliases": "Texas Ector County AI campus West Texas Mod42"
+  },
+  {
+    "id": "sbenergy-scurry",
+    "name": "SB Energy Scurry County",
+    "operator": "SB Energy",
+    "place": "Scurry County, TX",
+    "country": "United States",
+    "coords": [
+      32.74,
+      -100.92
+    ],
+    "status": "planned",
+    "description": "SB Energy has secured land and interconnection rights in Scurry County for a campus designed for AI workloads. Permitting and lease negotiations are underway.",
+    "power": {
+      "mw": {
+        "planned": 900
+      },
+      "estimate": "Developer projection",
+      "note": "Critical IT capacity for the proposed campus. SB Energy has not announced a tenant."
+    },
+    "source": {
+      "publisher": "SB Energy (SEC filing)",
+      "date": "2026-11-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm"
+    },
+    "aliases": "Texas Snyder SoftBank ERCOT"
+  },
+  {
+    "id": "terawulf-muskie",
+    "name": "Muskie Data Campus",
+    "operator": "TeraWulf",
+    "place": "Boyd and Greenup counties, KY",
+    "country": "United States",
+    "coords": [
+      38.42,
+      -82.81
+    ],
+    "status": "planned",
+    "description": "TeraWulf is developing an AI and high-performance computing campus in eastern Kentucky. The state regulator suspended the proposed power agreement through May 13, 2027 for review.",
+    "power": {
+      "mw": {
+        "planned": 800
+      },
+      "estimate": "Developer projection",
+      "url": "https://www.terawulf.com/our-sites",
+      "note": "TeraWulf lists 800 MW of critical IT capacity in planning and permitting. None was under contract at the time of review. The utility proposal is for 1 GW."
+    },
+    "source": {
+      "publisher": "Kentucky Public Service Commission",
+      "date": "2026-12-10",
+      "url": "https://psc.ky.gov/pscscf/2026%20Cases/2026-00323/20261210_PSC_ORDER.pdf"
+    },
+    "aliases": "Kentucky EastPark Ashland Kentucky Power"
+  },
+  {
+    "id": "hut8-beacon-point",
+    "name": "Beacon Point",
+    "operator": "Hut 8",
+    "place": "Nueces County, TX",
+    "country": "United States",
+    "coords": [
+      27.75,
+      -97.69
+    ],
+    "status": "construction",
+    "description": "Hut 8 leased both phases of this AI campus to the same customer. It reports foundation and underground utility work for phase one and civil design for phase two.",
+    "power": {
+      "mw": {
+        "construction": 352,
+        "planned": 352
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926122347/tm2628741d1_ex99-1.htm",
+      "note": "Each lease covers 352 MW of critical IT capacity. Phase two stays in Planned until physical work is confirmed. The 1 GW utility connection serves both phases."
+    },
+    "source": {
+      "publisher": "Hut 8 investor presentation",
+      "date": "2026-12-01",
+      "url": "https://cdn.sanity.io/files/2iccs2ie/production/638bef261a18be7d015f5eac4589cb02f9ba66c8.pdf"
+    },
+    "aliases": "Hut8 Texas Corpus Christi Nueces"
+  },
+  {
+    "id": "google-cedar-rapids",
+    "name": "Google Cedar Rapids",
+    "operator": "Google",
+    "place": "Cedar Rapids, IA",
+    "country": "United States",
+    "coords": [
+      41.9,
+      -91.69
+    ],
+    "status": "construction",
+    "description": "Google is building a campus in the Big Cedar Industrial Center, separate from QTS. Epoch AI identified three buildings with roofs in place and a lot reserved for a fourth.",
+    "power": {
+      "mw": {
+        "construction": 436,
+        "planned": 146
+      },
+      "estimate": "Epoch AI estimate",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-cedar-rapids",
+      "note": "Epoch’s December review projects 436 MW of IT capacity in the first three buildings and another 146 MW in building four."
+    },
+    "source": {
+      "publisher": "City of Cedar Rapids",
+      "date": null,
+      "url": "https://economicdevelopmentcr.com/data-centers/"
+    },
+    "aliases": "Iowa Big Cedar Industrial Center Heaviside"
+  },
+  {
+    "id": "soluna-kati-2",
+    "name": "Project Kati 2",
+    "operator": "Soluna / Metrobloks",
+    "place": "Willacy County, TX",
+    "country": "United States",
+    "coords": [
+      26.48,
+      -97.69
+    ],
+    "status": "construction",
+    "description": "Soluna began construction in October and signed a nonbinding letter of intent for 118 MW in November. The second phase depends on acquiring additional land.",
+    "power": {
+      "mw": {
+        "construction": 100,
+        "planned": 250
+      },
+      "estimate": "Developer projection",
+      "url": "https://www.sec.gov/Archives/edgar/data/64463/000162828026074138/slnh-20260930.htm",
+      "note": "Soluna’s two-phase design specifies about 100 MW and 250 MW of critical IT load. The prospective lease falls within that design. The Kati 1 mining facility is separate."
+    },
+    "source": {
+      "publisher": "Soluna (SEC filing)",
+      "date": "2026-11-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/64463/000149315226052332/ex99-1.htm"
+    },
+    "aliases": "Texas Kati II Willacy"
+  },
+  {
+    "id": "bitdeer-weathersfield",
+    "name": "Bitdeer Weathersfield",
+    "operator": "Bitdeer",
+    "place": "Weathersfield Township, OH",
+    "country": "United States",
+    "coords": [
+      41.18,
+      -80.77
+    ],
+    "status": "planned",
+    "description": "Bitdeer owns land and has a transmission line extension agreement for this colocation and AI cloud project. It targets grid connection in late 2028.",
+    "power": {
+      "mw": {
+        "planned": 300
+      },
+      "estimate": "Developer projection",
+      "note": "Planned grid capacity for the development. The operator has not specified a separate IT load."
+    },
+    "source": {
+      "publisher": "Bitdeer (SEC filing)",
+      "date": "2026-11-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026117797/ea031140301ex99-1.htm"
+    },
+    "aliases": "Ohio Niles Trumbull County"
+  },
+  {
+    "id": "nebius-birmingham",
+    "name": "Nebius Birmingham",
+    "operator": "Nebius",
+    "place": "Birmingham, AL",
+    "country": "United States",
+    "coords": [
+      33.44,
+      -86.85
+    ],
+    "status": "construction",
+    "description": "Nebius is developing an AI factory on the former Regions Bank operations site in Oxmoor. Its November shareholder letter targets the first deployment in 2027.",
+    "power": {
+      "mw": {
+        "planned": 300
+      },
+      "estimate": "Reported campus projection",
+      "url": "https://www.wbhm.org/local-news/2026-07-17/court-hearing-in-case-challenging-birmingham-data-center-to-resume-next-month",
+      "note": "WBHM reports a 300 MW campus proposal. The amount expected in the first delivery is undisclosed, so the full figure stays in Planned."
+    },
+    "source": {
+      "publisher": "Nebius (SEC filing)",
+      "date": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
+    },
+    "aliases": "Alabama BHM01 Birmingham Oxmoor Jefferson County Regions Bank Lakeshore Flagship"
+  },
+  {
+    "id": "hut8-river-bend",
+    "name": "River Bend",
+    "operator": "Hut 8 / Fluidstack / Anthropic",
+    "place": "St. Francisville, LA",
+    "country": "United States",
+    "coords": [
+      30.78,
+      -91.38
+    ],
+    "status": "construction",
+    "description": "Hut 8 completed foundations and structural steel across four halls for Fluidstack. The first handover is targeted for the second quarter of 2027.",
+    "power": {
+      "mw": {
+        "construction": 245
+      },
+      "url": "https://www.hut8.com/data-centers/river-bend",
+      "note": "Hut 8 reports 245 MW of contracted IT capacity for phase one. The larger utility reservation and possible later phases are excluded."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": "2026-11-27",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/anthropic-river-bend"
+    },
+    "aliases": "Hut8 West Feliciana Parish Louisiana Saint Francisville Riverbend"
+  },
+  {
+    "id": "delta-forge-2",
+    "name": "Delta Forge 2",
+    "operator": "Applied Digital",
+    "place": "Brookwood, AL",
+    "country": "United States",
+    "coords": [
+      33.26,
+      -87.32
+    ],
+    "status": "construction",
+    "description": "Applied Digital confirmed construction of its Alabama AI campus in November. The customer is a hyperscaler with delivery targeted for the first half of 2028.",
+    "power": {
+      "mw": {
+        "construction": 210
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000069/apldpresentation11232026.htm",
+      "note": "Contracted critical IT capacity for the Brookwood campus."
+    },
+    "source": {
+      "publisher": "Applied Digital (SEC filing)",
+      "date": "2026-11-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226054701/formposasr.htm"
+    },
+    "aliases": "Alabama Tuscaloosa County DF2"
+  },
+  {
+    "id": "iren-childress",
+    "name": "IREN Childress · Horizon",
+    "operator": "IREN / Microsoft",
+    "place": "Childress, TX",
+    "country": "United States",
+    "coords": [
+      34.43,
+      -100.2
+    ],
+    "status": "operational",
+    "description": "Microsoft accepted the first liquid-cooled Horizon deployment in August. IREN reports construction on the next three. This campus is separate from Crusoe and Lancium’s Childress project.",
+    "power": {
+      "mw": {
+        "operational": 50,
+        "construction": 150
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126032638/ef20080141_ex99-1.htm",
+      "note": "Four 50 MW IT deployments for Microsoft. The 750 MW gross campus rating includes other infrastructure and uses."
+    },
+    "source": {
+      "publisher": "IREN",
+      "date": "2026-12-01",
+      "url": "https://iren.com/resources/blog/childress-texas-iren-growing-together"
+    },
+    "aliases": "Iris Energy Texas NVIDIA GB300"
+  },
+  {
+    "id": "coreweave-indiantown",
+    "name": "CoreWeave Indiantown",
+    "operator": "CoreWeave / Fontainebleau Digital / Warfield 18",
+    "place": "Indiantown, FL",
+    "country": "United States",
+    "coords": [
+      27.03,
+      -80.49
+    ],
+    "status": "planned",
+    "description": "CoreWeave proposes an AI training and inference campus on the former Florida Steel mill property. Project Growler still needs utility review and permits.",
+    "power": {
+      "mw": {
+        "planned": 192.5
+      },
+      "estimate": "Developer projection",
+      "note": "Proposed compute capacity for the full campus."
+    },
+    "source": {
+      "publisher": "CoreWeave",
+      "date": "2026-12-10",
+      "url": "https://www.coreweave.com/news/coreweave-joins-fontainebleau-digital-and-warfield-18-on-planned-development-in-indiantown-florida"
+    },
+    "aliases": "Project Growler Martin County Florida Steel"
+  },
+  {
+    "id": "fluidstack-abernathy",
+    "name": "Abernathy AI Campus",
+    "operator": "Fluidstack",
+    "place": "Abernathy, TX",
+    "country": "United States",
+    "coords": [
+      33.83,
+      -101.84
+    ],
+    "status": "construction",
+    "description": "The Abernathy joint venture is building a high-density computing facility in the Texas Panhandle. Epoch AI identifies Anthropic as the likely customer.",
+    "power": {
+      "mw": {
+        "construction": 168
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/R9.htm",
+      "note": "Critical IT capacity for the building under construction. No customer handover has been confirmed."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": "2026-11-27",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/anthropic-abernathy"
+    },
+    "aliases": "Texas TeraWulf FS CS I Anthropic Hale County"
+  },
+  {
+    "id": "google-red-oak",
+    "name": "Google Red Oak",
+    "operator": "Google",
+    "place": "Red Oak, TX",
+    "country": "United States",
+    "coords": [
+      32.53,
+      -96.8
+    ],
+    "status": "operational",
+    "description": "Epoch AI tracks two buildings at Google’s Red Oak campus south of Dallas. It estimates the second entered service in December.",
+    "power": {
+      "mw": {
+        "operational": 154
+      },
+      "estimate": "Epoch AI estimate",
+      "note": "Modeled IT capacity of 77 MW per building. The second building’s opening date is an estimate."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": "2026-12-01",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/google-red-oak"
+    },
+    "aliases": "Texas Ellis County TPU"
+  },
+  {
+    "id": "soluna-dorothy-3",
+    "name": "Project Dorothy 3",
+    "operator": "Soluna / Applied Digital / ChronoScale",
+    "place": "Silverton, TX",
+    "country": "United States",
+    "coords": [
+      34.47,
+      -101.3
+    ],
+    "status": "construction",
+    "description": "Construction began in October next to the Briscoe wind farm. ChronoScale signed a ten-year lease for the first AI facility in December.",
+    "power": {
+      "mw": {
+        "construction": 52.8,
+        "planned": 50
+      },
+      "note": "The lease covers 52.8 MW of critical IT load. A further 50 MW is under power review. The longer-term 300 MW campus target is excluded."
+    },
+    "source": {
+      "publisher": "Soluna (SEC filing)",
+      "date": "2026-12-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/64463/000149315226056297/ex99-1.htm"
+    },
+    "aliases": "Texas Briscoe County Dorothy III"
+  },
+  {
+    "id": "giga-clay",
+    "name": "Project Clay",
+    "operator": "Giga Energy",
+    "place": "Hunt County, TX",
+    "country": "United States",
+    "coords": [
+      33.12,
+      -96.09
+    ],
+    "status": "construction",
+    "description": "Giga Energy broke ground in July and signed a ten-year lease with an AI cloud provider in November. It expects to deliver the facility in spring 2027.",
+    "power": {
+      "mw": {
+        "construction": 60
+      },
+      "note": "Giga Energy’s published capacity for the GigaBase data center. The developer does not specify the IT share."
+    },
+    "source": {
+      "publisher": "Giga Energy",
+      "date": "2026-11-17",
+      "url": "https://www.gigaenergy.com/news/giga-news-hunt-county-deal"
+    },
+    "aliases": "Texas GigaBase Greenville"
+  },
+  {
+    "id": "aib-clt1",
+    "name": "AIB CLT1",
+    "operator": "AIB Data Centers / Nebius",
+    "place": "Moore, SC",
+    "country": "United States",
+    "coords": [
+      34.83,
+      -81.99
+    ],
+    "status": "planned",
+    "description": "Spartanburg County approved a development agreement for the conversion of a former cryptocurrency site. Nebius contracted for two 25 MW halls, with delivery targeted for late 2027 and early 2028.",
+    "power": {
+      "mw": {
+        "planned": 50
+      },
+      "url": "https://www.sec.gov/Archives/edgar/data/2070542/000121390026120948/ea031247901ex99-1.htm",
+      "note": "The 12-year agreement covers 50 MW of critical IT capacity. Utility service has started, but the AI halls are still in permitting."
+    },
+    "source": {
+      "publisher": "FOX Carolina",
+      "date": "2026-11-18",
+      "url": "https://www.foxcarolina.com/2026/11/18/spartanburg-co-council-gives-final-approval-3-data-center-agreements-advances-3-more/"
+    },
+    "aliases": "South Carolina Spartanburg County Tyger River Industrial Park"
+  },
+  {
+    "id": "sbenergy-cosmos",
+    "name": "Cosmos Research Campus",
+    "operator": "SB Energy / SoftBank",
+    "place": "Austin, TX",
+    "country": "United States",
+    "coords": [
+      30.4,
+      -97.85
+    ],
+    "status": "construction",
+    "description": "SB Energy began construction in March on an AI research facility in Travis County. A SoftBank affiliate has leased the campus.",
+    "power": {
+      "mw": {
+        "construction": 50
+      },
+      "note": "Approximate critical IT capacity under contract. Full service is targeted for 2027. Rent can start before customer delivery."
+    },
+    "source": {
+      "publisher": "SB Energy (SEC filing)",
+      "date": "2026-11-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm"
+    },
+    "aliases": "Texas Travis County HighPoint 2222 Four Points"
+  },
+  {
+    "id": "aws-wheatfield",
+    "name": "AWS Project Rise",
+    "operator": "Amazon Web Services",
+    "place": "Wheatfield, IN",
+    "country": "United States",
+    "coords": [
+      41.19,
+      -87.05
+    ],
+    "status": "construction",
+    "description": "AWS broke ground on its $7 billion Jasper County campus in November. Amazon’s 2.4 GW figure covers several northern Indiana campuses, with no separate figure for Wheatfield.",
+    "source": {
+      "publisher": "Data Center Dynamics",
+      "date": "2026-11-16",
+      "url": "https://www.datacenterdynamics.com/en/news/aws-breaks-ground-on-7bn-data-center-in-indiana/"
+    },
+    "aliases": "Indiana Jasper County Schahfer NIPSCO"
+  },
+  {
+    "id": "google-journey",
+    "name": "Google Project Journey",
+    "operator": "Google",
+    "place": "Haskell County, TX",
+    "country": "United States",
+    "coords": [
+      33.21,
+      -99.58
+    ],
+    "status": "construction",
+    "description": "Google is building two cloud and AI facilities on Red Creek Road. Journey is the northern of two Haskell County campuses. Google has not disclosed power for this site.",
+    "source": {
+      "publisher": "The Dallas Morning News via Texas Metro News",
+      "date": "2026-11-24",
+      "url": "https://texasmetronews.com/a-rural-texas-county-was-shrinking-then-google-brought-two-hyperscale-data-center-campuses/"
+    },
+    "aliases": "Texas Red Creek Road"
+  },
+  {
+    "id": "google-thelma",
+    "name": "Google Project Thelma",
+    "operator": "Google",
+    "place": "Haskell County, TX",
+    "country": "United States",
+    "coords": [
+      32.99,
+      -99.58
+    ],
+    "status": "construction",
+    "description": "Thelma is the southern of Google’s two Haskell County campuses. Two buildings are under construction on Loop Road. Site power remains undisclosed.",
+    "source": {
+      "publisher": "The Dallas Morning News via Texas Metro News",
+      "date": "2026-11-24",
+      "url": "https://texasmetronews.com/a-rural-texas-county-was-shrinking-then-google-brought-two-hyperscale-data-center-campuses/"
+    },
+    "aliases": "Texas Loop Road"
+  },
+  {
+    "id": "fluidstack-solis-arx",
+    "name": "Solis Arx",
+    "operator": "Fluidstack",
+    "place": "Wythe County, VA",
+    "country": "United States",
+    "coords": [
+      36.95,
+      -80.98
+    ],
+    "status": "construction",
+    "description": "Fluidstack has started work on a phased AI campus at Progress Park. The developer has not published the capacity of the 99-acre site.",
+    "source": {
+      "publisher": "Data Center Dynamics",
+      "date": "2026-11-10",
+      "url": "https://www.datacenterdynamics.com/en/news/fluidstack-begins-construction-of-99-acre-data-center-campus-in-wythe-county-virginia/"
+    },
+    "aliases": "Virginia Wytheville Progress Park"
+  },
+  {
+    "id": "softbank-southridge",
+    "name": "Southridge Data Center",
+    "operator": "SoftBank",
+    "place": "Lee County, TX",
+    "country": "United States",
+    "coords": [
+      30.42,
+      -97.18
+    ],
+    "status": "planned",
+    "description": "SoftBank applied for an air permit for AI infrastructure near Blue. This Sandow Lakes project is separate from SB Energy’s Freebird campus in Milam County. Published generation plans do not establish the data center load.",
+    "source": {
+      "publisher": "Data Center Dynamics",
+      "date": "2026-12-04",
+      "url": "https://www.datacenterdynamics.com/en/news/softbank-looks-to-develop-data-center-campus-outside-rockdale-texas/"
+    },
+    "aliases": "Texas Blue Lexington Sandow Lakes Alcoa"
+  },
+  {
+    "id": "fermi-matador",
+    "name": "Project Matador",
+    "operator": "Fermi America",
+    "place": "Amarillo area, TX",
+    "country": "United States",
+    "coords": [
+      35.24,
+      -101.68
+    ],
+    "status": "construction",
+    "description": "Fermi reports site preparation and utility work at its AI campus. A hyperscaler committed funding for power development while lease talks continue. The 600 MW reservation describes supply, with no confirmed IT load.",
+    "scale": {
+      "label": "Reserved power development",
+      "value": "600 MW"
+    },
+    "source": {
+      "publisher": "Fermi (SEC filing)",
+      "date": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/2071778/000121390026118351/ea031197701ex99-2.htm"
+    },
+    "aliases": "Texas Tech Panhandle Carson County"
+  },
+  {
     "id": "telus-rimouski",
     "name": "TELUS Sovereign AI Factory",
     "operator": "TELUS",
@@ -1999,7 +2649,7 @@ window.atlasSites = [
       17.56
     ],
     "status": "construction",
-    "description": "The campus near Narvik was initially announced as Stargate Norway. Aker confirmed construction and later reported that Microsoft expanded its commitment at Kvandal.",
+    "description": "NTE Energi signed a five-year power purchase agreement for Nscale’s campus under construction near Narvik. Microsoft has contracted for capacity at the site originally announced as Stargate Norway.",
     "power": {
       "mw": {
         "construction": 230
@@ -2008,9 +2658,9 @@ window.atlasSites = [
       "note": "Nscale reports 230 MW for the Narvik campus covered by its expanded Microsoft agreement."
     },
     "source": {
-      "publisher": "Aker",
-      "date": "2026-05-08",
-      "url": "https://www.akerasa.com/investors/shareholder-letters/2026/first-quarter-2026"
+      "publisher": "NTE Energi",
+      "date": "2026-12-07",
+      "url": "https://nte.no/blogg/nte-og-nscale-inngar-femarig-kraftavtale-for-datasenteret-i-narvik"
     },
     "aliases": "Stargate Norway"
   },
@@ -2073,7 +2723,7 @@ window.atlasSites = [
   {
     "id": "stargate-uae",
     "name": "Stargate UAE",
-    "operator": "G42 / OpenAI",
+    "operator": "G42 / Khazna / OpenAI",
     "place": "Abu Dhabi",
     "country": "United Arab Emirates",
     "coords": [
@@ -2081,7 +2731,7 @@ window.atlasSites = [
       54.45
     ],
     "status": "construction",
-    "description": "G42 is building a 1 GW Stargate cluster within the larger UAE–U.S. AI Campus. The first phase was announced at 200 MW.",
+    "description": "Khazna finished construction of the first two buildings and announced the start of commissioning on December 8. Preparations for the next phase are underway.",
     "scale": {
       "label": "Announced Stargate capacity",
       "value": "1 GW"
@@ -2092,12 +2742,12 @@ window.atlasSites = [
         "planned": 800
       },
       "url": "https://www.g42.ai/resources/news/global-tech-alliance-launches-stargate-uae",
-      "note": "The 200 MW first cluster is part of the announced 1 GW Stargate build-out. The other 800 MW is planned capacity."
+      "note": "The first 200 MW remains in Building until commissioning is complete. Another 800 MW brings Stargate to 1 GW within the larger UAE–U.S. AI Campus."
     },
     "source": {
-      "publisher": "G42",
-      "date": null,
-      "url": "https://www.g42.ai/resources/news/g42-receives-us-approval-advanced-ai-chip-exports-enabling-full-scale-deployment-trusted-ai-infrastructure"
+      "publisher": "Khazna Data Centers",
+      "date": "2026-12-08",
+      "url": "https://khaznadatacenters.com/press-release/g42-completes-major-construction-milestone-at-uae-us-ai-campus/"
     },
     "aliases": "UAE Middle East"
   },
@@ -2423,11 +3073,11 @@ window.atlasSites = [
       -118.683
     ],
     "status": "planned",
-    "description": "O’Leary Digital proposes an off-grid AI data center park at the Greenview Industrial Gateway south of Grande Prairie. Alberta lists the first phase as proposed.",
+    "description": "Canada’s Impact Assessment Agency is reviewing a request to designate the proposed AI park for federal assessment. O’Leary Digital proposes four phases at the Greenview Industrial Gateway.",
     "source": {
-      "publisher": "Alberta Major Projects",
-      "date": null,
-      "url": "https://majorprojects.alberta.ca/details/Wonder-Valley-AI-Data-Centre-Park/11477"
+      "publisher": "Impact Assessment Agency of Canada",
+      "date": "2026-11-17",
+      "url": "https://iaac-aeic.gc.ca/050/evaluations/proj/90892?culture=en-CA"
     },
     "aliases": "Greenview Industrial Gateway Grande Prairie O'Leary Oleary",
     "power": {
@@ -2436,7 +3086,7 @@ window.atlasSites = [
       },
       "estimate": "Developer projection",
       "url": "https://www.olearydigital.ai/",
-      "note": "The developer’s full-buildout concept specifies 55 buildings per campus at 100 MW of IT load each. Phase 1 accounts for up to 1,000 MW of that load. The separate 7,500 MW figure describes on-site power generation."
+      "note": "The federal registry lists eleven 500 MW data center clusters. The separate proposal for up to 9 GW of gas generation is excluded."
     }
   },
   {
@@ -2450,17 +3100,18 @@ window.atlasSites = [
       -113.42
     ],
     "status": "construction",
-    "description": "Meta broke ground on its first Canadian data center in July 2026. The Alberta campus is designed for AI workloads.",
+    "description": "Meta broke ground on its first Canadian AI data center in July. In November the federal assessment agency confirmed that substantial work had begun and closed the designation request.",
     "power": {
       "mw": {
         "construction": 1000
       },
-      "note": "Meta’s announced capacity for the campus."
+      "note": "Meta’s announced capacity for the campus.",
+      "url": "https://about.fb.com/news/2026/07/breaking-ground-on-metas-first-data-center-in-canada/"
     },
     "source": {
-      "publisher": "Meta",
-      "date": "2026-07-08",
-      "url": "https://about.fb.com/news/2026/07/breaking-ground-on-metas-first-data-center-in-canada/"
+      "publisher": "Impact Assessment Agency of Canada",
+      "date": "2026-11-10",
+      "url": "https://iaac-aeic.gc.ca/050/evaluations/proj/90873"
     },
     "aliases": "Alberta Edmonton"
   },
@@ -2597,16 +3248,20 @@ window.atlasSites = [
     ],
     "status": "construction",
     "description": "Nebius and Polarnode are building a multi-building AI factory in the Pajarila area. The first phase is expected to go live in 2027.",
-    "scale": {
-      "label": "Potential campus capacity",
-      "value": "Up to 310 MW"
-    },
     "source": {
-      "publisher": "City of Lappeenranta",
-      "date": "2026-03-31",
-      "url": "https://www.lappeenranta.fi/fi/ajankohtaista/exceptional-data-center-investment-in-lappeenranta-nebius-to-construct-ai-factory-to-pajarila"
+      "publisher": "Nebius (SEC filing)",
+      "date": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
     },
-    "aliases": "Finland Pajarila"
+    "aliases": "Finland Pajarila",
+    "power": {
+      "mw": {
+        "planned": 310
+      },
+      "estimate": "Developer projection",
+      "url": "https://nebius.com/newsroom/nebius-to-construct-310-mw-ai-factory-in-finland",
+      "note": "Nebius projects up to 310 MW at full buildout. The first phase is under construction, but the developer has not specified its share of that total."
+    }
   },
   {
     "id": "softbank-sakai",
@@ -2671,17 +3326,19 @@ window.atlasSites = [
       -8.88
     ],
     "status": "operational",
-    "description": "Start Campus has opened SIN01 and is developing five additional buildings. Nscale selected Sines for a Microsoft AI accelerator deployment.",
+    "description": "Start Campus operates SIN01. Nscale acquired the SIN02 site for a Microsoft deployment of more than 66,000 NVIDIA Vera Rubin GPUs starting in late 2027.",
     "power": {
       "mw": {
-        "operational": 37.5
+        "operational": 37.5,
+        "planned": 200
       },
-      "note": "Capacity reported for SIN01. Start Campus lists five further buildings of 200 MW each in various stages of development and construction."
+      "url": "https://www.startcampus.pt/sustainability_update_2025",
+      "note": "SIN01 contributes 37.5 MW. Nscale confirmed a 200 MW expansion at SIN02. The other proposed buildings have no confirmed AI allocation."
     },
     "source": {
-      "publisher": "Start Campus",
-      "date": null,
-      "url": "https://www.startcampus.pt/sustainability_update_2025"
+      "publisher": "Nscale (SEC filing)",
+      "date": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"
     },
     "aliases": "Sines Portugal SIN01 SIN02"
   },
@@ -2696,17 +3353,19 @@ window.atlasSites = [
       0.06
     ],
     "status": "planned",
-    "description": "Nscale lists a high-density AI campus near London designed for liquid-cooled accelerator deployments.",
+    "description": "The utility withdrew Loughton’s power allocation and connection date. The associated Microsoft order ended. Nscale says it is seeking alternative power for the project.",
     "power": {
       "mw": {
         "planned": 90
       },
-      "note": "Potential power allocation at full buildout."
+      "estimate": "Developer projection",
+      "url": "https://www.nscale.com/ai-infrastructure",
+      "note": "The 90 MW design is contingent on a replacement power supply."
     },
     "source": {
-      "publisher": "Nscale",
-      "date": null,
-      "url": "https://www.nscale.com/ai-infrastructure"
+      "publisher": "Nscale (SEC filing)",
+      "date": "2026-11-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"
     },
     "aliases": "England London Essex UK"
   },
@@ -2954,7 +3613,7 @@ window.atlasSites = [
       139.1
     ],
     "status": "planned",
-    "description": "Quantum DC proposes an AI and cloud campus with dedicated energy infrastructure on Collins Road east of Adelaide. A development application is pending submission.",
+    "description": "Quantum DC paused its approvals process on November 12 to consult the community and South Australian government. It no longer expects to file a development application in 2026.",
     "power": {
       "mw": {
         "planned": 1200
@@ -2964,7 +3623,7 @@ window.atlasSites = [
     },
     "source": {
       "publisher": "Quantum DC",
-      "date": "2026-11-05",
+      "date": "2026-11-12",
       "url": "https://quantumdc.com.au/tungkillo"
     },
     "aliases": "Adelaide Hills Collins Road Quantum DC"
@@ -3057,21 +3716,23 @@ window.atlasSites = [
       45.59,
       -61.37
     ],
-    "status": "planned",
-    "description": "EverWind plans an AI data center campus at Point Tupper with Anthropic as the first tenant. The first phase is targeted for late 2027.",
+    "status": "construction",
+    "description": "EverWind selected Hypertec to build the first facility for Anthropic at Point Tupper. Site preparation, earthworks and crane work are underway.",
     "power": {
       "mw": {
-        "planned": 420
+        "construction": 95,
+        "planned": 325
       },
       "estimate": "Developer projection",
-      "note": "The campus plan includes a 95 MW initial facility and 325 MW of later expansion, subject to grid and regulatory approvals."
+      "url": "https://everwindfuels.com/2026/10/everwind-announces-10-billion-investment-in-point-tupper-data-centre-campus-and-renewable-energy-portfolio-across-nova-scotia/",
+      "note": "The initial 95 MW facility is part of the 420 MW campus plan. Further expansion is subject to grid and regulatory approvals."
     },
     "source": {
       "publisher": "EverWind",
-      "date": "2026-10-16",
-      "url": "https://everwindfuels.com/2026/10/everwind-announces-10-billion-investment-in-point-tupper-data-centre-campus-and-renewable-energy-portfolio-across-nova-scotia/"
+      "date": "2026-12-11",
+      "url": "https://everwindfuels.com/2026/12/everwind-selects-canadian-technology-and-ai-infrastructure-leader-hypertec-to-build-phase-1-of-the-point-tupper-data-centre-campus/"
     },
-    "aliases": "Port Hawkesbury Strait of Canso EverWind Data Centres"
+    "aliases": "Port Hawkesbury Strait of Canso EverWind Data Centres Hypertec Kiewit"
   },
   {
     "id": "iren-badajoz",
@@ -3152,28 +3813,522 @@ window.atlasSites = [
   },
   {
     "id": "ctrls-bodh-gaya",
-    "name": "CtrlS Bodh Gaya AI Factory",
+    "name": "CtrlS Bihar AI Factory",
     "operator": "CtrlS Datacenters",
-    "place": "Bodh Gaya, Bihar",
+    "place": "Patna area, Bihar",
     "country": "India",
     "coords": [
-      24.7,
-      84.99
+      25.6,
+      85.14
     ],
     "status": "planned",
-    "description": "CtrlS signed a letter of intent with the Bihar government for a hyperscale AI factory in Bodh Gaya. This is a separate project from its operating Patna data center.",
+    "description": "CtrlS signed a memorandum with Bihar for a 150 MW AI campus. It prefers a site near Patna and aims to open in 2029–30. The pin marks the preferred area while land selection continues.",
     "power": {
       "mw": {
         "planned": 150
       },
       "estimate": "Developer projection",
-      "note": "Capacity proposed in the letter of intent. The operator has not published a separate IT load."
+      "note": "Capacity proposed in the November agreement. CtrlS has not specified the IT share. Its existing Patna data center is separate."
     },
     "source": {
       "publisher": "CtrlS Datacenters",
-      "date": "2026-10-13",
-      "url": "https://www.ctrls.com/press-release-ctrls-plan-to-invest-rs-10000-crore-bihar-patna-datacenter/"
+      "date": "2026-11-20",
+      "url": "https://www.ctrls.com/press-release-ctrls-signs-mou-bihar-150-mw-ai-datacenter"
     },
-    "aliases": "Bodhgaya Gaya Patna Bihar CtrlS"
+    "aliases": "Bodh Gaya Bodhgaya Patna Bihar CtrlS"
+  },
+  {
+    "id": "cleanmax-kurnool",
+    "name": "Green Compute Factory · Kurnool",
+    "operator": "CleanMax / Neysa",
+    "place": "Kurnool district, Andhra Pradesh",
+    "country": "India",
+    "coords": [
+      15.83,
+      78.04
+    ],
+    "status": "planned",
+    "description": "CleanMax signed agreements with Andhra Pradesh and AI cloud provider Neysa to develop a renewable-powered compute campus in Kurnool district.",
+    "power": {
+      "mw": {
+        "planned": 2000
+      },
+      "estimate": "Developer projection",
+      "note": "The 2 GW proposal includes 1 GW for Neysa. CleanMax’s separate renewable generation and storage projects are excluded."
+    },
+    "source": {
+      "publisher": "CleanMax",
+      "date": "2026-11-12",
+      "url": "https://www.cleanmax.com/external-communication-press-releases/cleanmax-signs-mou-with-andhra-pradesh-to-invest-50-000-crore-in-an-integrated-clean-energy-complex-to-power-a-2-gw-compute-factory"
+    },
+    "aliases": "Green Compute Factory Andhra Pradesh Neysa"
+  },
+  {
+    "id": "western-downs",
+    "name": "Western Downs Digital Park",
+    "operator": "Zerra DC / Anthropic",
+    "place": "Kogan, Queensland",
+    "country": "Australia",
+    "coords": [
+      -27.04,
+      150.76
+    ],
+    "status": "planned",
+    "description": "Zerra has a long-term lease commitment from Anthropic. On November 27, Queensland directed the regional council to defer a decision on the application for 60 business days.",
+    "power": {
+      "mw": {
+        "planned": 1440
+      },
+      "estimate": "Developer projection",
+      "url": "https://zerradc.com/projects/western-downs-digital-park/",
+      "note": "Zerra’s proposed IT capacity across four stages. The figure covers the entire park, beyond the initial tenant commitment."
+    },
+    "source": {
+      "publisher": "Queensland Government Gazette",
+      "date": "2026-11-27",
+      "url": "https://www.publications.qld.gov.au/ckan-publications-attachments-prod/resources/c6c53a8d-8581-40e5-8c22-4f4c5f8399c1/27.11.26-72-extra-gazette.pdf?ETag=9c590794afb5e0d2531a263ee3f27090#page=2"
+    },
+    "aliases": "Dalby Kogan WDDP QLD"
+  },
+  {
+    "id": "bell-sherwood",
+    "name": "Bell AI Fabric Sherwood",
+    "operator": "Bell Canada",
+    "place": "Sherwood, Saskatchewan",
+    "country": "Canada",
+    "coords": [
+      50.38,
+      -104.65
+    ],
+    "status": "construction",
+    "description": "Four buildings are taking shape outside Regina. Canada’s assessment agency is reviewing whether Bell’s proposed expansion constitutes a separate project.",
+    "power": {
+      "mw": {
+        "construction": 300,
+        "planned": 900
+      },
+      "url": "https://businessmarkets.bell.ca/regina/faq",
+      "note": "The initial campus uses a 300 MW power allocation. The expansion would bring the total to 1.2 GW and remains subject to approvals."
+    },
+    "source": {
+      "publisher": "MBC News",
+      "date": "2026-12-09",
+      "url": "https://www.mbcradio.com/2026/12/federal-regulators-launch-new-review-of-bell-ai-expansion-following-standing-buffalo-pushback"
+    },
+    "aliases": "AI Fabric Regina Saskatchewan"
+  },
+  {
+    "id": "scala-tambore",
+    "name": "Scala Tamboré",
+    "operator": "Scala Data Centers / Cerebras",
+    "place": "Barueri, São Paulo",
+    "country": "Brazil",
+    "coords": [
+      -23.5,
+      -46.84
+    ],
+    "status": "operational",
+    "description": "Scala signed an agreement for Cerebras to deploy 32.5 MW of inference equipment at its operating campus in Greater São Paulo. The new deployment has yet to enter service.",
+    "power": {
+      "mw": {
+        "operational": 100,
+        "planned": 900
+      },
+      "note": "The site has 100 MW of operating IT capacity and a campus target of up to 1 GW. The Cerebras agreement falls within those plans. The operating figure covers all tenants."
+    },
+    "source": {
+      "publisher": "Cerebras / Scala",
+      "date": "2026-12-07",
+      "url": "https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil"
+    },
+    "aliases": "Sao Paulo Brazil Tambore inference"
+  },
+  {
+    "id": "china-mobile-horinger",
+    "name": "China Mobile Horinger",
+    "operator": "China Mobile",
+    "place": "Horinger, Inner Mongolia",
+    "country": "China",
+    "coords": [
+      40.45,
+      111.81
+    ],
+    "status": "operational",
+    "description": "China Mobile operates AI computing halls near Hohhot. Epoch’s December analysis identifies completed halls and multiple expansions with cooling equipment under installation.",
+    "power": {
+      "mw": {
+        "operational": 72,
+        "construction": 197,
+        "planned": 485
+      },
+      "estimate": "Epoch AI estimate",
+      "note": "Epoch models 72 MW of current AI IT load. Work on halls 3–8 would take the total to 269 MW. The balance of the 754 MW projection is assigned to later phases."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": "2026-12-01",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/china-mobile-horinger"
+    },
+    "aliases": "Hohhot Helingeer Inner Mongolia Ascend"
+  },
+  {
+    "id": "china-unicom-hohhot",
+    "name": "China Unicom Hohhot",
+    "operator": "China Unicom",
+    "place": "Hohhot, Inner Mongolia",
+    "country": "China",
+    "coords": [
+      40.81,
+      111.67
+    ],
+    "status": "operational",
+    "description": "Epoch identifies two operating AI halls at China Unicom’s Hohhot campus and cooling installation in a third. The pin marks the city area.",
+    "power": {
+      "mw": {
+        "operational": 105,
+        "construction": 42,
+        "planned": 266
+      },
+      "estimate": "Epoch AI estimate",
+      "note": "Estimated IT capacity in halls 6–7, another 42 MW for hall 8, and a projected increase to 413 MW with four later halls."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": "2026-12-02",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/china-unicom-hohhot"
+    },
+    "aliases": "Ascend Inner Mongolia Huhehaote"
+  },
+  {
+    "id": "airtrunk-greater-tokyo",
+    "name": "AirTrunk Greater Tokyo",
+    "operator": "AirTrunk",
+    "place": "Greater Tokyo",
+    "country": "Japan",
+    "coords": [
+      35.68,
+      139.76
+    ],
+    "status": "planned",
+    "description": "AirTrunk announced a new Tokyo-area campus for cloud and AI customers. It expects to deliver the first capacity from 2029. The pin marks the metro area.",
+    "power": {
+      "mw": {
+        "planned": 360
+      },
+      "estimate": "Developer projection",
+      "note": "Lower bound of AirTrunk’s announced IT capacity for this new campus. Existing Tokyo sites are excluded."
+    },
+    "source": {
+      "publisher": "AirTrunk",
+      "date": "2026-12-04",
+      "url": "https://airtrunk.com/airtrunk-plans-us20b-for-new-developments-in-japan-under-its-us30b-roadmap/"
+    },
+    "aliases": "Japan Kanto"
+  },
+  {
+    "id": "datagrid-makarewa",
+    "name": "Datagrid Makarewa",
+    "operator": "Datagrid",
+    "place": "Makarewa, Southland",
+    "country": "New Zealand",
+    "coords": [
+      -46.32,
+      168.35
+    ],
+    "status": "planned",
+    "description": "Datagrid signed a development agreement with Transpower for the substation that will connect its Southland AI campus to the grid.",
+    "power": {
+      "mw": {
+        "planned": 300
+      },
+      "note": "Datagrid specifies 300 MW of IT capacity within a total facility load of up to 350 MW."
+    },
+    "source": {
+      "publisher": "Datagrid",
+      "date": "2026-12-09",
+      "url": "https://www.datagrid.nz/pr1-rc/datagrid-signs-agreement-with-transpower-to-deliver-grid-connection-for-its-300mw-clean-ai-data-centre-in-southland"
+    },
+    "aliases": "Invercargill South Island Transpower"
+  },
+  {
+    "id": "ebbsfleet-ai",
+    "name": "Ebbsfleet AI Campus",
+    "operator": "Clearstone Energy",
+    "place": "Southfleet, Kent",
+    "country": "United Kingdom",
+    "coords": [
+      51.42,
+      0.32
+    ],
+    "status": "planned",
+    "description": "Clearstone is conducting early surveys for a proposed AI campus in Dartford. Neighboring Gravesham Borough Council announced plans to object in November.",
+    "power": {
+      "mw": {
+        "planned": 300
+      },
+      "estimate": "Developer projection",
+      "url": "https://www.clearstoneenergy.com/project/ebbsfleet-ai-data-centre/",
+      "note": "Proposed network connection capacity. The operator has not specified the IT share."
+    },
+    "source": {
+      "publisher": "Gravesham Borough Council",
+      "date": "2026-11-27",
+      "url": "https://www.gravesham.gov.uk/news/article/300/read-our-position-on-the-proposed-ebbsfleet-ai-data-campus-near-southfleet"
+    },
+    "aliases": "England Dartford Kent UK Gravesham"
+  },
+  {
+    "id": "ytl-johor",
+    "name": "YTL Johor",
+    "operator": "YTL Green Data Center Park",
+    "place": "Kulai, Johor",
+    "country": "Malaysia",
+    "coords": [
+      1.66,
+      103.6
+    ],
+    "status": "operational",
+    "description": "Epoch estimates that two AI buildings are in service in Kulai. It observed construction on the third and fourth buildings and equipment on the fifth plot.",
+    "power": {
+      "mw": {
+        "operational": 113,
+        "planned": 171
+      },
+      "estimate": "Epoch AI estimate",
+      "note": "Epoch estimates 113 MW in service and 284 MW at full buildout. The additional 171 MW remains in Planned because the estimate combines active work and a later building."
+    },
+    "source": {
+      "publisher": "Epoch AI",
+      "date": "2026-11-23",
+      "url": "https://epoch.ai/data/ai-data-centers/directory/ytl-johor"
+    },
+    "aliases": "YTL Power Johor Bahru Kulai"
+  },
+  {
+    "id": "vyoma-chennai",
+    "name": "Vyoma.AI Chennai",
+    "operator": "Larsen & Toubro / Vyoma.AI / LTN Compute",
+    "place": "Chennai, Tamil Nadu",
+    "country": "India",
+    "coords": [
+      13.08,
+      80.27
+    ],
+    "status": "operational",
+    "description": "Vyoma.AI broke ground on a second facility in October. In November, LTN Compute secured another order for NVIDIA B300 GPUs within its 10,000-GPU cluster.",
+    "power": {
+      "mw": {
+        "operational": 30,
+        "construction": 52,
+        "planned": 168
+      },
+      "url": "https://www.larsentoubro.com/pressreleases/2026/2026-10-28-vyomaai-breaks-ground-on-52-mw-ai-ready-data-center-in-chennai",
+      "note": "The 250 MW first-phase design includes the 30 MW facility already hosting AI workloads and the 52 MW building under construction. The remaining 168 MW is planned."
+    },
+    "source": {
+      "publisher": "Larsen & Toubro",
+      "date": "2026-11-23",
+      "url": "https://www.larsentoubro.com/pressreleases/2026/2026-11-23-larsen-toubro-secures-large-order-for-deploying-ai-cluster"
+    },
+    "aliases": "L&T GPU Tamil Nadu AI Factory B300"
+  },
+  {
+    "id": "hermes-sines",
+    "name": "Hermes Data Center",
+    "operator": "Fortitude Capital",
+    "place": "Sines, Setúbal",
+    "country": "Portugal",
+    "coords": [
+      37.95,
+      -8.84
+    ],
+    "status": "planned",
+    "description": "Fortitude Capital proposes a campus for high-density AI and high-performance computing in the Sines Industrial and Logistics Zone. It is separate from the Start Campus development.",
+    "power": {
+      "mw": {
+        "planned": 202
+      },
+      "estimate": "Developer projection",
+      "url": "https://www.fortitudecapital.pt/en/portfolio/",
+      "note": "Proposed campus capacity. Fortitude has not disclosed a phase breakdown."
+    },
+    "source": {
+      "publisher": "Data Center Dynamics",
+      "date": "2026-11-26",
+      "url": "https://www.datacenterdynamics.com/en/news/fortitude-capital-plans-a-202-mw-ai-campus-in-sines/"
+    },
+    "aliases": "ZILS Setubal Portugal"
+  },
+  {
+    "id": "bitdeer-tydal",
+    "name": "Bitdeer Tydal",
+    "operator": "Bitdeer / Volta",
+    "place": "Tydal, Trøndelag",
+    "country": "Norway",
+    "coords": [
+      63.04,
+      11.65
+    ],
+    "status": "construction",
+    "description": "Bitdeer is building a GPU facility for an AI lab under a lease with Volta. The first handover is targeted for the end of 2026.",
+    "power": {
+      "mw": {
+        "construction": 121,
+        "planned": 42.7
+      },
+      "note": "The first two tranches each provide 60.5 MW of leased IT capacity. Two further halls are proposed for another 42.7 MW."
+    },
+    "source": {
+      "publisher": "Bitdeer (SEC filing)",
+      "date": "2026-11-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026117797/ea031140301ex99-1.htm"
+    },
+    "aliases": "Trondelag NVIDIA Norway"
+  },
+  {
+    "id": "airtrunk-osaka",
+    "name": "AirTrunk Osaka",
+    "operator": "AirTrunk",
+    "place": "Osaka area",
+    "country": "Japan",
+    "coords": [
+      34.69,
+      135.5
+    ],
+    "status": "planned",
+    "description": "AirTrunk announced a new Osaka-area campus as part of its Japanese cloud and AI expansion. First deliveries are expected from 2029. The pin marks the metro area.",
+    "power": {
+      "mw": {
+        "planned": 130
+      },
+      "estimate": "Developer projection",
+      "note": "AirTrunk plans more than 130 MW of IT capacity at this new campus. The map uses the disclosed lower bound."
+    },
+    "source": {
+      "publisher": "AirTrunk",
+      "date": "2026-12-04",
+      "url": "https://airtrunk.com/airtrunk-plans-us20b-for-new-developments-in-japan-under-its-us30b-roadmap/"
+    },
+    "aliases": "Japan Kansai"
+  },
+  {
+    "id": "khazna-qaj1",
+    "name": "Khazna QAJ1",
+    "operator": "Khazna Data Centers / G42",
+    "place": "Ajman",
+    "country": "United Arab Emirates",
+    "coords": [
+      25.4,
+      55.51
+    ],
+    "status": "construction",
+    "description": "Khazna reported a construction milestone at its AI facility in Ajman. Customer handover is expected in the coming months. This development is separate from Stargate in Abu Dhabi.",
+    "power": {
+      "mw": {
+        "construction": 100
+      },
+      "note": "Announced capacity of the AI facility awaiting handover."
+    },
+    "source": {
+      "publisher": "Khazna Data Centers",
+      "date": "2026-12-08",
+      "url": "https://khaznadatacenters.com/press-release/g42-completes-major-construction-milestone-at-uae-us-ai-campus/"
+    },
+    "aliases": "UAE Ajman Khazna QAJ1"
+  },
+  {
+    "id": "nebius-mantsala-2",
+    "name": "Nebius Mäntsälä 2",
+    "operator": "Nebius",
+    "place": "Mäntsälä, Uusimaa",
+    "country": "Finland",
+    "coords": [
+      60.63,
+      25.29
+    ],
+    "status": "construction",
+    "description": "Jatke began groundworks in summer 2026 at the Kapuli industrial park. Nebius expects to deploy capacity in 2027 at this second Mäntsälä site.",
+    "power": {
+      "mw": {
+        "construction": 70
+      },
+      "note": "Jatke reports 70 MW for the new facility. The original 75 MW Mäntsälä site has its own entry."
+    },
+    "source": {
+      "publisher": "Jatke",
+      "date": "2026-11-23",
+      "url": "https://jatke.fi/ajankohtaista/jatke-rakentaa-nebiukselle-datakeskusta-mantsalaan/"
+    },
+    "aliases": "Mantsala 2 Kapuli Finland Jatke"
+  },
+  {
+    "id": "keppel-ansan",
+    "name": "Keppel Ansan",
+    "operator": "Keppel / kt cloud",
+    "place": "Ansan, Gyeonggi",
+    "country": "South Korea",
+    "coords": [
+      37.32,
+      126.83
+    ],
+    "status": "construction",
+    "description": "Keppel broke ground on its first Korean data center near Seoul. KT Cloud has committed to the full facility, which will use liquid cooling for high-density AI workloads.",
+    "power": {
+      "mw": {
+        "construction": 60
+      },
+      "url": "https://www.keppel.com/media/keppel-data-centre-fund-iii-secures-kt-cloud-as-master-tenant-for-60-mw-south-korea-data-centre-/",
+      "note": "Secured gross power capacity at the site. Keppel has not disclosed a separate IT load."
+    },
+    "source": {
+      "publisher": "Data Center Dynamics",
+      "date": "2026-11-30",
+      "url": "https://www.datacenterdynamics.com/en/news/keppel-breaks-ground-on-60mw-data-center-outside-seoul-south-korea/"
+    },
+    "aliases": "Seoul Gyeonggi KDCF III"
+  },
+  {
+    "id": "xtx-kajaani",
+    "name": "XTX Markets Kajaani",
+    "operator": "XTX Markets",
+    "place": "Kajaani, Kainuu",
+    "country": "Finland",
+    "coords": [
+      64.23,
+      27.73
+    ],
+    "status": "operational",
+    "description": "XTX opened its first facility for deep learning models that forecast financial prices. A second facility is due in 2027. Power for further expansion remains uncertain.",
+    "power": {
+      "mw": {
+        "operational": 22.5
+      },
+      "note": "IT capacity of the first operating facility. Later buildings have no published MW breakdown."
+    },
+    "source": {
+      "publisher": "XTX Markets",
+      "date": "2026-11-24",
+      "url": "https://www.xtxmarkets.com/news/2026-xtx-markets-opens-first-data-centre/"
+    },
+    "aliases": "Finland Kainuu"
+  },
+  {
+    "id": "latos-carlisle",
+    "name": "Latos Carlisle",
+    "operator": "Latos / Kingmoor Park",
+    "place": "Carlisle, Cumbria",
+    "country": "United Kingdom",
+    "coords": [
+      54.93,
+      -2.95
+    ],
+    "status": "planned",
+    "description": "Latos proposes a dedicated AI facility in the Kingmoor Park Enterprise Zone. It targets a 2028 opening, subject to planning approval. Capacity is undisclosed.",
+    "source": {
+      "publisher": "Latos",
+      "date": "2026-12-10",
+      "url": "https://www.latosdc.co.uk/news/latos-carlisle-ai-facility/"
+    },
+    "aliases": "United Kingdom UK England Kingmoor Park Cumbria"
   }
 ];
