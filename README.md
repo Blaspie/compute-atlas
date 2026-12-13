@@ -2,11 +2,13 @@
 
 An interactive, U.S.-focused map of selected major AI data centers, including operational, under-construction, and planned sites. The map, directory, filters, and CSV export share the December 13, 2026 snapshot in `dist/data/sites.js`.
 
+The [December change log](CHANGELOG.md) lists 45 additions and 34 revisions, with sources and capacity changes.
+
 The map opens over the U.S., and search and filters cover every region. Use **Fit world** to see all regions or the reset control to return to the starting view. The directory’s **All**, **Online**, **Building**, and **Planned** buttons set circle sizes, directory ranking, and the MW total. **All** shows the full buildout. The other views show sites with recorded MW for that phase. **Min. buildout MW** filters sites by their combined capacity across all phases in every view.
 
 ## Run locally
 
-Open `dist/index.html` directly in your browser and keep the `dist` folder together. For an HTTP preview, run `python -m http.server 8080 --bind 127.0.0.1 --directory dist` from the project directory and open [the local map](http://127.0.0.1:8080).
+[Download the ZIP](https://github.com/Blaspie/compute-atlas/archive/refs/heads/main.zip) and extract it, or clone this repository. Open `dist/index.html` directly in your browser and keep the `dist` folder together. For an HTTP preview, run `python -m http.server 8080 --bind 127.0.0.1 --directory dist` from the project directory and open [the local map](http://127.0.0.1:8080).
 
 ## Update coverage
 
