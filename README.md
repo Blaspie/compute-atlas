@@ -1,5 +1,7 @@
 # Compute Atlas
 
+**[Open the interactive map](https://blaspie.github.io/compute-atlas/)**
+
 An interactive, U.S.-focused map of selected major AI data centers, including operational, under-construction, and planned sites. The map, directory, filters, and CSV export share the December 13, 2026 snapshot in `dist/data/sites.js`.
 
 The [December change log](CHANGELOG.md) lists 45 additions and 34 revisions, with sources and capacity changes.
@@ -11,6 +13,8 @@ The map opens over the U.S., and search and filters cover every region. Use **Fi
 [Download the ZIP](https://github.com/Blaspie/compute-atlas/archive/refs/heads/main.zip) and extract it, or clone this repository. Open `dist/index.html` directly in your browser and keep the `dist` folder together. For an HTTP preview, run `python -m http.server 8080 --bind 127.0.0.1 --directory dist` from the project directory and open [the local map](http://127.0.0.1:8080).
 
 ## Update coverage
+
+Changes to `dist/` on `main` automatically publish to [GitHub Pages](https://blaspie.github.io/compute-atlas/) through the [Pages workflow](.github/workflows/pages.yml).
 
 Record one named site per entry, group its phases, and use approximate community-level coordinates. Use a public operator, developer, or government source to verify an AI use case and milestone. Mark a site operational when at least one AI phase is ready for customer use. Label modeled openings explicitly and give newer operator statements about commissioning priority over model dates. Mark construction when groundbreaking or physical work is confirmed. A public proposal with no verified physical work is planned. An optional scale figure must specify what it describes, such as operating IT load or proposed capacity. Keep an undated source's `date` as `null`.
 
